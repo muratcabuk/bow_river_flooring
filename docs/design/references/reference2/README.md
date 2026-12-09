@@ -1,0 +1,7 @@
+- URL=https://www.flooringcanada.ca/
+- Details
+  - Use the design as a reference, but do not copy it exactly.
+  - In particular, the emphasis placed on certain parts of the homepage banner and the text below looks good.
+  - In particular, as you can see in the homepage image ![flooring-desktop.png](flooring-desktop.png), having a background for each category looks very good. We could consider something like this in the header area for each main category.
+  - The borderless images, presented with high-quality, harmonious pastel colors, also look very attractive and high-quality.
+  - Example screenshots are in the same directory as this document.

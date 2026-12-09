@@ -1,0 +1,6 @@
+- URL=https://torlys.com/
+- Details
+  - This page's design, colors, and use of fonts look good.
+  - We could use a font similar to the one on this page: modern, slightly rounded, clean, and without excessive detail.
+  - For example, on https://torlys.com/smart-floors/laminate/, the animation on the large images in the middle of the page looks good when scrolling up and down.
+  - Example screenshots are in the same directory as this document.

@@ -1,0 +1,44 @@
+.env.prod
+.env.local
+
+# Local secrets and machine-specific overrides
+.env
+.env.*
+!.env.example
+!.env.template
+mise.local.toml
+.vs/
+*.csproj.user
+*.suo
+
+# Build and test output
+[Bb]in/
+[Oo]bj/
+TestResults/
+playwright-report/
+test-results/
+.playwright-cli/
+
+# Frontend dependencies and caches
+node_modules/
+.pnpm-store/
+
+# Python environments, bytecode, caches, and packaging
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+dist/
+
+# OpenTofu local state and saved plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan

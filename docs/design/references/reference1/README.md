@@ -1,0 +1,6 @@
+- URL=https://www.nuwayfloors.com/
+- Details
+  - Use the menu structure as a basis. However, do not use the same order. Dividing the products into two sections, Floor and Interior, is a nice detail; we will use this as a basis.
+  - There will also be no resource or blog menu. We will put a Frequently Asked Questions (FAQ) section in their place. On this site, clicking resources opens the FAQ anyway.
+  - Use the FAQ as a source of topics. Rewrite every question and answer in original wording and group them by category. Show the answers without JavaScript expand/collapse controls. One possible layout links each category to a server-rendered page displaying all its questions and answers.
+  - Example screenshots are in the same directory as this document.

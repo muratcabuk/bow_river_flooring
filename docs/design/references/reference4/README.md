@@ -1,0 +1,8 @@
+- URL=https://thefloorbox.ca/
+- Details
+  - This is a very large company that sells products from different brands.
+  - We can use this site's menu structure to obtain the names of subcategories and products under our Flooring and Interior categories.
+  - In the main header menu, subcategories open under each product category when the menu items are clicked; lists can be obtained from here.
+  - Photos must not be taken.
+  - For example, when we click the Wood menu, subcategories open in an area below it. The subcategories for this category are Engineered Hardwood, Hardwood, Wood Panelling, and Hardwood Matching Molding. We will take only this information. The same menu is also in the main menu, namely inside the hamburger menu.
+  - I have added example screenshots to the same directory as this document.
