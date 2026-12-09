@@ -1,0 +1,54 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap flex items-center gap-2 xl:gap-4 min-h-18 xl:min-h-20">
+    <a class="logo me-auto" href="index.html" aria-label="Bow River Flooring &amp; Decor, home">
+      <img class="logo-light" src="assets/company-logo.svg" alt="" width="975" height="276">
+      <img class="logo-dark" src="assets/company-logo-dark.svg" alt="" width="975" height="276">
+    </a>
+    <nav class="hidden xl:block" aria-label="Main">
+      <ul class="flex items-center gap-6">
+        <li><a class="nav-link" href="flooring.html" {{current:flooring}}>Flooring</a></li>
+        <li><a class="nav-link" href="interior.html" {{current:interior}}>Interior</a></li>
+        <li><a class="nav-link" href="carpet.html#stairs" {{current:carpet}}>Stair carpet</a></li>
+        <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        <li><a class="nav-link" href="about.html" {{current:about}}>About us</a></li>
+      </ul>
+    </nav>
+    <!-- Social links stay in the bar at every width, outside the collapsible menu (owner request). -->
+    <ul class="social flex items-center xl:ms-2" aria-label="Social media">
+      <li><a class="icon-btn" href="#" aria-label="Bow River Flooring &amp; Decor on Facebook">{{brand:facebook}}</a></li>
+      <li><a class="icon-btn" href="#" aria-label="Bow River Flooring &amp; Decor on Instagram">{{brand:instagram}}</a></li>
+    </ul>
+    <fieldset class="theme-switch hidden xl:inline-flex">
+      <legend>Colour theme</legend>
+      <input type="radio" name="theme-h" id="th-light" value="light"><label for="th-light" title="Light">{{icon:sun}}<span class="sr-only">Light</span></label>
+      <input type="radio" name="theme-h" id="th-dark" value="dark"><label for="th-dark" title="Dark">{{icon:moon}}<span class="sr-only">Dark</span></label>
+      <input type="radio" name="theme-h" id="th-system" value="system"><label for="th-system" title="System">{{icon:monitor}}<span class="sr-only">System</span></label>
+    </fieldset>
+    <a class="btn btn-primary hidden xl:inline-flex" href="tel:+18255130961">{{icon:phone}}825 513 0961</a>
+    <a class="icon-btn xl:hidden" href="tel:+18255130961" aria-label="Call 825 513 0961">{{icon:phone}}</a>
+    <button class="icon-btn xl:hidden" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu">
+      <span data-icon-open>{{icon:menu}}</span><span data-icon-close hidden>{{icon:x}}</span>
+    </button>
+  </div>
+  <div class="menu-panel xl:hidden" id="menu-panel" hidden>
+    <nav class="wrap py-4" aria-label="Main, mobile">
+      <ul class="grid md:grid-cols-2 md:gap-x-10">
+        <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="flooring.html" {{current:flooring}}>Flooring {{icon:chevron-right}}</a></li>
+        <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="interior.html" {{current:interior}}>Interior {{icon:chevron-right}}</a></li>
+        <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="carpet.html#stairs" {{current:carpet}}>Stair carpet {{icon:chevron-right}}</a></li>
+        <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="index.html#faq">FAQ {{icon:chevron-right}}</a></li>
+        <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="about.html" {{current:about}}>About us {{icon:chevron-right}}</a></li>
+      </ul>
+      <div class="rule flex items-center justify-between gap-4 pt-4 mt-px">
+        <span class="eyebrow" id="theme-m-label">Theme</span>
+        <fieldset class="theme-switch" aria-labelledby="theme-m-label">
+          <legend>Colour theme</legend>
+          <input type="radio" name="theme-m" id="tm-light" value="light"><label for="tm-light" title="Light">{{icon:sun}}<span class="sr-only">Light</span></label>
+          <input type="radio" name="theme-m" id="tm-dark" value="dark"><label for="tm-dark" title="Dark">{{icon:moon}}<span class="sr-only">Dark</span></label>
+          <input type="radio" name="theme-m" id="tm-system" value="system"><label for="tm-system" title="System">{{icon:monitor}}<span class="sr-only">System</span></label>
+        </fieldset>
+      </div>
+    </nav>
+  </div>
+</header>

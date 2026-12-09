@@ -1,0 +1,55 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bg-paper-2 text-sm">
+    <div class="wrap flex items-center justify-between gap-4 min-h-10">
+      <p class="flex items-center gap-2 text-ink-2">{{icon:map-pin}}<span>Showroom · 6404 Bowness Rd NW #113, Calgary</span></p>
+      <a class="hidden sm:inline-flex items-center gap-2 min-h-10 font-semibold" href="tel:+18773141924">Toll-free 877 314 1924</a>
+    </div>
+  </div>
+  <div class="wrap flex items-center gap-3 min-h-18 lg:min-h-20">
+    <a class="logo me-auto" href="index.html" aria-label="Bow River Flooring &amp; Decor, home">
+      <img class="logo-light" src="assets/company-logo.svg" alt="" width="975" height="276">
+      <img class="logo-dark" src="assets/company-logo-dark.svg" alt="" width="975" height="276">
+    </a>
+    <nav class="hidden lg:block" aria-label="Main">
+      <ul class="flex items-center gap-1">
+        <li><a class="nav-link" href="listing.html" {{current:flooring}}>Flooring</a></li>
+        <li><a class="nav-link" href="index.html#rooms">By room</a></li>
+        <li><a class="nav-link" href="index.html#interior">Interior</a></li>
+        <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        <li><a class="nav-link" href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <fieldset class="theme-switch hidden lg:inline-flex ms-4">
+      <legend>Colour theme</legend>
+      <input type="radio" name="theme-h" id="th-light" value="light"><label for="th-light" title="Light">{{icon:sun}}<span class="sr-only">Light</span></label>
+      <input type="radio" name="theme-h" id="th-dark" value="dark"><label for="th-dark" title="Dark">{{icon:moon}}<span class="sr-only">Dark</span></label>
+      <input type="radio" name="theme-h" id="th-system" value="system"><label for="th-system" title="System">{{icon:monitor}}<span class="sr-only">System</span></label>
+    </fieldset>
+    <a class="btn btn-primary hidden lg:inline-flex ms-2" href="tel:+18255130961">{{icon:phone}}825 513 0961</a>
+    <a class="icon-btn lg:hidden" href="tel:+18255130961" aria-label="Call 825 513 0961">{{icon:phone}}</a>
+    <button class="icon-btn lg:hidden" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu">
+      <span data-icon-open>{{icon:menu}}</span><span data-icon-close hidden>{{icon:x}}</span>
+    </button>
+  </div>
+  <div class="menu-panel lg:hidden" id="menu-panel" hidden>
+    <nav class="wrap py-4" aria-label="Main, mobile">
+      <ul class="grid gap-[var(--spacing-seam)]">
+        <li><a class="flex items-center justify-between min-h-14 px-4 bg-raised text-lg font-bold" href="listing.html" {{current:flooring}}>Flooring {{icon:chevron-right}}</a></li>
+        <li><a class="flex items-center justify-between min-h-14 px-4 bg-raised text-lg font-bold" href="index.html#rooms">By room {{icon:chevron-right}}</a></li>
+        <li><a class="flex items-center justify-between min-h-14 px-4 bg-raised text-lg font-bold" href="index.html#interior">Interior {{icon:chevron-right}}</a></li>
+        <li><a class="flex items-center justify-between min-h-14 px-4 bg-raised text-lg font-bold" href="index.html#faq">FAQ {{icon:chevron-right}}</a></li>
+        <li><a class="flex items-center justify-between min-h-14 px-4 bg-raised text-lg font-bold" href="#visit">Visit the showroom {{icon:chevron-right}}</a></li>
+      </ul>
+      <div class="flex items-center justify-between gap-4 pt-5">
+        <span class="mark" id="theme-m-label">Theme</span>
+        <fieldset class="theme-switch" aria-labelledby="theme-m-label">
+          <legend>Colour theme</legend>
+          <input type="radio" name="theme-m" id="tm-light" value="light"><label for="tm-light" title="Light">{{icon:sun}}<span class="sr-only">Light</span></label>
+          <input type="radio" name="theme-m" id="tm-dark" value="dark"><label for="tm-dark" title="Dark">{{icon:moon}}<span class="sr-only">Dark</span></label>
+          <input type="radio" name="theme-m" id="tm-system" value="system"><label for="tm-system" title="System">{{icon:monitor}}<span class="sr-only">System</span></label>
+        </fieldset>
+      </div>
+    </nav>
+  </div>
+</header>
