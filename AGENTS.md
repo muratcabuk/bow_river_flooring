@@ -7,12 +7,14 @@
 - Agents must communicate in the language used by the user/developer and present texts in the user's language. However, all notes must be taken in English.
 - When agents use equivalents of English technical terms in the user's language while communicating with the user/developer, the English terms must also be provided in parentheses.
 - Every situation encountered for the first time must be raised with the user/developer.
-- All production source-code-related content must be in the src folder. This includes deployment scripts and other deployment-related files. Standalone design prototypes are an exception: keep them under the root-level `prototypes/` directory as design references for the production implementation.
+- All production source-code-related content must be in the src folder. This includes deployment scripts and other deployment-related files. Standalone design prototypes are an exception: keep them under `docs/design/prototypes/` as design references for the production implementation.
 - Subdirectories must be created within src wherever needed for organization, isolation, technology, or categorization.
 - The main directory for all documentation is docs. Subdirectories must be created as needed to group documents, specs, and decisions.
 - If the user/developer asks agents to do something contrary to best practices, agents must always present the best practice for that work to the user/developer or ask them about it.
 - **Decisions** are recorded locally as `docs/decisions/NNNN-name.md` (context, options, decision, consequences). They must be followed. If a decision turns out to be wrong, do not work around it; state this explicitly and propose a new decision record.
 - **Features** are divided into specs at `docs/specs/NNN-name.md`; write a spec for each feature. Read the relevant spec before implementation and update its status when finished.
+- When the user asks multiple agents to work independently on the same task, use one numbered spec for that task. Record the shared scope and acceptance criteria once. Give each participating agent a named section for its status, deliverable paths, and verification results. Each agent updates its own section. Raise proposed changes to the shared scope or acceptance criteria with the user before applying them.
+- If a request appears to call for independent alternatives or parallel evaluations and the user has not specified how to track them, suggest a shared spec with named agent sections before creating separate specs.
 - Document lifecycle:
   - Draft documents may be edited freely.
   - Once code depends on a document, either make a small, local edit and add a dated change history entry, or write a linked successor document.
@@ -68,7 +70,7 @@ Every feature or bug fix comes with tests. Work is not considered complete until
 - **Keep page models thin.** Logic belongs in services injected through DI.
 - Write simple, clear code. Do not use **MediatR/CQRS or AutoMapper** unless requested.
 - Prefer the simplest solution. Flag requests that introduce significant complexity in advance.
-- **No production code in the root directory.** Everything that is compiled, run, or tested as part of the production application belongs under `src/`: `src/Web`, `src/tests`, `src/infra`, the solution, `global.json`, `Directory.*.props`, `.config/dotnet-tools.json`, `Dockerfile`, and `docker-compose.yml`. The root contains documentation and tool settings (`AGENTS.md`, `README.md`, `docs/`, `mise.toml`, `.editorconfig`, `.github/`), plus the separate `prototypes/` directory for standalone design examples. Production code is implemented under `src/` using the selected prototype as a design reference. Run `dotnet` and `docker` commands from `src/`.
+- **No production code in the root directory.** Everything that is compiled, run, or tested as part of the production application belongs under `src/`: `src/Web`, `src/tests`, `src/infra`, the solution, `global.json`, `Directory.*.props`, `.config/dotnet-tools.json`, `Dockerfile`, and `docker-compose.yml`. The root contains documentation and tool settings (`AGENTS.md`, `README.md`, `docs/`, `mise.toml`, `.editorconfig`, `.github/`). Standalone design examples live in `docs/design/prototypes/`. Production code is implemented under `src/` using the selected prototype as a design reference. Run `dotnet` and `docker` commands from `src/`.
 
 ## 2. Technology Stack
 
@@ -229,7 +231,7 @@ Read the information for this section from docs/design/DESIGN_BRIEF.md.
 ## 9. Animation
 
 - Animations run only on the client.
-- **Each page may have at most one main moment of movement** (for example, the hero reveal), where it serves the design; everything else is restrained. Animation is not mandatory on every page. Use the animation libraries listed in the design brief only when needed for an intended effect; do not install all of them by default.
+- **A page may have more than one moment of movement** (for example, a hero entrance and a scroll-driven photo), as long as each one serves the design and they do not compete on screen at the same time. Keep the rest restrained. Animation is not mandatory on every page. See [decision 0001](docs/decisions/0001-multiple-motion-moments.md). Use the animation libraries listed in the design brief only when needed for an intended effect; do not install all of them by default.
 - Do not make every element fade up on scroll. Keep menu and button state transitions short (150-200 ms, ease-out).
 - **Always respect `prefers-reduced-motion`:** Reduce or disable movement while keeping the layout the same. If content plays automatically (slideshow, video), provide a visible pause/play button (WCAG 2.2.2).
 
@@ -283,7 +285,7 @@ The site must not look machine-generated. Check every page against the following
 - Real project photos as the primary material (before/after, material details)
 - Concrete statements: Calgary neighborhood names, square meters, durations, material types, the company's own voice
 - A single distinctive font pair and a signature element
-- Restraint: at most one main movement per page where useful, varied section rhythm, some asymmetry
+- Restraint: purposeful movement that does not compete on screen, varied section rhythm, some asymmetry
 - Review rounds using real screenshots and feedback from the owner
 
 ## 14. Visual Verification (Local)
@@ -318,7 +320,7 @@ The site must not look machine-generated. Check every page against the following
 | Used for browser automation, reference-site inspection, prototype review, and visual verification through the CLI. | Claude | CLI | Playwright |
 | Used for browser automation, reference-site inspection, prototype review, and visual verification through the CLI. | Codex | CLI | Playwright |
 | Guides Claude on the visual approach to follow when creating frontend designs and code. | Claude | Skill | frontend-design |
-| A command-invoked skill provided by Claude Code for creating designs. Used to turn ideas into visual drafts and design alternatives, and to create prototypes. Invoked as a command and comes preinstalled. | Claude | Command | design |
+| A command-invoked skill provided by Claude Code for creating designs. Used to turn ideas into visual drafts and design alternatives, and to create prototypes. Invoked as a command and comes preinstalled. Only the user/developer can run it; the agent cannot invoke it and asks the user/developer to run it when needed. | Claude | Command | design |
 | First install the Microsoft marketplace `dotnet/skills`. It includes many skills and other required tools. | Claude | Plugin | dotnet, dotnet-aspnetcore, dotnet-test, dotnet-msbuild |
 | First install the Microsoft marketplace `dotnet/skills`. It includes many skills and other required tools. | Codex | Plugin | dotnet, dotnet-aspnetcore, dotnet-test, dotnet-msbuild |
 | Helps find documentation for Tailwind, JavaScript, and other libraries. | Claude | MCP | Context7 |
