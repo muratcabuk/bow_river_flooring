@@ -16,6 +16,10 @@
                 <li><a class="nav-link" href="@Url.SitePage("/Flooring/Index")" aria-current="@Current(NavSection.Flooring)">Flooring</a></li>
                 <li><a class="nav-link" href="@Url.SitePage("/Interior/Index")" aria-current="@Current(NavSection.Interior)">Interior</a></li>
                 <li><a class="nav-link" href="@stairs" aria-current="@Current(NavSection.StairCarpet)">Stair carpet</a></li>
+                @if (Work.HasProjects())
+                {
+                    <li><a class="nav-link" href="@Url.SitePage("/OurWork/Index")" aria-current="@Current(NavSection.OurWork)">Our work</a></li>
+                }
                 <li><a class="nav-link" href="@faq">FAQ</a></li>
                 <li><a class="nav-link" href="@Url.SitePage("/About")" aria-current="@Current(NavSection.About)">About us</a></li>
             </ul>
@@ -40,6 +44,10 @@
                 <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@Url.SitePage("/Flooring/Index")" aria-current="@Current(NavSection.Flooring)">Flooring <icon name="chevron-right" /></a></li>
                 <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@Url.SitePage("/Interior/Index")" aria-current="@Current(NavSection.Interior)">Interior <icon name="chevron-right" /></a></li>
                 <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@stairs" aria-current="@Current(NavSection.StairCarpet)">Stair carpet <icon name="chevron-right" /></a></li>
+                @if (Work.HasProjects())
+                {
+                    <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@Url.SitePage("/OurWork/Index")" aria-current="@Current(NavSection.OurWork)">Our work <icon name="chevron-right" /></a></li>
+                }
                 <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@faq">FAQ <icon name="chevron-right" /></a></li>
                 <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@Url.SitePage("/About")" aria-current="@Current(NavSection.About)">About us <icon name="chevron-right" /></a></li>
             </ul>

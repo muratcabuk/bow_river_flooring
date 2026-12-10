@@ -19,6 +19,8 @@ public static class AccessibilityPages
         "/en-ca/about",
         "/en-ca/book-a-measure",
         "/en-ca/privacy",
+        "/en-ca/our-work",
+        "/en-ca/our-work/" + UiTestWorkCatalog.BeforeAfterSlug,
         "/en-ca/faq/choosing",
         "/en-ca/faq/installation",
         "/en-ca/not-a-page",

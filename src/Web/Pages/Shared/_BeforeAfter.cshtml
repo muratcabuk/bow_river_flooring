@@ -1,0 +1,24 @@
+@model WorkProject
+@{
+    var before = Model.Before!.ToPhoto();
+    var after = Model.After!.ToPhoto();
+}
+@* Without JavaScript the two photos sit side by side. The script stacks them and shows the range
+   control, which moves the divider; it is a native input, so keyboard and screen readers work. *@
+<figure class="compare wrap pt-[var(--spacing-section)]" data-compare aria-labelledby="compare-title">
+    <h2 id="compare-title" class="text-h2">Before and after.</h2>
+    <div class="compare-frame mt-8">
+        <div class="compare-pane compare-pane--after">
+            <responsive-img name="@after.Name" widths="@after.Widths" width="@after.Width" height="@after.Height" sizes="(min-width: 64rem) 80vw, 100vw" alt="@after.Alt" />
+            <span class="compare-label">After</span>
+        </div>
+        <div class="compare-pane compare-pane--before">
+            <responsive-img name="@before.Name" widths="@before.Widths" width="@before.Width" height="@before.Height" sizes="(min-width: 64rem) 80vw, 100vw" alt="@before.Alt" />
+            <span class="compare-label">Before</span>
+        </div>
+    </div>
+    <label class="compare-control mt-4" hidden>
+        <span class="text-sm text-ink-2">Slide to compare before and after</span>
+        <input type="range" min="0" max="100" value="50" step="1" />
+    </label>
+</figure>

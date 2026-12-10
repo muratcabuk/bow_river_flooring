@@ -1,0 +1,30 @@
+@model WorkCardModel
+@using System.Globalization
+@{
+    var project = Model.Project;
+    var photo = project.Hero.ToPhoto();
+    var href = Url.ProjectPage(project.Slug);
+}
+@* The heading link stretches over the whole card; the photo repeats the project page's hero, so it is decorative here. *@
+<article class="work-card@(Model.Large ? " work-card--large" : "")">
+    <div class="photo aspect-[3/2] work-card-photo">
+        <responsive-img name="@photo.Name" widths="@photo.Widths" src-width="960" width="960" height="@project.Hero.Height"
+                        sizes="@Model.Sizes" alt="" />
+    </div>
+    <div class="work-card-copy">
+        @if (project.IsSample)
+        {
+            <p class="sample-tag">Sample project</p>
+        }
+        <p class="eyebrow mt-3">@project.Neighbourhood · <time datetime="@project.CompletedIso">@project.CompletedLabel(CultureInfo.CurrentCulture)</time></p>
+        @if (Model.HeadingLevel == 2)
+        {
+            <h2 class="@(Model.Large ? "text-h2" : "text-h3") mt-2"><a class="work-card-link" href="@href">@project.Title</a></h2>
+        }
+        else
+        {
+            <h3 class="text-h3 mt-2"><a class="work-card-link" href="@href">@project.Title</a></h3>
+        }
+        <p class="text-ink-2 mt-2">@project.Summary(CultureInfo.CurrentCulture)</p>
+    </div>
+</article>

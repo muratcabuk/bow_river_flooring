@@ -112,4 +112,7 @@
     </div>
 </section>
 
+@{ var recentWork = new RecentWorkModel("Recent interior jobs.", Work.InCategory(SiteCatalog.Interior)); }
+<partial name="_RecentWork" model="recentWork" />
+
 <partial name="_CrossCategory" model="crossLink" />

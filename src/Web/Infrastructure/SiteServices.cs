@@ -1,6 +1,7 @@
 using BowRiver.Web.Company;
 using BowRiver.Web.Localization;
 using BowRiver.Web.Requests;
+using BowRiver.Web.Work;
 using BowRiver.Web.Seo;
 using BowRiver.Web.TagHelpers;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -24,6 +25,7 @@ public static class SiteServices
         services.AddSingleton<SiteUrls>();
         services.AddSingleton<SiteShell>();
         services.AddSingleton<SvgIcons>();
+        services.AddSingleton<IWorkCatalog, WorkCatalog>();
 
         services.AddRouting(options =>
         {

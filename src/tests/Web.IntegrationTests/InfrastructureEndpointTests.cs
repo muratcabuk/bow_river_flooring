@@ -33,6 +33,7 @@ public sealed class InfrastructureEndpointTests(SiteFactory factory) : IClassFix
             "https://bowriverflooringyyc.ca/en-ca/privacy",
             "https://bowriverflooringyyc.ca/en-ca/faq/choosing",
             "https://bowriverflooringyyc.ca/en-ca/faq/installation",
+            .. BowRiver.Web.Work.WorkQueries.PublicPages(new BowRiver.Web.Work.WorkCatalog()).Select(page => "https://bowriverflooringyyc.ca/en-ca" + page.PagePath),
         ]);
         urls.ShouldAllBe(u => u.Element(ns + "lastmod")!.Value.EndsWith('Z'));
         urls.ShouldAllBe(u => u.Elements(XName.Get("link", "http://www.w3.org/1999/xhtml")).Count() == 2);

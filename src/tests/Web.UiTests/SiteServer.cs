@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Hosting;
+using BowRiver.Web.Work;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Playwright;
 
@@ -34,7 +36,10 @@ public sealed class SiteServer : IAsyncLifetime
         {
             // The measure form treats posts within seconds of loading as bots; tests fill it instantly.
             _baseFactory = new WebApplicationFactory<Program>();
-            _factory = _baseFactory.WithWebHostBuilder(host => host.UseSetting("MeasureRequest:MinimumFillSeconds", "0"));
+            // "Our work" gets one extra project with a before and after pair, so the slider can be tested.
+            _factory = _baseFactory.WithWebHostBuilder(host => host
+                .UseSetting("MeasureRequest:MinimumFillSeconds", "0")
+                .ConfigureTestServices(services => services.AddSingleton<IWorkCatalog>(new UiTestWorkCatalog())));
             _factory.UseKestrel(0);
             _factory.StartServer();
             var addresses = _factory.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!;

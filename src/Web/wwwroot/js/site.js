@@ -131,10 +131,29 @@
     if (!img || img.complete) go(); else { img.addEventListener("load", go); img.addEventListener("error", go); }
   }
 
+  // Before and after (spec 010): the server renders both photos side by side and a hidden range
+  // control; here they are stacked and the range moves the divider.
+  function initCompare() {
+    document.querySelectorAll("[data-compare]").forEach(function (figure) {
+      var control = figure.querySelector(".compare-control");
+      var range = control && control.querySelector("input[type=range]");
+      if (!range) return;
+      var update = function () {
+        figure.style.setProperty("--pos", range.value + "%");
+        range.setAttribute("aria-valuetext", range.value + "% before, " + (100 - range.value) + "% after");
+      };
+      range.addEventListener("input", update);
+      update();
+      control.hidden = false;
+      figure.classList.add("is-live");
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initMenu();
     initSlider();
     initHeroReveal();
+    initCompare();
   });
 })();
