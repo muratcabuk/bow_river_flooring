@@ -1,6 +1,6 @@
 # 004 — Build and deploy workflow
 
-Status: Implemented (2026-12-09). The first deployment runs after this change is merged to `main`.
+Status: Done (2026-12-10). The first deployment succeeded.
 
 ## Context
 
@@ -109,6 +109,26 @@ Out of scope:
   - the first deployment runs after merge.
 
   Record the result here.
+- **First run (2026-12-10, run 48487263388, merge of PR #3):**
+  - Failed at the GHCR push with `denied: permission_denied: read_package`.
+  - The package `bow-river-flooring-web` was created by hand at 01:59 with a `latest` tag, before the workflow existed. It is not linked to any repository, so the repository's `GITHUB_TOKEN` has no write access.
+  - Fix: in the package settings, Manage Actions access → `bow_river_flooring` → Write. Then rerun the failed job.
+  - The deploy job was skipped, so Azure was not touched.
+  - The owner stopped the Container App overnight.
+- **Rerun (2026-12-10, run 48487263388 attempt 2):**
+  - The owner granted the repository Write access in the package's Manage Actions access. The build job pushed the image (`sha256:c6559c9e...`).
+  - Azure OIDC login succeeded, but `az containerapp update` failed with `The containerapp 'bow-river-flooring-web' does not exist` (resource group `rg-bow-river-flooring`).
+  - Cause: the `AZURE_CONTAINER_APP` variable held the wrong name. The owner corrected it to `ca-bowriverflooring-web`.
+- **Rerun (2026-12-10, attempt 3):**
+  - `az containerapp update` succeeded, but revision `ca-bowriverflooring-web--0000004` went to `Failed`.
+  - The same image digest, pulled from GHCR and run locally, is `linux/amd64`, runs as a non-root user, listens on 8080 and answers 200 on `/healthz/live` and `/healthz/ready`. The image itself is healthy; the cause is in the Container App configuration (registry credentials, target port or probes). The owner checks the revision's system logs.
+  - Diagnosis (read-only, Azure CLI): the image was pulled and started, then the liveness probe failed 11 times and the container was killed (`ProbeFailure`). The liveness probe path is `" /healthz/live"` with a leading space. Revision `--0000001` (`:latest`) still serves traffic.
+  - Also found: `minReplicas` is 0, but `AGENTS.md` requires 1. Ingress (external, port 8080, HTTPS only), the readiness and startup probes, `maxReplicas: 1`, single revision mode and the GHCR registry secret match the checklist.
+  - The owner fixed the liveness probe path and set `minReplicas` to 1 in the portal.
+- **Rerun (2026-12-10, attempt 4): succeeded.**
+  - Revision `ca-bowriverflooring-web--0000008` runs the image by digest (`sha256:c6559c9e...`) and takes 100% of the traffic. The post-deploy check on `/healthz/ready` passed.
+  - Smoke test on `https://ca-bowriverflooring-web.wonderfulmushroom-5bf588d5.canadacentral.azurecontainerapps.io`: `/` → 302 to `/en-ca/`, `/en-ca/` → 200, HTTP → 301 to HTTPS.
+  - The Container App settings checklist (open point 4) is confirmed by reading the live configuration.
 
 ## Acceptance criteria
 
@@ -119,4 +139,4 @@ Out of scope:
 
 ## Status
 
-Implemented (2026-12-09). Waiting for the first run on GitHub and the owner's confirmation of the Container App settings checklist (open points 2 and 4).
+Done (2026-12-10). The first deployment succeeded and the Container App settings checklist is confirmed. All acceptance criteria are met.
