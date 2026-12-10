@@ -26,4 +26,5 @@
   3. [x] The deploy step failed with `The containerapp 'bow-river-flooring-web' does not exist`. Check the app and resource group names and give the managed identity a role on the app (see spec 004), then rerun the failed job and watch the deploy to the end.
   4. [x] Record the result in spec 004.
 - [ ] Ask the owner to review the six new detail pages (spec 005): Hardwood, Laminate, Vinyl, Tile, Baseboards and Area rugs. Confirm or correct the claims listed in [spec 005](specs/005-material-detail-pages.md#claims-to-confirm). Real photos replace the Unsplash samples later.
-- [ ] Next piece of work after spec 005: the FAQ. The owner said it will be handled separately; the new detail pages deliberately have no FAQ section.
+- [x] Next piece of work after spec 005: the FAQ. The owner said it will be handled separately; the new detail pages deliberately have no FAQ section. Done in [spec 006](specs/006-faq.md) on 2026-12-10.
+- [ ] Ask the owner to review the FAQ pages (`/en-ca/faq/choosing`, `/en-ca/faq/installation`) and confirm or correct the claims listed in [spec 006](specs/006-faq.md#claims-to-confirm), such as showroom visits without booking and installation times.

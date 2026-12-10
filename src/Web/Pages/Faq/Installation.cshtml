@@ -1,0 +1,82 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Installation and Care: Questions and Answers",
+        Description = "What to expect when a new floor goes in, from the measure visit to install day, and how to care for hardwood, laminate, vinyl, tile and carpet in Calgary.",
+        OgImage = "img/photos/plank-install-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("FAQ", IsHome: true, Fragment: "faq"), new Crumb("Installation and care")],
+        "FAQ · Installation and care",
+        "Installation and care",
+        "What happens before, during and after a new floor goes in.",
+        new Photo("plank-install", 1440, 960, "Sample photo: an installer kneeling on the floor, fitting a wood-look vinyl plank against the wall."),
+        Compact: true);
+
+    var before = new FaqSectionModel("before-the-install", "01 · Before the install", "Planning the job.",
+    [
+        new FaqEntry("install-it-myself", "Can I install the floor myself?",
+            @<text>Click-together floors are sold to homeowners, so it can be done. Most problems with a new floor start underneath it, though: an uneven slab, a skipped moisture test, a missing expansion gap. Many manufacturers' warranties also depend on how the floor was put down. We recommend a professional installation, especially on stairs, over concrete and for tile.</text>),
+        new FaqEntry("measure-visit", "What happens at the measure visit?",
+            @<text>We measure every room, check the subfloor for flatness and moisture, and look at doorways, stairs and where one floor meets another. Then we talk through the options. The quote lists each part of the job on its own line: materials, removal of the old floor, preparation and installation.</text>),
+        new FaqEntry("old-floor", "Do you take the old floor away?",
+            @<text>Yes. Taking up and disposing of the old carpet, laminate or tile is its own line on the quote, so you can see exactly what it costs.</text>),
+        new FaqEntry("move-furniture", "Do I need to move the furniture?",
+            @<text>Clear small items and anything fragile. Tell us about large pieces when we measure and we will plan for them in the quote.</text>),
+        new FaqEntry("acclimatise", "Does the new floor need to sit in the house first?",
+            @<text>Some floors do. Hardwood, solid or engineered, usually rests in the room for a few days so it can settle to the indoor air. Many laminate and vinyl products need a day or none at all. We follow each maker's instructions and tell you when the delivery will arrive.</text>),
+    ]);
+
+    var day = new FaqSectionModel("installation-day", "02 · On the day", "What to expect.",
+    [
+        new FaqEntry("how-long", "How long does an installation take?",
+            @<text>Carpet in a bedroom usually takes a few hours, and a typical main floor in laminate or vinyl takes one to two days. Hardwood takes two to three days. A tiled bathroom also takes two to three days, because the mortar and grout need time to cure. The schedule comes with the quote.</text>),
+        new FaqEntry("be-home", "Do I need to be home?",
+            @<text>Someone should be there at the start, to confirm the plan and the transitions, and at the end, to walk the finished floor with the installer. In between, you are free to come and go.</text>),
+        new FaqEntry("noise-and-dust", "Will there be noise and dust?",
+            @<text>Some. Pulling up an old floor and cutting new boards is noisy, so we cut outside or in the garage when we can. Tile and hardwood make the most dust; we cover doorways and vents around the rooms we are working in.</text>),
+        new FaqEntry("walk-on-it", "When can we walk on the new floor?",
+            @<text>Carpet, laminate and floating vinyl can be walked on right away. Tile needs the grout to cure first; we leave you the exact time on the day.</text>),
+        new FaqEntry("furniture-back", "When can the furniture go back?",
+            @<text>On carpet, laminate and floating vinyl, the same day. On glued floors and tile, wait until the adhesive or grout has cured, usually a day or two. Put felt pads under the legs first, and lift heavy pieces rather than dragging them.</text>),
+    ]);
+
+    var care = new FaqSectionModel("living-with-the-floor", "03 · Living with the new floor", "Keeping it looking new.",
+    [
+        new FaqEntry("hardwood-humidity", "Does hardwood need a humidifier in Calgary?",
+            @<text>Often, yes. In winter the furnace dries the air far below what wood likes, and the boards shrink and open small gaps. Keeping the house between 35 and 45 percent humidity, usually with a humidifier on the furnace, keeps that movement small. Engineered boards cope better than solid ones. More on the <a href="@Url.SitePage("/Flooring/Hardwood")">hardwood page</a>.</text>),
+        new FaqEntry("clean-hardwood", "How should I clean a hardwood floor?",
+            @<text>Sweep or vacuum often, because grit scratches like sandpaper. Clean with a product made for wood floors on a barely damp mop, never a wet or steam mop. Vinegar and strong household cleaners dull the finish. Keep felt pads under furniture, and keep rubber-backed mats off the wood.</text>),
+        new FaqEntry("sunlight", "Will sunlight change the colour of my floor?",
+            @<text>Over time, yes, especially wood. Pale species tend to darken and dark ones to lighten. Shading the brightest windows at midday and moving rugs now and then keep the change even across the room.</text>),
+        new FaqEntry("clean-laminate-vinyl", "How do I clean laminate and luxury vinyl?",
+            @<text>Wipe spills as they happen. Vacuum on the hard-floor setting, then mop with a well-wrung microfibre mop and a pH-neutral cleaner. Leave out abrasive powders, wax and vinegar, which dull the surface, and never use a steam mop on laminate.</text>),
+        new FaqEntry("door-mats", "Which door mats are safe for a new floor?",
+            @<text>Put a mat at every outside door to catch grit and salt, but check the backing. Some rubber and latex backings leave yellow marks on vinyl and trap moisture against wood. Choose mats labelled safe for your type of floor.</text>),
+        new FaqEntry("tile-and-grout", "How do I keep tile and grout clean?",
+            @<text>Sweep, then mop with warm water and a little pH-neutral tile cleaner. Check the tile maker's advice before using anything stronger. In winter, rinse road salt off entry tile, and reseal cement grout every year or two.</text>),
+        new FaqEntry("carpet-cleaning", "How often should carpet be cleaned?",
+            @<text>Vacuum at least once a week, and more often on stairs and in hallways. Every 12 to 18 months, have it deep-cleaned by hot-water extraction, which lifts the soil a vacuum leaves behind and helps the pile spring back.</text>),
+    ]);
+
+    var sections = new[] { before, day, care };
+    var intro = new FaqIntroModel("From the first measure to the years after, in the order it happens. If your question isn't here, call us; it is usually a short answer.", sections);
+
+    var other = new CrossCategoryModel(
+        "other-faq-title", "glacier", "More questions", "Choosing a floor",
+        "Which floor suits which room, and how carpet, hardwood, laminate, vinyl and tile compare.",
+        "See questions about choosing", "/Faq/Choosing");
+}
+
+<partial name="_DetailHero" model="hero" />
+
+<partial name="_FaqIntro" model="intro" />
+
+@foreach (var group in sections)
+{
+    <partial name="_FaqSection" model="group" />
+}
+
+<partial name="_CrossCategory" model="other" />

@@ -89,6 +89,35 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
         }
     }
 
+    [Theory]
+    [InlineData("/en-ca/faq/choosing")]
+    [InlineData("/en-ca/faq/installation")]
+    public async Task Faq_pages_show_every_answer_as_text_with_an_anchor_per_question(string path)
+    {
+        using var response = await factory.CreateSiteClient().GetAsync(path, TestContext.Current.CancellationToken);
+        var doc = await SiteFactory.ParseAsync(response);
+
+        var questions = doc.QuerySelectorAll("dl.faq dt");
+        questions.Length.ShouldBeGreaterThanOrEqualTo(10);
+        questions.ShouldAllBe(q => !string.IsNullOrEmpty(q.Id) && q.NextElementSibling!.LocalName == "dd"
+            && q.NextElementSibling.TextContent.Trim().Length > 0);
+        questions.Select(q => q.Id).Distinct().Count().ShouldBe(questions.Length);
+        // Answers are plain text: no details/summary or hidden content to expand.
+        doc.QuerySelectorAll("main details, main [hidden]").ShouldBeEmpty();
+        doc.QuerySelector("nav[aria-label=Breadcrumb] a[href='/en-ca/#faq']").ShouldNotBeNull();
+    }
+
+    [Fact]
+    public async Task Home_faq_section_links_to_both_faq_pages()
+    {
+        using var response = await factory.CreateSiteClient().GetAsync("/en-ca/", TestContext.Current.CancellationToken);
+        var doc = await SiteFactory.ParseAsync(response);
+
+        var links = doc.GetElementById("faq")!.QuerySelectorAll("a").Select(a => a.GetAttribute("href")).ToList();
+        links.ShouldContain("/en-ca/faq/choosing");
+        links.ShouldContain("/en-ca/faq/installation");
+    }
+
     [Fact]
     public async Task Every_catalog_item_has_a_detail_page_linked_from_its_section_and_the_home_page()
     {

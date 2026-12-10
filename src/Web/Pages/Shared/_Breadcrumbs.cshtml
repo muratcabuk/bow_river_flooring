@@ -6,11 +6,11 @@
             <li>
                 @if (crumb.IsHome)
                 {
-                    <a href="@SiteRequest.HomePath(Context)">@crumb.Label</a>
+                    <a href="@(SiteRequest.HomePath(Context) + (crumb.Fragment is null ? "" : "#" + crumb.Fragment))">@crumb.Label</a>
                 }
                 else if (crumb.Page is not null)
                 {
-                    <a href="@Url.SitePage(crumb.Page)">@crumb.Label</a>
+                    <a href="@Url.SitePage(crumb.Page, crumb.Fragment)">@crumb.Label</a>
                 }
                 else
                 {

@@ -1,0 +1,16 @@
+@model FaqIntroModel
+@* Opening of an FAQ page: a lead paragraph and a jump list to the question groups below. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-label="Introduction">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <p class="text-lead text-ink-2 lg:col-span-6">@Model.Lead</p>
+        <nav class="lg:col-span-4 lg:col-start-8" aria-label="On this page">
+            <p class="eyebrow">On this page</p>
+            <ul class="mt-4 grid">
+                @foreach (var group in Model.Sections)
+                {
+                    <li class="rule"><a class="flex items-center justify-between min-h-12" href="#@group.Id">@group.Heading <icon name="arrow-right" /></a></li>
+                }
+            </ul>
+        </nav>
+    </div>
+</section>

@@ -49,21 +49,23 @@ public static class SiteCatalog
 public static class PublicPages
 {
     private static readonly DateTimeOffset FirstRelease = new(2026, 12, 9, 0, 0, 0, TimeSpan.Zero);
-    private static readonly DateTimeOffset DetailPagesRelease = new(2026, 12, 10, 0, 0, 0, TimeSpan.Zero);
+    private static readonly DateTimeOffset SecondRelease = new(2026, 12, 10, 0, 0, 0, TimeSpan.Zero);
 
     public static IReadOnlyList<PublicPage> All { get; } =
     [
         new("/", FirstRelease),
         new("/flooring", FirstRelease),
         new("/flooring/carpet", FirstRelease),
-        new("/flooring/hardwood", DetailPagesRelease),
-        new("/flooring/laminate", DetailPagesRelease),
-        new("/flooring/vinyl", DetailPagesRelease),
-        new("/flooring/tile", DetailPagesRelease),
+        new("/flooring/hardwood", SecondRelease),
+        new("/flooring/laminate", SecondRelease),
+        new("/flooring/vinyl", SecondRelease),
+        new("/flooring/tile", SecondRelease),
         new("/interior", FirstRelease),
         new("/interior/wall-panelling", FirstRelease),
-        new("/interior/baseboards", DetailPagesRelease),
-        new("/interior/area-rugs", DetailPagesRelease),
+        new("/interior/baseboards", SecondRelease),
+        new("/interior/area-rugs", SecondRelease),
         new("/about", FirstRelease),
+        new("/faq/choosing", SecondRelease),
+        new("/faq/installation", SecondRelease),
     ];
 }
