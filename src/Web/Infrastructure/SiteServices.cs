@@ -1,9 +1,12 @@
 using BowRiver.Web.Company;
 using BowRiver.Web.Localization;
+using BowRiver.Web.Requests;
 using BowRiver.Web.Seo;
 using BowRiver.Web.TagHelpers;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
 
 namespace BowRiver.Web.Infrastructure;
 
@@ -51,7 +54,39 @@ public static class SiteServices
 
         services.AddHealthChecks();
         services.AddSiteSecurityHeaders();
+        services.AddMeasureRequests();
         return builder;
+    }
+
+    /// <summary>The "Book a free measure" form (decision 0004, spec 008).</summary>
+    private static void AddMeasureRequests(this IServiceCollection services)
+    {
+        services.AddOptions<MeasureRequestOptions>().BindConfiguration(MeasureRequestOptions.Section).ValidateDataAnnotations().ValidateOnStart();
+        services.AddSingleton<FormStamp>();
+        services.AddSingleton<IMeasureRequestSender, NotConfiguredMeasureRequestSender>();
+
+        // Only form posts are limited, per client address (the forwarded one behind the ingress).
+        services.AddRateLimiter(limiter =>
+        {
+            limiter.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            limiter.AddPolicy(MeasureRequestRateLimit.Policy, context =>
+            {
+                if (!HttpMethods.IsPost(context.Request.Method))
+                {
+                    return RateLimitPartition.GetNoLimiter("read");
+                }
+
+                var options = context.RequestServices.GetRequiredService<Microsoft.Extensions.Options.IOptions<MeasureRequestOptions>>().Value;
+                return RateLimitPartition.GetFixedWindowLimiter(
+                    context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                    _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = options.PermitLimit,
+                        Window = TimeSpan.FromMinutes(options.WindowMinutes),
+                        QueueLimit = 0,
+                    });
+            });
+        });
     }
 
     private static void AddSiteSecurityHeaders(this IServiceCollection services) =>

@@ -44,6 +44,8 @@ public static class PublicPageData
         { "/en-ca/interior/carpet", "Carpet and Stair Runners | Bow River Flooring & Decor" },
         { "/en-ca/interior/area-rugs", "Area Rugs and Runners | Bow River Flooring & Decor" },
         { "/en-ca/about", "About Us | Bow River Flooring & Decor" },
+        { "/en-ca/book-a-measure", "Book a Free Measure | Bow River Flooring & Decor" },
+        { "/en-ca/privacy", "Privacy Notice | Bow River Flooring & Decor" },
         { "/en-ca/faq/choosing", "Choosing a Floor: Questions and Answers | Bow River Flooring & Decor" },
         { "/en-ca/faq/installation", "Installation and Care: Questions and Answers | Bow River Flooring & Decor" },
     };

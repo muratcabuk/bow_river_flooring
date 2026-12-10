@@ -17,6 +17,7 @@
   --c-sand: #ece3d4;
   --c-scrim: rgb(18 24 27 / 0.62);
   --c-focus: #00679d;
+  --c-error: #a4231b;       /* form errors; AA on limestone and raised */
   --c-oak: #c49a68;         /* board tones: used only inside drawn swatches */
   --c-walnut: #6b4b33;
   --c-slate: #8c8f8c;
@@ -41,6 +42,7 @@
   --c-sand: #3a342c;
   --c-scrim: rgb(20 22 24 / 0.66);
   --c-focus: #67bfe8;
+  --c-error: #ff9e94;
   --c-oak: #9a7853;
   --c-walnut: #57402c;
   --c-slate: #6d706d;
@@ -65,6 +67,7 @@
     --c-sand: #3a342c;
     --c-scrim: rgb(20 22 24 / 0.66);
     --c-focus: #67bfe8;
+    --c-error: #ff9e94;
     --c-oak: #9a7853;
     --c-walnut: #57402c;
     --c-slate: #6d706d;
@@ -92,6 +95,7 @@
   --color-slate: var(--c-slate);
   --color-trim: var(--c-trim);
   --color-on-photo: var(--c-on-photo);
+  --color-error: var(--c-error);
 }
 
 @theme {

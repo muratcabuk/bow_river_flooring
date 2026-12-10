@@ -154,7 +154,7 @@ Even though the site is static, these rules apply wherever dates are displayed (
 - Admin panel, user login, Identity
 - Database and EF Core
 - Blob Storage and file uploads
-- Contact form and email sending
+- Other contact forms, and email sending beyond the "Book a free measure" form ([decision 0004](docs/decisions/0004-measure-request-form.md))
 - Languages other than English (even if the infrastructure is ready)
 - Running tests in CI; Jira, Confluence, and SonarQube
 
@@ -298,7 +298,7 @@ The site must not look machine-generated. Check every page against the following
 
 ## 15. Out of Scope
 
-- **Not included for now:** Admin panel and its styles (`admin.css`), TinyMCE and a rich text editor, file upload interface, contact form, visible language selector
+- **Not included for now:** Admin panel and its styles (`admin.css`), TinyMCE and a rich text editor, file upload interface, contact forms other than "Book a free measure" ([decision 0004](docs/decisions/0004-measure-request-form.md)), visible language selector
 - **Not included unless explicitly requested:** React, Next.js, or any SPA; indexable content generated through JS
 
 # Tools and Technologies for AI Agents
@@ -331,6 +331,7 @@ The site must not look machine-generated. Check every page against the following
 
 # Change History
 
+- 2026-12-10: Allowed the "Book a free measure" request form and its email sending ([decision 0004](docs/decisions/0004-measure-request-form.md)). Other contact forms and file uploads stay out of scope.
 - 2026-12-09: Clarified shared Razor UI structure: a root layout, centrally editable category and detail structures, and reusable UI pieces without mandatory file names or a layout per page type.
 - 2026-12-09: Corrected the Canadian English URL prefix to `/en-ca/` (BCP 47 order: language, then region). The earlier `/ca-en/` was a typo by the owner; `ca` alone is the language code for Catalan.
 - 2026-12-09: Added `tools/visual-check/` (Playwright CLI and screenshot scripts) for local visual verification, documented in `docs/tools/visual-check.md`, and allowed agent tooling under `tools/` in the root.
