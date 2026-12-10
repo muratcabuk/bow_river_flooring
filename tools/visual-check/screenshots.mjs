@@ -41,13 +41,16 @@ for (const theme of themes) {
       await page.goto(baseUrl + path, { waitUntil: "networkidle" });
 
       // Scroll through the page so lazy images load, then wait until every image is decoded.
+      // Each wait is capped: a lazy image that is never shown (for example hidden at this width)
+      // never decodes, and an uncapped wait hung the whole run. Such an image is reported below.
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 600) {
           window.scrollTo(0, y);
           await new Promise(r => setTimeout(r, 60));
         }
         window.scrollTo(0, 0);
-        await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+        const capped = img => Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 5000))]);
+        await Promise.all([...document.images].map(capped));
       });
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
