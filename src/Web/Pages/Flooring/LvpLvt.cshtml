@@ -1,0 +1,201 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "LVP and LVT: Luxury Vinyl Plank and Tile",
+        Description = "Luxury vinyl plank and tile for Calgary homes: wood and stone looks, plank and tile sizes, click or glue-down installs, groutable LVT and vinyl on stairs.",
+        Section = NavSection.Flooring,
+        OgImage = "img/photos/grey-kitchen-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Flooring", SiteCatalog.Flooring.Page), new Crumb("LVP & LVT")],
+        "Flooring · Lifelike",
+        "LVP & LVT",
+        "Luxury vinyl plank and tile. The look of wood or stone, in the rooms where wood and stone struggle.",
+        new Photo("grey-kitchen", 1440, 960, "Sample photo: a white galley kitchen with grey, weathered wood-look vinyl planks running its full length."),
+        ShowFloor: true);
+
+    var facts = new FactStripModel("LVP and LVT at a glance",
+    [
+        new Fact("Looks", "Wood, stone, concrete"),
+        new Fact("Formats", "Plank, tile, herringbone"),
+        new Fact("Installs", "Click or glue-down"),
+        new Fact("Stairs", "Matching stair nose"),
+    ]);
+
+    var tips = new TipsModel("Four things to look at in the showroom.",
+    [
+        new Tip("Count the different boards.", "Lay out a box's worth of planks. The more different faces in the pattern, the less often the same knot repeats across the room."),
+        new Tip("Look along it, not down at it.", "Hold a sample at a low angle to the window. Grain that is embossed to match the print catches light the way real wood does."),
+        new Tip("Matte reads more like wood.", "A low-sheen finish looks natural and hides scuffs and paw prints; a glossy one shows every footprint at the patio door."),
+        new Tip("Keep one box back.", "A spare box from the same lot makes a damaged plank or tile an easy swap years later, without a shade mismatch."),
+    ]);
+}
+
+<partial name="_DetailHero" model="hero" />
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="intro-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">Why LVP and LVT</p>
+            <h2 id="intro-title" class="text-h2 mt-3">A wood or stone look without the upkeep.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid gap-5 text-lead text-ink-2">
+            <p>LVP is luxury vinyl cut and printed as planks, to look like wood. LVT is the same material cut as tiles, to look like stone, slate or concrete. Both are waterproof, so they go where real wood or a cold tile floor would be the wrong choice.</p>
+            <p>This page is about choosing the look, the size and the way it goes down. For the cores, wear layers and basement slabs behind them, see the <a class="underline underline-offset-4" href="@Url.SitePage("/Flooring/Vinyl")">vinyl page</a>.</p>
+        </div>
+    </div>
+</section>
+
+@* Plan view: staggered planks on the start side, tiles with grout lines on the end side. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="format-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <figure class="lg:col-span-6 bg-paper-2 p-6 sm:p-10">
+            <svg class="drawing" viewBox="0 0 240 120" role="img" aria-labelledby="plan-t">
+                <title id="plan-t">Floor plan seen from above. On one side, wood-look planks laid in rows with staggered end joints. On the other, stone-look tiles laid in a grid with narrow grout lines between them.</title>
+                <rect class="tone-oak" x="8" y="12" width="80" height="12" />
+                <rect class="tone-oak" x="88" y="12" width="28" height="12" />
+                <rect class="tone-oak" x="8" y="24" width="40" height="12" />
+                <rect class="tone-oak" x="48" y="24" width="68" height="12" />
+                <rect class="tone-oak" x="8" y="36" width="60" height="12" />
+                <rect class="tone-oak" x="68" y="36" width="48" height="12" />
+                <rect class="tone-oak" x="8" y="48" width="20" height="12" />
+                <rect class="tone-oak" x="28" y="48" width="80" height="12" />
+                <rect class="tone-oak" x="108" y="48" width="8" height="12" />
+                <rect class="tone-oak" x="8" y="60" width="70" height="12" />
+                <rect class="tone-oak" x="78" y="60" width="38" height="12" />
+                <rect class="tone-oak" x="8" y="72" width="30" height="12" />
+                <rect class="tone-oak" x="38" y="72" width="78" height="12" />
+                <rect class="tone-oak" x="8" y="84" width="50" height="12" />
+                <rect class="tone-oak" x="58" y="84" width="58" height="12" />
+                <rect class="tone-oak" x="8" y="96" width="10" height="12" />
+                <rect class="tone-oak" x="18" y="96" width="80" height="12" />
+                <rect class="tone-oak" x="98" y="96" width="18" height="12" />
+                <rect class="tone-line" x="124" y="12" width="108" height="96" />
+                <rect class="tone-slate" x="125.5" y="13.5" width="33" height="21" />
+                <rect class="tone-slate" x="161.5" y="13.5" width="33" height="21" />
+                <rect class="tone-slate" x="197.5" y="13.5" width="33" height="21" />
+                <rect class="tone-slate" x="125.5" y="37.5" width="33" height="21" />
+                <rect class="tone-slate" x="161.5" y="37.5" width="33" height="21" />
+                <rect class="tone-slate" x="197.5" y="37.5" width="33" height="21" />
+                <rect class="tone-slate" x="125.5" y="61.5" width="33" height="21" />
+                <rect class="tone-slate" x="161.5" y="61.5" width="33" height="21" />
+                <rect class="tone-slate" x="197.5" y="61.5" width="33" height="21" />
+                <rect class="tone-slate" x="125.5" y="85.5" width="33" height="21" />
+                <rect class="tone-slate" x="161.5" y="85.5" width="33" height="21" />
+                <rect class="tone-slate" x="197.5" y="85.5" width="33" height="21" />
+            </svg>
+        </figure>
+        <div class="lg:col-span-5 lg:col-start-8">
+            <p class="eyebrow">01 · Plank or tile</p>
+            <h2 id="format-title" class="text-h2 mt-3">Same material, two ways to cut it.</h2>
+            <ol class="legend mt-8">
+                <li><span class="key tone-oak" aria-hidden="true"></span><div><strong>LVP, the plank</strong><span class="text-ink-2">Long boards with staggered ends, printed and textured like oak, hickory or weathered barn wood.</span></div></li>
+                <li><span class="key tone-slate" aria-hidden="true"></span><div><strong>LVT, the tile</strong><span class="text-ink-2">Squares and rectangles printed like slate, marble, limestone or polished concrete.</span></div></li>
+                <li><span class="key tone-line" aria-hidden="true"></span><div><strong>Grout line</strong><span class="text-ink-2">Groutable LVT leaves a small gap that is filled like real tile. Click LVT has the joint printed or bevelled instead.</span></div></li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="real-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">02 · What makes it look real</p>
+            <h2 id="real-title" class="text-h2 mt-3">Four details to compare between samples.</h2>
+        </div>
+        <dl class="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-x-10">
+            <div class="rule py-5"><dt class="font-display text-h3">Texture</dt><dd class="text-ink-2 mt-1">On better planks the grooves follow the printed grain, so knots and lines feel the way they look. Flat or random texture gives it away.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Edges</dt><dd class="text-ink-2 mt-1">A small bevel along each board shows the outline of every plank, as on wood. Square edges read as one smooth sheet.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Variation</dt><dd class="text-ink-2 mt-1">How many different board faces there are before the pattern repeats. Too few, and the same knot shows up every few steps.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Sheen</dt><dd class="text-ink-2 mt-1">Matte and low-sheen finishes look most like oiled wood or honed stone, and they hide wear best.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="size-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">03 · Sizes</p>
+            <h2 id="size-title" class="text-h2 mt-3">Bigger pieces, calmer room.</h2>
+            <p class="text-ink-2 mt-4">Sizes vary by maker; these are the common ranges. Wide, long planks suit open main floors; smaller formats suit small rooms and patterns.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="size-cap">
+            <table class="data min-w-[38rem]">
+                <caption id="size-cap" class="sr-only">LVP and LVT formats and sizes</caption>
+                <thead><tr><th scope="col">Format</th><th scope="col">Common size</th><th scope="col">Looks like</th><th scope="col">Good for</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Standard plank</th><td>About 7 × 48 in</td><td>Classic strip oak</td><td>Bedrooms, basements, rentals</td></tr>
+                    <tr><th scope="row">Wide plank</th><td>9 in or wider, 60 in or longer</td><td>Wide-board hardwood</td><td>Open main floors, long halls</td></tr>
+                    <tr><th scope="row">Herringbone</th><td>Short blocks, left and right</td><td>Parquet</td><td>Entries, dining rooms</td></tr>
+                    <tr><th scope="row">Rectangle tile</th><td>12 × 24 in</td><td>Slate, limestone</td><td>Bathrooms, laundry rooms</td></tr>
+                    <tr><th scope="row">Large tile</th><td>18 × 36 or 24 × 24 in</td><td>Concrete, marble</td><td>Kitchens, mudrooms</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="mt-[var(--spacing-section)] bg-glacier" aria-labelledby="install-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="photo aspect-[4/5] lg:col-span-4">
+            <responsive-img name="stone-bath" widths="480 960" width="960" height="1440" sizes="(min-width: 64rem) 30vw, 100vw"
+                            alt="Sample photo: a bathroom with large grey stone-look tiles on the floor and walls, a freestanding tub and a woven basket." />
+        </div>
+        <div class="lg:col-span-6 lg:col-start-6">
+            <p class="eyebrow">04 · How it goes down</p>
+            <h2 id="install-title" class="text-h2 mt-3">Click together, or glued to the floor.</h2>
+            <dl class="mt-6 grid">
+                <div class="rule py-4"><dt class="font-display text-h3">Click</dt><dd class="text-ink-2 mt-1">Boards lock edge to edge and float over the subfloor. Quick to install and walkable the same day. The usual choice for basements and main floors.</dd></div>
+                <div class="rule py-4"><dt class="font-display text-h3">Glue-down</dt><dd class="text-ink-2 mt-1">Thinner pieces bonded to a flat subfloor. Stays put under rolling chairs, in very large rooms and in sunny spots where floating floors can move.</dd></div>
+                <div class="rule py-4"><dt class="font-display text-h3">Groutable LVT</dt><dd class="text-ink-2 mt-1">Glued down with a gap, then grouted. Looks like real tile on a bathroom floor but feels warmer and won't crack.</dd></div>
+                <div class="rule py-4"><dt class="font-display text-h3">On stairs</dt><dd class="text-ink-2 mt-1">Each tread and riser is glued, with a matching stair nose on the front edge, so the stairs match the floor above and below.</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="compare-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">05 · Against the real thing</p>
+            <h2 id="compare-title" class="text-h2 mt-3">When LVP or LVT is the better pick.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="compare-cap">
+            <table class="data min-w-[38rem]">
+                <caption id="compare-cap" class="sr-only">LVP and LVT compared with hardwood, laminate and porcelain tile</caption>
+                <thead><tr><th scope="col">Instead of</th><th scope="col">LVP or LVT wins on</th><th scope="col">The real thing wins on</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Hardwood</th><td>Water, pets, basements, price</td><td>Can be refinished; real grain; resale</td></tr>
+                    <tr><th scope="row">Laminate</th><td>Fully waterproof; quieter underfoot</td><td>Harder surface against scratches and dents</td></tr>
+                    <tr><th scope="row">Porcelain tile</th><td>Warmer, softer, no cracked tiles; faster install</td><td>Lasts for decades; takes heavy loads and heat</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@* Second motion moment (decision 0001): this frame widens to full bleed while it scrolls into view. *@
+<figure class="pt-[var(--spacing-section)]">
+    <div class="photo widen aspect-[4/3] sm:aspect-[21/9]">
+        <responsive-img name="tile-kitchen" width="1440" height="960" sizes="100vw"
+                        alt="Sample photo: a white kitchen with an island and a dining area, floored in large pale grey tiles." />
+    </div>
+    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. Large pale tiles keep an open kitchen and dining area calm; LVT gives the same look with a warmer surface.</figcaption>
+</figure>
+
+<partial name="_Tips" model="tips" />
+
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="care-title">
+    <div class="grid gap-10 lg:grid-cols-12 rule pt-10">
+        <h2 id="care-title" class="text-h2 lg:col-span-4">Care</h2>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-8 sm:grid-cols-3">
+            <div><h3 class="text-h3">Daily</h3><p class="text-ink-2 mt-2">Sweep or vacuum on the hard-floor setting. Grit dulls the textured surface first.</p></div>
+            <div><h3 class="text-h3">Grout</h3><p class="text-ink-2 mt-2">On groutable LVT, clean the grout lines as you would on tile; follow the grout maker's advice on sealing.</p></div>
+            <div><h3 class="text-h3">Chairs</h3><p class="text-ink-2 mt-2">Felt pads under chair legs and a mat under office chairs on castors.</p></div>
+        </div>
+    </div>
+</section>

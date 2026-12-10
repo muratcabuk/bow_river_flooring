@@ -2,7 +2,7 @@
 
 The website uses sample text written in the company's voice. Before launch, each statement below must be confirmed or corrected by the company. A short answer is enough: "yes", "no", or the correct fact.
 
-Where a statement appears on the site is given in brackets, so a correction can be applied everywhere it is used. Sources: [spec 005](specs/005-material-detail-pages.md#claims-to-confirm), [spec 006](specs/006-faq.md#claims-to-confirm), and the [Prototype 1](design/prototypes/claude/prototype1/PROTOTYPE_CARD.md) and [Prototype 3](design/prototypes/claude/prototype3/PROTOTYPE_CARD.md) cards.
+Where a statement appears on the site is given in brackets, so a correction can be applied everywhere it is used. Sources: [spec 005](specs/005-material-detail-pages.md#claims-to-confirm), [spec 006](specs/006-faq.md#claims-to-confirm), [spec 007](specs/007-carpet-to-interior-and-lvp-lvt.md#claims-to-confirm), and the [Prototype 1](design/prototypes/claude/prototype1/PROTOTYPE_CARD.md) and [Prototype 3](design/prototypes/claude/prototype3/PROTOTYPE_CARD.md) cards.
 
 Created 2026-12-10. Record each answer under its question, then update the site and tick the related reminder.
 
@@ -22,8 +22,8 @@ Created 2026-12-10. Record each answer under its question, then update the site 
 ## 3. Measure visit, quote and installation
 
 8. At the measure visit, do you measure every room and stair, check the subfloor for flatness and moisture, and note doors, vents and transitions? [Home, FAQ › Installation]
-9. Does the quote list each part on its own line: materials, underlay, removal of the old floor, preparation and installation? [Home, Carpet, FAQ › Installation]
-10. Do you take up and dispose of the old floor? [Home, Carpet, FAQ › Installation]
+9. Does the quote list each part on its own line: materials, underlay, removal of the old floor, preparation and installation? [Home, Interior › Carpet, FAQ › Installation]
+10. Do you take up and dispose of the old floor? [Home, Interior › Carpet, FAQ › Installation]
 11. Is the schedule given together with the quote? [FAQ › Installation]
 12. Do you tell the customer when materials will be delivered, and follow each manufacturer's acclimatisation instructions? [FAQ › Installation]
 13. Is it enough for the customer to be home only at the start of the job and at the end (to walk the finished floor with the installer)? [FAQ › Installation]
@@ -56,9 +56,12 @@ Tick what you offer; cross out what you don't:
 30. **Wall panelling:** slat walls, board and batten, wainscoting and beadboard; MDF, solid wood, veneer slats on felt, and PVC. [Wall panelling, Interior]
 31. **Trim:** baseboards (square, bevelled, colonial and craftsman profiles; 3¼ to 7¼ inches; MDF, finger-jointed pine, oak or maple, PVC), quarter round, door casing, crown, stair nosing and floor transitions. Do you offer to reinstall the old baseboards as well as replace them? [Baseboards, Interior]
 32. **Area rugs:** rugs cut from any broadloom carpet; rectangle, runner and round shapes; bound, serged and wide-border edges; rug pads for each floor type. [Area rugs, Interior]
+33. **LVP & LVT:** wood-look luxury vinyl plank and stone-look luxury vinyl tile as their own range, separate from the vinyl products above; herringbone LVP; groutable LVT. [LVP & LVT, Flooring]
+34. **LVP & LVT installs:** both click (floating) and glue-down; LVP on stairs with a matching stair nose. [LVP & LVT]
+35. **LVP & LVT sizes:** standard planks about 7 × 48 in; wide planks 9 in or wider and 60 in or longer; tiles 12 × 24, 18 × 36 and 24 × 24 in. [LVP & LVT]
 
 ## 6. Company story and photos
 
-33. Please send the company's own history text for the About page: how and when it started, and who is on the crew. The current text is marked "Sample text". [About]
-34. Please send real project photos: finished floors, stairs, panelling and rugs, and the showroom. Every photo on the site is a placeholder until then. [All pages]
-35. Will the company open a Facebook Page to replace the current personal profile link? [Header, footer]
+36. Please send the company's own history text for the About page: how and when it started, and who is on the crew. The current text is marked "Sample text". [About]
+37. Please send real project photos: finished floors, stairs, panelling and rugs, and the showroom. Every photo on the site is a placeholder until then. [All pages]
+38. Will the company open a Facebook Page to replace the current personal profile link? [Header, footer]

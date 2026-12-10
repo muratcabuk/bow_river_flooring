@@ -127,6 +127,8 @@
   .mat--hardwood { background: repeating-linear-gradient(90deg, var(--color-walnut) 0 60px, color-mix(in oklab, var(--color-walnut) 72%, black) 60px 61px), var(--color-walnut); }
   .mat--laminate { background: repeating-linear-gradient(90deg, var(--color-oak) 0 46px, color-mix(in oklab, var(--color-oak) 80%, black) 46px 47px), var(--color-oak); }
   .mat--vinyl { background: repeating-linear-gradient(90deg, var(--color-slate) 0 70px, color-mix(in oklab, var(--color-slate) 78%, black) 70px 71px), var(--color-slate); }
+  /* Grey-taupe boards laid crosswise, so the LVP tile reads apart from the vertical slate vinyl swatch. */
+  .mat--lvp { --lvp: color-mix(in oklab, var(--color-sand) 55%, var(--color-slate)); background: repeating-linear-gradient(0deg, var(--lvp) 0 15px, color-mix(in oklab, var(--lvp) 75%, black) 15px 16px), var(--lvp); }
   .mat--tile { background-color: var(--color-raised); background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
   .mat--panelling { background: repeating-linear-gradient(90deg, var(--color-oak) 0 9px, color-mix(in oklab, var(--color-ink) 70%, var(--color-walnut)) 9px 13px); }
   .mat--moulding { background:
