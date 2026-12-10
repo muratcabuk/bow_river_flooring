@@ -20,7 +20,7 @@
 # Personnel
 - Technical personnel who will be involved
   - Previous Developer's Phone: 1-403-629-2300
-  - Staff Member's Phone (Süleyman's Wife): 14039036420
+  - Staff Member's Phone: 14039036420
 
 # Resources
 - Is there company introduction copy? Awaiting text for the company introduction
@@ -31,8 +31,8 @@
 
 # Social Media
 - Is it requested? No, they will manage it themselves. Therefore, we will not manage the platforms below. However, the addresses of the existing accounts are needed. They must be added
-  - Facebook Address:
-  - Instagram Address:
+  - Facebook Address: https://www.facebook.com/profile.php?id=61595183253869 (a personal profile for now; to be replaced by a Facebook Page)
+  - Instagram Address: https://www.instagram.com/bowriverflooringandecor/
   - YouTube:
   - TikTok:
   - X (Twitter):
