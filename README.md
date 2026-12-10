@@ -59,10 +59,15 @@ docker compose up --build         # production image on http://localhost:8080/
 
 The image runs as a non-root user and listens on port 8080. Health endpoints are `/healthz/live` and `/healthz/ready`.
 
+## Deployment
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the image on every pull request to `main`. When the pull request is merged, the workflow pushes `ghcr.io/muratcabuk/bow-river-flooring-web` and deploys it to Azure Container Apps. It logs in to Azure with OIDC and the managed identity, and checks `/healthz/ready` after the deploy. CI does not run tests; run them locally before pushing. Details: [spec 004](docs/specs/004-build-and-deploy.md). The Azure resources are configured by hand ([decision 0003](docs/decisions/0003-no-infrastructure-as-code.md)).
+
 ## Where things live
 
 | Path | Contents |
 |---|---|
+| `src/deploy` | Deployment script used by the GitHub workflow |
 | `src/Web/Pages` | Razor pages; `Shared/` holds the root layout and the shared partials |
 | `src/Web/Catalog` | Categories and materials: they generate the tiles, the home page lists and the sitemap |
 | `src/Web/appsettings.json` | Company details (`Company`), the primary domain and the indexing switch (`Site`) |
