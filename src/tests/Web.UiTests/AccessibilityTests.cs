@@ -16,6 +16,8 @@ public static class AccessibilityPages
         "/en-ca/interior/baseboards",
         "/en-ca/interior/area-rugs",
         "/en-ca/about",
+        "/en-ca/faq/choosing",
+        "/en-ca/faq/installation",
         "/en-ca/not-a-page",
     };
 }

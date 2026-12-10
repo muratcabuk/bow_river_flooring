@@ -1,0 +1,84 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Choosing a Floor: Questions and Answers",
+        Description = "Answers to common questions about choosing flooring in Calgary: basements, bathrooms and kitchens, laminate or vinyl, hardwood types, tile and carpet fibres.",
+        OgImage = "img/photos/sample-fan-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("FAQ", IsHome: true, Fragment: "faq"), new Crumb("Choosing")],
+        "FAQ · Choosing",
+        "Choosing a floor",
+        "Straight answers to the questions people ask before they pick a floor.",
+        new Photo("sample-fan", 1440, 960, "Sample photo: a fan of wood-look flooring samples in shades from pale oak to dark walnut."),
+        Compact: true);
+
+    var start = new FaqSectionModel("getting-started", "01 · Getting started", "Where to begin.",
+    [
+        new FaqEntry("start-with-the-room", "Where do we start when choosing a new floor?",
+            @<text>With how the room is lived in, not with a colour. Who walks on it: children, a dog, boots coming in from the garage? Does water ever reach it, and what is underneath, wood or concrete? Those answers usually narrow the choice to one or two kinds of floor. Colour and style come after.</text>),
+        new FaqEntry("borrow-samples", "Can I borrow samples before deciding?",
+            @<text>Yes. Most boards and carpet swatches can go home with you for a few days so you can see them in morning and evening light.</text>),
+        new FaqEntry("showroom-visit", "Do I need to book before visiting the showroom?",
+            @<text>No booking is needed to look around the showroom on Bowness Road during opening hours. If you'd like time with someone to plan a whole floor, call ahead and we'll set aside an hour.</text>),
+        new FaqEntry("match-colours", "How do I pick a colour that works with my cabinets and walls?",
+            @<text>Bring something real: a cabinet door, a paint chip or a photo of the room in daylight. We lay samples beside it, both under the showroom lights and by the window. Mid-tone floors hide dust and pet hair better than very pale or very dark ones.</text>),
+    ]);
+
+    var rooms = new FaqSectionModel("room-by-room", "02 · Room by room", "Which floor goes where.",
+    [
+        new FaqEntry("basement", "Which floor suits a basement?",
+            @<text>Basements stay cooler and can see moisture, so rigid-core <a href="@Url.SitePage("/Flooring/Vinyl")">vinyl plank</a> or carpet with a moisture-resistant underpad are the usual picks. We check the slab when we measure.</text>),
+        new FaqEntry("bathroom", "What flooring can go in a bathroom?",
+            @<text>Something that doesn't mind standing water: <a href="@Url.SitePage("/Flooring/Tile")">porcelain or ceramic tile</a>, or luxury vinyl plank or tile. Sheet vinyl works too when it is sealed at the tub and along the edges. We don't recommend laminate, hardwood or carpet in a bathroom.</text>),
+        new FaqEntry("kitchen", "What works well in a kitchen?",
+            @<text>The kitchen gets dropped pans, spills and more footsteps than any other room. Luxury vinyl plank and porcelain tile handle all three. Water-resistant laminate and engineered hardwood can work as well, as long as spills are wiped up the same day. Carpet is best left out.</text>),
+        new FaqEntry("laminate-every-room", "Can laminate go in every room?",
+            @<text>In any dry room, yes: bedrooms, living rooms, halls, and most kitchens with a water-resistant range. Keep <a href="@Url.SitePage("/Flooring/Laminate")">laminate</a> out of bathrooms, laundry rooms and anywhere water can sit, because its wood-fibre core swells when it stays wet.</text>),
+        new FaqEntry("pets-and-kids", "Which floor is best with dogs and young children?",
+            @<text>Luxury vinyl plank is the easiest to live with: waterproof, quiet and tough on claws. If you want something soft, a dense cut-pile carpet in triexta or nylon cleans up well. On any hard floor, a matte or textured surface hides scratches better than a smooth, shiny one.</text>),
+    ]);
+
+    var materials = new FaqSectionModel("comparing-materials", "03 · Comparing materials", "The differences that matter.",
+    [
+        new FaqEntry("what-we-carry", "What kinds of flooring do you carry?",
+            @<text>Five families: carpet, hardwood (solid and engineered), laminate, luxury vinyl, and porcelain or ceramic tile. Around the floor we also fit wall panelling, baseboards and mouldings, and cut area rugs to size. See <a href="@Url.SitePage("/Flooring/Index")">Flooring</a> and <a href="@Url.SitePage("/Interior/Index")">Interior</a>.</text>),
+        new FaqEntry("laminate-or-vinyl", "What is the difference between laminate and luxury vinyl?",
+            @<text>They can look alike, but they are built differently. Laminate is a printed image under a very hard wear layer on a wood-fibre core: excellent against scratches, but not waterproof. Luxury vinyl is made of PVC, with a waterproof core that feels a little softer and warmer underfoot. Both click together and float over the subfloor.</text>),
+        new FaqEntry("solid-or-engineered", "Should I choose solid or engineered hardwood?",
+            @<text>Both have real wood on top. Solid boards can be sanded many times and suit main and upper floors over a wood subfloor. Engineered boards have a plywood core that stays steadier through Calgary's dry winters, and they can go over concrete and in-floor heat. More on the <a href="@Url.SitePage("/Flooring/Hardwood")">hardwood page</a>.</text>),
+        new FaqEntry("hardwood-worth-it", "Is hardwood worth the extra cost?",
+            @<text>If you plan to stay, it often is. It lasts for decades, can be refinished instead of replaced, and buyers tend to notice it when the house is sold. It asks for more care than vinyl or laminate, though: felt pads, quick clean-ups and steady indoor humidity.</text>),
+        new FaqEntry("hardwood-finish", "How do I choose a hardwood finish?",
+            @<text>Decide how the floor will be used before deciding how it looks. Matte and satin sheens and a wire-brushed surface hide everyday scratches; a high gloss shows them. Oiled finishes can be touched up in one spot, while lacquered ones are tougher from day to day. We have finished boards side by side in the showroom.</text>),
+        new FaqEntry("porcelain-or-ceramic", "Porcelain or ceramic tile: which should I choose?",
+            @<text>Porcelain is denser and takes up almost no water, so it is the better choice for entries, showers and heated floors. Ceramic is lighter and easier to cut, and it is fine on floors with light traffic. Wood-look porcelain planks give a hardwood look in rooms that get wet.</text>),
+        new FaqEntry("why-tile", "Why pick tile over other hard floors?",
+            @<text>It is the hardest-wearing floor we fit. Water, road salt and grit don't harm it, it doesn't hold on to dust, and it pairs well with in-floor heating. The trade-offs are a cooler, harder surface underfoot and a longer installation.</text>),
+        new FaqEntry("why-carpet", "Why choose carpet when hard floors are so popular?",
+            @<text>Carpet is warmer and quieter than any hard floor, it gives sure footing on stairs, and it cushions a fall. It keeps a basement on concrete comfortable, and it usually costs less per square foot than hardwood or tile.</text>),
+        new FaqEntry("carpet-fibre", "Which carpet fibre should I choose?",
+            @<text>Nylon springs back best, so it suits stairs and halls. Polyester is very soft and resists stains, but flattens sooner under heavy traffic. Triexta pairs softness with excellent stain resistance for homes with pets. Wool is natural and luxurious, and costs the most. Olefin is inexpensive and resists fading, but feels firm. The <a href="@Url.SitePage("/Flooring/Carpet")">carpet page</a> compares them in a table.</text>),
+    ]);
+
+    var sections = new[] { start, rooms, materials };
+    var intro = new FaqIntroModel("Answers to the questions we hear most often in the showroom, grouped by topic. If yours isn't here, call us or bring it to the measure visit.", sections);
+
+    var other = new CrossCategoryModel(
+        "other-faq-title", "sage", "More questions", "Installation and care",
+        "What happens at the measure visit and on installation day, and how to look after each floor afterwards.",
+        "See installation questions", "/Faq/Installation");
+}
+
+<partial name="_DetailHero" model="hero" />
+
+<partial name="_FaqIntro" model="intro" />
+
+@foreach (var group in sections)
+{
+    <partial name="_FaqSection" model="group" />
+}
+
+<partial name="_CrossCategory" model="other" />

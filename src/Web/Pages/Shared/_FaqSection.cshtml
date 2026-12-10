@@ -1,0 +1,17 @@
+@model FaqSectionModel
+@* One group of questions on an FAQ page. Answers are always-visible text; each question has an anchor. *@
+<section id="@Model.Id" class="wrap pt-[var(--spacing-section)] scroll-mt-28" aria-labelledby="@(Model.Id)-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">@Model.Eyebrow</p>
+            <h2 id="@(Model.Id)-title" class="text-h2 mt-3">@Model.Heading</h2>
+        </div>
+        <dl class="faq lg:col-span-7 lg:col-start-6">
+            @foreach (var item in Model.Items)
+            {
+                <dt id="@item.Id" class="scroll-mt-28">@item.Question</dt>
+                <dd>@item.Answer(null)</dd>
+            }
+        </dl>
+    </div>
+</section>

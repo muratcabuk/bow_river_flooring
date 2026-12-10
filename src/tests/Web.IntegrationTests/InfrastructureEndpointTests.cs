@@ -28,6 +28,8 @@ public sealed class InfrastructureEndpointTests(SiteFactory factory) : IClassFix
             "https://bowriverflooringyyc.ca/en-ca/interior/baseboards",
             "https://bowriverflooringyyc.ca/en-ca/interior/area-rugs",
             "https://bowriverflooringyyc.ca/en-ca/about",
+            "https://bowriverflooringyyc.ca/en-ca/faq/choosing",
+            "https://bowriverflooringyyc.ca/en-ca/faq/installation",
         ]);
         urls.ShouldAllBe(u => u.Element(ns + "lastmod")!.Value.EndsWith('Z'));
         urls.ShouldAllBe(u => u.Elements(XName.Get("link", "http://www.w3.org/1999/xhtml")).Count() == 2);

@@ -97,6 +97,9 @@
 
   .faq dt { font-family: var(--font-display); font-weight: 500; font-size: 1.1875rem; line-height: 1.3; }
   .faq dd { color: var(--color-ink-2); margin-block: 0.5rem 1.75rem; max-inline-size: var(--container-prose); }
+  /* Links inside an answer read as part of the sentence; inline links are exempt from the 44 px target size (WCAG 2.5.8). */
+  .faq dd a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .faq dd a:hover { text-decoration-thickness: 2px; }
 
   .site-footer { background: var(--color-paper-2); }
 
@@ -139,6 +142,9 @@
   .photo-hero > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
   /* Flooring photos: keep the lower part of the frame, where the floor is, when the hero crops. */
   .photo-hero--floor > img { object-position: 50% 80%; }
+  /* Text-heavy pages: a lower hero, so the reading starts sooner. */
+  .photo-hero--compact { min-block-size: min(24rem, 58svh); }
+  @media (min-width: 64rem) { .photo-hero--compact { min-block-size: min(26rem, 48svh); } }
   .photo-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--c-photo-scrim) 0%, var(--c-photo-scrim) 30%, transparent 78%); }
   .photo-hero-copy { position: relative; z-index: 1; align-self: end; color: var(--color-on-photo); padding-block: 2rem 2.5rem; }
   @media (min-width: 64rem) { .photo-hero-copy { padding-block-end: 3.5rem; } }
