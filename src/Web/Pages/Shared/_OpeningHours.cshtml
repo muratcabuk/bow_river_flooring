@@ -1,0 +1,10 @@
+@model CompanyOptions
+@using System.Globalization
+@using BowRiver.Web.Company
+@* Showroom hours, formatted with the page culture. Used in the footer, About and the measure page. *@
+<dl class="opening-hours">
+    @foreach (var line in OpeningHoursText.Describe(Model.OpeningHours, CultureInfo.CurrentCulture))
+    {
+        <div><dt>@line.Days</dt><dd>@line.Hours</dd></div>
+    }
+</dl>

@@ -9,6 +9,7 @@ Created 2026-12-10. Record each answer under its question, then update the site 
 ## 1. Showroom and visits
 
 1. What are the showroom's opening hours? (Not on the site yet; the FAQ refers to "opening hours".)
+   - **Answer (owner, 2026-12-10):** Monday to Saturday 9:00 to 17:00, closed on Sunday. On the site since [spec 009](specs/009-opening-hours.md).
 2. Can customers visit the showroom without an appointment during opening hours? [FAQ › Choosing]
 3. If a customer calls ahead, can someone set aside about an hour to plan a whole floor with them? [FAQ › Choosing]
 4. Can customers borrow most boards and carpet samples for a few days? [Home, FAQ › Choosing, About]

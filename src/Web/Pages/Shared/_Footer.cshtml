@@ -15,6 +15,8 @@
             <span class="eyebrow">Address</span>
             <span>@company.StreetAddress<br>@company.Locality, @company.Region @company.PostalCode</span>
             <a class="text-link" href="@company.MapUrl" rel="noopener"><icon name="map-pin" />Directions</a>
+            <span class="eyebrow mt-4">Hours</span>
+            <partial name="_OpeningHours" model="company" />
         </address>
         <div class="lg:col-span-3 grid gap-3 content-start">
             <span class="eyebrow">Call</span>

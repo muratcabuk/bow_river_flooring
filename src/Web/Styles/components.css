@@ -138,6 +138,11 @@
       repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in oklab, var(--color-walnut) 45%, transparent) 6px 8px);
     box-shadow: inset 0 0 0 6px var(--color-sand), inset 0 0 0 8px var(--color-walnut); }
 
+  /* Opening hours: day range and time on one line, wrapping under each other on narrow columns. */
+  .opening-hours { display: grid; gap: 0.25rem; }
+  .opening-hours > div { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }
+  .opening-hours dt::after { content: ":"; }
+  .opening-hours dd { margin: 0; }
   /* Request form (spec 008): full-width fields, square corners, 44 px targets, errors in words and colour. */
   .form-stack { display: grid; gap: 1.75rem; }
   .field { display: grid; gap: 0.5rem; border: 0; padding: 0; margin: 0; min-inline-size: 0; }

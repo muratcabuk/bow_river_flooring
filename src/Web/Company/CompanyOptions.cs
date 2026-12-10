@@ -36,6 +36,12 @@ public sealed class CompanyOptions
 
     public IReadOnlyList<string> AreaServed { get; set; } = [];
 
+    /// <summary>Showroom hours in local time; days not listed are closed.</summary>
+    public IReadOnlyList<OpeningHoursOptions> OpeningHours { get; set; } = [];
+
+    /// <summary>IANA zone of the showroom, for anything that compares the hours with a clock.</summary>
+    [Required] public string TimeZone { get; set; } = "America/Edmonton";
+
     public string PhoneHref => "tel:" + PhoneDial;
     public string TollFreeHref => "tel:" + TollFreeDial;
     public string EmailHref => "mailto:" + Email;

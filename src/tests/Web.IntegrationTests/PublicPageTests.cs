@@ -38,6 +38,17 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
         var jsonLd = doc.QuerySelector("script[type='application/ld+json']")!.TextContent;
         using var json = JsonDocument.Parse(jsonLd);
         json.RootElement.GetProperty("address").GetProperty("addressLocality").GetString().ShouldBe("Calgary");
+        var hours = json.RootElement.GetProperty("openingHoursSpecification").EnumerateArray().ShouldHaveSingleItem();
+        hours.GetProperty("dayOfWeek").EnumerateArray().Select(d => d.GetString())
+            .ShouldBe(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
+        hours.GetProperty("opens").GetString().ShouldBe("09:00");
+        hours.GetProperty("closes").GetString().ShouldBe("17:00");
+
+        // The showroom hours are in the footer of every page.
+        var canada = System.Globalization.CultureInfo.GetCultureInfo("en-CA");
+        var open = $"{new TimeOnly(9, 0).ToString("t", canada)} to {new TimeOnly(17, 0).ToString("t", canada)}";
+        doc.QuerySelectorAll("footer .opening-hours > div").Select(line => line.TextContent)
+            .ShouldBe(["Monday to Saturday" + open, "SundayClosed"]);
 
         // Pre-launch default: nothing is indexed until Site:AllowIndexing is switched on.
         doc.QuerySelector("meta[name=robots]")!.GetAttribute("content").ShouldBe("noindex, nofollow");

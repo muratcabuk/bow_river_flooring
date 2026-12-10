@@ -59,6 +59,30 @@ public static class StructuredData
             json["sameAs"] = sameAs;
         }
 
+        // schema.org wants English day names and 24-hour times, whatever the page culture.
+        var hours = new JsonArray();
+        foreach (var period in company.OpeningHours.Where(period => period.Days.Count > 0))
+        {
+            var days = new JsonArray();
+            foreach (var day in period.Days)
+            {
+                days.Add(day.ToString());
+            }
+
+            hours.Add(new JsonObject
+            {
+                ["@type"] = "OpeningHoursSpecification",
+                ["dayOfWeek"] = days,
+                ["opens"] = period.Opens.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture),
+                ["closes"] = period.Closes.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture),
+            });
+        }
+
+        if (hours.Count > 0)
+        {
+            json["openingHoursSpecification"] = hours;
+        }
+
         return json.ToJsonString(Options);
     }
 }
