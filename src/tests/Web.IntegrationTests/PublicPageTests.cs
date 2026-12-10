@@ -50,8 +50,8 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
         doc.QuerySelectorAll("footer .opening-hours > div").Select(line => line.TextContent)
             .ShouldBe(["Monday to Saturday" + open, "SundayClosed"]);
 
-        // Pre-launch default: nothing is indexed until Site:AllowIndexing is switched on.
-        doc.QuerySelector("meta[name=robots]")!.GetAttribute("content").ShouldBe("noindex, nofollow");
+        // Indexing is on, so public pages carry no robots meta.
+        doc.QuerySelector("meta[name=robots]").ShouldBeNull();
     }
 
     [Theory]
