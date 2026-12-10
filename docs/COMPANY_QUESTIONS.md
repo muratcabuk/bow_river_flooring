@@ -65,3 +65,4 @@ Tick what you offer; cross out what you don't:
 36. Please send the company's own history text for the About page: how and when it started, and who is on the crew. The current text is marked "Sample text". [About]
 37. Please send real project photos: finished floors, stairs, panelling and rugs, and the showroom. Every photo on the site is a placeholder until then. [All pages]
 38. Will the company open a Facebook Page to replace the current personal profile link? [Header, footer]
+39. Who took the photo of the showroom front used on the About page? If it is not the company's own photo (for example Google Street View or a photographer), we need permission to use it, or a new photo. [About]
