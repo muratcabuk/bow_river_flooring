@@ -1,0 +1,9 @@
+@model FactStripModel
+<section class="wrap pt-12 lg:pt-16" aria-label="@Model.Label">
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 fact">
+        @foreach (var fact in Model.Facts)
+        {
+            <div class="rule pt-4"><dt>@fact.Term</dt><dd>@fact.Value</dd></div>
+        }
+    </dl>
+</section>

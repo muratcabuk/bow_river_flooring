@@ -10,7 +10,7 @@
 - Consider the company logo's colors when designing. However, if those colors do not suit the industry and design we are working on, try to incorporate the logo into the design unobtrusively. What matters most is that the page delivers the required quality; we must not sacrifice that for the logo.
 - Offer users a choice of dark, light, and system color modes in the design.
 - Use square corners rather than rounded shapes or rounded corners in this design.
-- Use user-friendly URLs for categories and subcategories in the form `/ca-en/product-category-name` and `/ca-en/main-product-category-name/sub-category-name`.
+- Use user-friendly URLs for categories and subcategories in the form `/en-ca/product-category-name` and `/en-ca/main-product-category-name/sub-category-name`.
 - You can find information about the reference sites in directories named reference[i] under the references directory. The README.md files in these directories explain what to pay attention to for each reference site. Each file also contains the relevant reference website's address.
 - For each reference, treat the homepage as depth 0 and follow links to a maximum depth of 4 to find the information and design features described in its README.md file. This is a limit on link depth, not on the total number of pages inspected.
 - During installation, check the current stable versions, licenses, and project compatibility of the libraries used.
@@ -63,3 +63,7 @@ This selection will also be recorded in the documentation as a decision. If a ch
 
 - SELECTED PROTOTYPE PATH=docs/design/prototypes/claude/prototype3
   - Selected by the owner on 2026-12-09. See [decision 0002](../decisions/0002-selected-design-prototype.md) and [spec 002](../specs/002-prototype3.md).
+
+## Change history
+
+- 2026-12-09: Corrected the Canadian English URL prefix to `/en-ca/` (BCP 47 order: language, then region). The earlier `/ca-en/` was a typo by the owner; `ca` alone is the language code for Catalan.

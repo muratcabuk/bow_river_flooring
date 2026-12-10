@@ -71,7 +71,7 @@ Every feature or bug fix comes with tests. Work is not considered complete until
 - Manage the shared site shell in a root layout. Repeated structures on category and detail pages must be centrally editable while using that root layout. Extract repeated UI into shared pieces, using nested layouts, partial views, or View Components where appropriate. Preserve page-specific content and differences; choose the simplest suitable structure rather than prescribing file names or requiring a separate layout for every page type.
 - Write simple, clear code. Do not use **MediatR/CQRS or AutoMapper** unless requested.
 - Prefer the simplest solution. Flag requests that introduce significant complexity in advance.
-- **No production code in the root directory.** Everything that is compiled, run, or tested as part of the production application belongs under `src/`: `src/Web`, `src/tests`, `src/infra`, the solution, `global.json`, `Directory.*.props`, `.config/dotnet-tools.json`, `Dockerfile`, and `docker-compose.yml`. The root contains documentation and tool settings (`AGENTS.md`, `README.md`, `docs/`, `mise.toml`, `.editorconfig`, `.github/`). Standalone design examples live in `docs/design/prototypes/`. Production code is implemented under `src/` using the selected prototype as a design reference. Run `dotnet` and `docker` commands from `src/`.
+- **No production code in the root directory.** Everything that is compiled, run, or tested as part of the production application belongs under `src/`: `src/Web`, `src/tests`, `src/infra`, the solution, `global.json`, `Directory.*.props`, `.config/dotnet-tools.json`, `Dockerfile`, and `docker-compose.yml`. The root contains documentation and tool settings (`AGENTS.md`, `README.md`, `docs/`, `mise.toml`, `.editorconfig`, `.github/`) and agent tooling that is not part of the application (`tools/`, for example `tools/visual-check/`). Standalone design examples live in `docs/design/prototypes/`. Production code is implemented under `src/` using the selected prototype as a design reference. Run `dotnet` and `docker` commands from `src/`.
 
 ## 2. Technology Stack
 
@@ -117,7 +117,7 @@ Even though the site is static, these rules apply wherever dates are displayed (
 ## 6. Localization (Single Language, Ready for Multiple Languages)
 
 - Configure Canadian English (`en-CA`) as the sole launch culture. Before adding another language, introduce a database and an admin panel for translated content, and use .resx resources for UI strings.
-- **The public URL prefix for Canadian English is `/ca-en/`** (`/ca-en/...`). Redirect only the bare `/`. Never redirect a culture-prefixed URL based on headers.
+- **The public URL prefix for Canadian English is `/en-ca/`** (`/en-ca/...`). Redirect only the bare `/`. Never redirect a culture-prefixed URL based on headers.
 - Initial culture selection order: explicit choice (cookie) > the browser's `Accept-Language` header > `en-CA`.
 - Hide the language selector while there is only one language. Design its infrastructure (an endpoint that writes the cookie, returning to the same page) to work when a second language is added.
 - Generate `hreflang` alternatives (and `x-default`) and `sitemap.xml` from all available language versions. There is one language today, but the mechanism must be written for multiple languages.
@@ -311,7 +311,7 @@ The site must not look machine-generated. Check every page against the following
 
 - For interactive browser work, Claude and Codex use Playwright CLI. Antigravity uses its browser agent for reference inspection, prototype review, and visual verification.
 - The automated UI test suite continues to use Playwright for .NET and runs locally.
-- Playwright CLI installation and usage instructions will be documented separately; they are not defined here yet.
+- Playwright CLI installation and usage instructions are in [docs/tools/visual-check.md](docs/tools/visual-check.md). The tooling lives in `tools/visual-check/`, separate from the production frontend and the prototype tooling.
 - The technology type may also be `CLI` for command-line tools or `Command` for commands.
 
 | Technology Description and Purpose | AI Agent | Technology Type | Technology Name |
@@ -332,3 +332,5 @@ The site must not look machine-generated. Check every page against the following
 # Change History
 
 - 2026-12-09: Clarified shared Razor UI structure: a root layout, centrally editable category and detail structures, and reusable UI pieces without mandatory file names or a layout per page type.
+- 2026-12-09: Corrected the Canadian English URL prefix to `/en-ca/` (BCP 47 order: language, then region). The earlier `/ca-en/` was a typo by the owner; `ca` alone is the language code for Catalan.
+- 2026-12-09: Added `tools/visual-check/` (Playwright CLI and screenshot scripts) for local visual verification, documented in `docs/tools/visual-check.md`, and allowed agent tooling under `tools/` in the root.

@@ -1,0 +1,95 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Interior Finishing",
+        Description = "Wall panelling, baseboards, mouldings and area rugs cut and bound to size, chosen with your new floor at our Bowness Road showroom in northwest Calgary.",
+        Section = NavSection.Interior,
+        OgImage = "img/photos/living-1440.webp",
+    });
+
+    var hero = new CategoryHeroModel(
+        SiteCatalog.Interior,
+        "sage",
+        "The finishing around the floor.",
+        "A new floor looks settled in once the walls, trim and rugs around it agree with it. We choose them together, from the same sample wall.",
+        "Jump to an interior finish",
+        new Photo("living", 960, 768, "Sample photo: a bright living room with pale walls, a round rug and two upholstered chairs on a wide-plank floor.", SrcWidth: 960));
+
+    var crossLink = new CrossCategoryModel(
+        "floor-title", "glacier", "The other half of the showroom", "Flooring",
+        "Carpet, hardwood, laminate, vinyl and tile, measured in your home and fitted by hand.",
+        "See flooring", SiteCatalog.Flooring.Page);
+}
+
+<partial name="_CategoryHero" model="hero" />
+
+<div class="wrap pt-[var(--spacing-section)] grid gap-[var(--spacing-section)]">
+
+    <article id="panelling" class="grid gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28" aria-labelledby="panelling-title">
+        <div class="photo aspect-[3/2] lg:col-span-7">
+            <responsive-img name="slats" src-width="960" width="960" height="640" sizes="(min-width: 64rem) 55vw, 100vw"
+                            alt="Sample photo: vertical wood slat panelling with dark gaps between the slats." />
+        </div>
+        <div class="lg:col-span-4 lg:col-start-9">
+            <p class="eyebrow">01 · Walls</p>
+            <h2 id="panelling-title" class="text-h2 mt-2">Wall panelling</h2>
+            <p class="text-ink-2 mt-4">One feature wall changes a room more than a new paint colour. Slats behind a TV, wainscoting in a dining room, board and batten in a mudroom.</p>
+            <ul class="mt-5 text-ink-2 grid gap-1">
+                <li>Slat wall · board and batten · wainscoting · beadboard</li>
+            </ul>
+            <a class="text-link mt-4" href="@Url.SitePage("/Interior/WallPanelling")">Wall panelling details <icon name="arrow-right" /></a>
+        </div>
+    </article>
+
+    <article id="baseboards" class="grid gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28" aria-labelledby="baseboards-title">
+        <div class="lg:col-span-4 lg:row-start-1">
+            <p class="eyebrow">02 · Trim</p>
+            <h2 id="baseboards-title" class="text-h2 mt-2">Baseboards &amp; mouldings</h2>
+            <p class="text-ink-2 mt-4">The line where the floor meets the wall. A taller baseboard makes a new floor look finished; matching stair nosing and transitions keep every doorway flush.</p>
+            <ul class="mt-5 text-ink-2 grid gap-1">
+                <li>Baseboards · quarter round · door casing · crown</li>
+                <li>Stair nosing and floor transitions</li>
+            </ul>
+        </div>
+        <div class="photo aspect-[4/5] lg:col-span-5 lg:col-start-7 lg:row-start-1">
+            <responsive-img name="chair" widths="480 960" width="960" height="1440" sizes="(min-width: 64rem) 40vw, 100vw"
+                            alt="Sample photo: a pink armchair and a floor lamp against a cream wall with a low white baseboard." />
+        </div>
+    </article>
+
+    <article id="rugs" class="grid gap-8 lg:grid-cols-12 lg:items-end scroll-mt-28 bg-paper-2" aria-labelledby="rugs-title">
+        <div class="photo aspect-[16/9] lg:aspect-auto lg:col-span-6 lg:min-h-[24rem]">
+            <responsive-img name="sunlit" src-width="960" width="960" height="638" sizes="(min-width: 64rem) 48vw, 100vw"
+                            alt="Sample photo: a woven rug on a wood floor in low sunlight." />
+        </div>
+        <div class="p-6 pt-0 lg:p-12 lg:col-span-5 lg:col-start-8">
+            <p class="eyebrow">03 · Soft</p>
+            <h2 id="rugs-title" class="text-h2 mt-2">Area rugs &amp; runners</h2>
+            <p class="text-ink-2 mt-4">Cut from broadloom to the exact size of the room or hallway, with the edges bound or serged so they don't fray.</p>
+            <ul class="mt-5 text-ink-2 grid gap-1"><li>Custom sizes · bound or serged edges · hall runners</li></ul>
+        </div>
+    </article>
+</div>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="guide-title">
+    <div class="grid gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">Side by side</p>
+            <h2 id="guide-title" class="text-h2 mt-3">Which finish for which job?</h2>
+            <p class="text-ink-2 mt-4">Most projects use two of the three. The measure visit is a good time to plan them with the floor.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-label="Interior finishes compared, scrolls sideways on small screens">
+            <table class="compare min-w-[36rem]">
+                <thead><tr><th scope="col">Finish</th><th scope="col">Best for</th><th scope="col">Changes</th><th scope="col">Fits with</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Wall panelling</th><td>Feature walls, dining rooms, basements</td><td>Texture, height, sound</td><td>Any floor</td></tr>
+                    <tr><th scope="row">Baseboards</th><td>Every room with a new floor</td><td>The finished edge</td><td>Hardwood, laminate, vinyl</td></tr>
+                    <tr><th scope="row">Area rugs</th><td>Living rooms, halls, under a table</td><td>Warmth, zones</td><td>Hard floors</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<partial name="_CrossCategory" model="crossLink" />

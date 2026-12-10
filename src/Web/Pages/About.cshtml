@@ -1,0 +1,131 @@
+@page
+@inject SiteShell Shell
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "About Us",
+        Description = "A flooring and interior finishing showroom on Bowness Road in northwest Calgary, with an experienced crew that measures, quotes and installs every job.",
+        Section = NavSection.About,
+        OgImage = "img/photos/showroom-1302.webp",
+    });
+    var company = Shell.Company;
+    var crumbs = new List<Crumb> { new("Home", IsHome: true), new("About us") };
+}
+
+<section class="wrap pt-4" aria-labelledby="page-title">
+    <partial name="_Breadcrumbs" model="crumbs" />
+    <div class="grid gap-10 mt-6 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-6 lg:pt-10">
+            <p class="eyebrow">About us</p>
+            <h1 id="page-title" class="text-display mt-3">A flooring shop on Bowness Road.</h1>
+            <p class="text-lead text-ink-2 mt-5 max-w-[34rem]">Samples on the wall, a measuring tape in the van and the same crew from the first visit to the last baseboard.</p>
+            <div class="flex flex-wrap gap-3 mt-8">
+                <a class="btn btn-primary" href="@company.MapUrl" rel="noopener"><icon name="map-pin" />Find the showroom</a>
+                <a class="btn btn-quiet" href="@company.PhoneHref"><icon name="phone" />@company.PhoneDisplay</a>
+            </div>
+            @* The toll-free line and email up front as well (owner request); full details are under "Find us". *@
+            <div class="contact-strip mt-5">
+                <a class="text-link text-ink" href="@company.TollFreeHref"><icon name="phone-call" />@company.TollFreeDisplay <span class="font-normal text-ink-2">toll-free</span></a>
+                <a class="text-link text-ink [overflow-wrap:anywhere]" href="@company.EmailHref"><icon name="mail" />@company.Email</a>
+            </div>
+        </div>
+        <figure class="lg:col-span-5 lg:col-start-8">
+            <div class="photo aspect-[3/4]">
+                <responsive-img name="showroom" widths="480 960 1302" src-width="960" width="960" height="1280" sizes="(min-width: 64rem) 40vw, 100vw" priority="true"
+                                alt="The Bow River Flooring &amp; Decor showroom front at 6404 Bowness Road NW, with the logo sign above a large window and planters by the door." />
+            </div>
+            <figcaption class="mt-3 text-sm text-ink-2">The showroom, unit 113 at 6404 Bowness Rd NW.</figcaption>
+        </figure>
+    </div>
+</section>
+
+@* History: sample copy until the owner supplies the company's own story. No years or names are invented. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="history-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">Our story</p>
+            <h2 id="history-title" class="text-h2 mt-3">From installing floors to choosing them with you.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-7 lg:col-start-6">
+            <ol class="grid">
+                <li class="rule grid gap-2 py-6 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                    <h3 class="text-h3">On the tools</h3>
+                    <p class="text-ink-2">Bow River Flooring started with installers: people who spent years fitting carpet on curved stairs and laying plank in Calgary basements before they ever sold a sample.</p>
+                </li>
+                <li class="rule grid gap-2 py-6 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                    <h3 class="text-h3">The showroom</h3>
+                    <p class="text-ink-2">The shop on Bowness Road came next, so customers could see and borrow the floors before deciding. Wall panelling, trim and rugs followed, because a new floor rarely stops at the floor.</p>
+                </li>
+                <li class="rule grid gap-2 py-6 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                    <h3 class="text-h3">Today</h3>
+                    <p class="text-ink-2">The same crew measures, quotes and installs, from a single bedroom to a whole house, across northwest Calgary and out to Cochrane.</p>
+                </li>
+            </ol>
+            <p class="sample-note mt-6">Sample text. It will be replaced with the company's own history.</p>
+        </div>
+    </div>
+</section>
+
+@* Crew: a ruled list with small icons, not a card grid. *@
+<section class="mt-[var(--spacing-section)] bg-sand" aria-labelledby="crew-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">The crew</p>
+            <h2 id="crew-title" class="text-h2 mt-3">Experienced hands, not subcontracted strangers.</h2>
+            <p class="text-lead text-ink-2 mt-5">The people who measure your home are the people who come back to install it. They know which questions to ask about a subfloor, a stair or a doorway.</p>
+        </div>
+        <ul class="lg:col-span-6 lg:col-start-7 grid contact-list">
+            <li><span class="icon-chip" aria-hidden="true"><icon name="ruler" /></span><div><h3 class="text-h3">We measure ourselves</h3><p class="text-ink-2 mt-1">Every room and stair, with the subfloor checked and the transitions noted.</p></div></li>
+            <li><span class="icon-chip" aria-hidden="true"><icon name="hammer" /></span><div><h3 class="text-h3">Our own installers</h3><p class="text-ink-2 mt-1">Carpet, hardwood, laminate, vinyl and tile, fitted by the crew that quoted it.</p></div></li>
+            <li><span class="icon-chip" aria-hidden="true"><icon name="footprints" /></span><div><h3 class="text-h3">Stairs are a speciality</h3><p class="text-ink-2 mt-1">Curved, winding and pie-shaped stairs, templated tread by tread.</p></div></li>
+            <li><span class="icon-chip" aria-hidden="true"><icon name="layers" /></span><div><h3 class="text-h3">Floor to finish</h3><p class="text-ink-2 mt-1">Panelling, baseboards and rugs planned with the floor, so it all lines up.</p></div></li>
+        </ul>
+        <p class="sample-note lg:col-span-12">Sample text. Staff names, photos and years of experience will be added once the company supplies them.</p>
+    </div>
+</section>
+
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="find-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">Find us</p>
+            <h2 id="find-title" class="text-h2 mt-3">Drop in, or call ahead.</h2>
+            <p class="text-ink-2 mt-4">Bring a photo of the room and, if you have one, a rough size. We will pull the samples down from the wall.</p>
+        </div>
+        <ul class="lg:col-span-7 lg:col-start-6 grid contact-list">
+            <li>
+                <span class="icon-chip" aria-hidden="true"><icon name="map-pin" /></span>
+                <div>
+                    <h3 class="text-h3">Showroom</h3>
+                    <address class="not-italic text-ink-2 mt-1">@company.StreetAddress<br>@company.Locality, @company.Region @company.PostalCode</address>
+                    <a class="text-link" href="@company.MapUrl" rel="noopener">Open in Google Maps <icon name="arrow-up-right" /></a>
+                </div>
+            </li>
+            <li>
+                <span class="icon-chip" aria-hidden="true"><icon name="phone" /></span>
+                <div>
+                    <h3 class="text-h3">Phone</h3>
+                    <a class="text-link text-ink" href="@company.PhoneHref">@company.PhoneDisplay</a><br>
+                    <a class="text-link text-ink" href="@company.TollFreeHref">@company.TollFreeDisplay <span class="font-normal text-ink-2">toll-free</span></a>
+                </div>
+            </li>
+            <li>
+                <span class="icon-chip" aria-hidden="true"><icon name="mail" /></span>
+                <div>
+                    <h3 class="text-h3">Email</h3>
+                    <a class="text-link text-ink [overflow-wrap:anywhere]" href="@company.EmailHref">@company.Email</a>
+                </div>
+            </li>
+            <li>
+                <span class="icon-chip" aria-hidden="true"><icon name="share-2" /></span>
+                <div>
+                    <h3 class="text-h3">Follow along</h3>
+                    <div class="flex gap-6">
+                        <a class="text-link text-ink" href="@company.FacebookHref"><icon brand="facebook" />Facebook</a>
+                        <a class="text-link text-ink" href="@company.InstagramHref"><icon brand="instagram" />Instagram</a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>

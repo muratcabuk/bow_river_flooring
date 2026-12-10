@@ -1,0 +1,22 @@
+@model IReadOnlyList<Crumb>
+<nav aria-label="Breadcrumb">
+    <ol class="crumbs">
+        @foreach (var crumb in Model)
+        {
+            <li>
+                @if (crumb.IsHome)
+                {
+                    <a href="@SiteRequest.HomePath(Context)">@crumb.Label</a>
+                }
+                else if (crumb.Page is not null)
+                {
+                    <a href="@Url.SitePage(crumb.Page)">@crumb.Label</a>
+                }
+                else
+                {
+                    <span aria-current="page">@crumb.Label</span>
+                }
+            </li>
+        }
+    </ol>
+</nav>

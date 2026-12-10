@@ -1,0 +1,10 @@
+@model CatalogCategory
+@* Home page list of a category's materials, generated from the catalog. Items with a detail page link
+   there; the others jump to their section on the listing page. *@
+<ul class="mt-5 grid">
+    @foreach (var item in Model.Items)
+    {
+        var href = item.DetailPage is not null ? Url.SitePage(item.DetailPage) : Url.SitePage(Model.Page, item.Anchor);
+        <li class="rule"><a class="flex items-center justify-between min-h-12" href="@href">@item.ListName <icon name="arrow-right" /></a></li>
+    }
+</ul>

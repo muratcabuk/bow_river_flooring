@@ -1,0 +1,73 @@
+# Bow River Flooring & Decor website
+
+The public website of Bow River Flooring & Decor, Calgary. It is a single ASP.NET Core Razor Pages application, rendered on the server and styled with Tailwind CSS v4.
+
+- Project rules: [AGENTS.md](AGENTS.md)
+- Company details: [docs/COMPANY_CARD.md](docs/COMPANY_CARD.md)
+- Design reference: [Prototype 3](docs/design/prototypes/claude/prototype3/PROTOTYPE_CARD.md) ([decision 0002](docs/decisions/0002-selected-design-prototype.md))
+- Current implementation spec: [003 — Production site](docs/specs/003-production-site.md)
+
+## Tools
+
+[mise](https://mise.jdx.dev/) installs the pinned .NET SDK, Node.js, pnpm and uv from `mise.toml`:
+
+```sh
+mise install
+```
+
+Run `dotnet` and `docker` commands from `src/`.
+
+## Build and run
+
+```sh
+cd src
+dotnet build BowRiver.slnx        # also runs the pnpm frontend build in src/Web
+dotnet run --project Web          # http://localhost:5180/ redirects to /en-ca/
+```
+
+While changing styles, rebuild the CSS on every save:
+
+```sh
+pnpm --dir Web run watch:css
+```
+
+## Test
+
+Tests run locally only, in this order. Do not continue to the next level when one fails.
+
+```sh
+cd src
+dotnet test --project tests/Web.UnitTests
+dotnet test --project tests/Web.IntegrationTests
+dotnet test --project tests/Web.UiTests
+```
+
+- The UI tests start the app on a free Kestrel port and install the matching Chromium build on the first run.
+- To test a running instance instead, set `BASE_URL`, for example `BASE_URL=http://localhost:8080`.
+- A failing UI test saves a screenshot and a Playwright trace in `src/tests/Web.UiTests/TestResults/ui-artifacts/`.
+
+## Visual check
+
+Screenshots of every page at 390, 768 and 1440 px in both themes, for local review: see [docs/tools/visual-check.md](docs/tools/visual-check.md).
+
+## Docker
+
+```sh
+cd src
+docker compose up --build         # production image on http://localhost:8080/
+```
+
+The image runs as a non-root user and listens on port 8080. Health endpoints are `/healthz/live` and `/healthz/ready`.
+
+## Where things live
+
+| Path | Contents |
+|---|---|
+| `src/Web/Pages` | Razor pages; `Shared/` holds the root layout and the shared partials |
+| `src/Web/Catalog` | Categories and materials: they generate the tiles, the home page lists and the sitemap |
+| `src/Web/appsettings.json` | Company details (`Company`), the primary domain and the indexing switch (`Site`) |
+| `src/Web/Styles` | Tailwind input: tokens, fonts, base, components, content and motion |
+| `src/Web/wwwroot` | Photos, logos, favicons and `js/site.js`; `css/` and `lib/` are build output |
+| `tools/visual-check` | Agent tooling for screenshots (not part of the application) |
+
+`Site:AllowIndexing` is `false` until launch, so every page carries `noindex` and `robots.txt` disallows crawling.

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>BowRiver.Web</RootNamespace>
+    <AssemblyName>BowRiver.Web</AssemblyName>
+    <UserSecretsId>bow-river-flooring-web</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NetEscapades.AspNetCore.SecurityHeaders" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BowRiver.Web.UnitTests" />
+    <InternalsVisibleTo Include="BowRiver.Web.IntegrationTests" />
+    <InternalsVisibleTo Include="BowRiver.Web.UiTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Frontend sources are build inputs, not content to publish. -->
+    <Content Remove="package.json;pnpm-lock.yaml;pnpm-workspace.yaml" />
+    <None Include="package.json;pnpm-lock.yaml;pnpm-workspace.yaml" />
+    <None Remove="node_modules/**" />
+    <Content Remove="node_modules/**" />
+  </ItemGroup>
+
+  <!--
+    dotnet build also runs the pnpm frontend build (AGENTS.md): Tailwind CSS, fonts and icons
+    are written into wwwroot. The Docker build runs pnpm in its own stage and sets
+    SkipFrontendBuild=true. Inputs/Outputs keep incremental builds fast.
+  -->
+  <ItemGroup>
+    <FrontendInput Include="package.json;pnpm-lock.yaml;Styles/**/*.css;scripts/**/*.mjs;Pages/**/*.cshtml;wwwroot/js/**/*.js" />
+  </ItemGroup>
+  <Target Name="FrontendBuild" BeforeTargets="BeforeBuild" Condition="'$(SkipFrontendBuild)' != 'true'"
+          Inputs="@(FrontendInput)" Outputs="wwwroot/css/site.css">
+    <Exec Command="pnpm install --frozen-lockfile" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <Exec Command="pnpm run build" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <ItemGroup>
+      <Content Include="wwwroot/css/**;wwwroot/lib/**" Exclude="@(Content)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+</Project>
