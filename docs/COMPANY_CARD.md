@@ -20,7 +20,7 @@
 # Personnel
 - Technical personnel who will be involved
   - Previous Developer's Phone: 1-403-629-2300
-  - Staff Member's Phone (Süleyman's Wife): 14039036420
+  - Staff Member's Phone : 14039036420
 
 # Resources
 - Is there company introduction copy? Awaiting text for the company introduction
