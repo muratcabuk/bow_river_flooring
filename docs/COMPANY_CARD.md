@@ -10,6 +10,7 @@
 - WhatsApp: Not Needed
 - Company Phone: 825 513 0961
 - Toll-Free Phone: 877 314 1924
+- Showroom Hours: Monday to Saturday 9:00 to 17:00; closed on Sunday (owner, 2026-12-10)
 
 
 # Domain Information
