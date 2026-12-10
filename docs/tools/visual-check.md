@@ -38,7 +38,7 @@ PAGES=/en-ca/,/en-ca/about WIDTHS=390 THEMES=dark pnpm run shots
 pnpm run motion                              # motion checks with motion allowed
 ```
 
-`shots` exits non-zero and lists the problem when a page overflows horizontally, logs a console error (including CSP violations) or has an image that did not load.
+`shots` exits non-zero and lists the problem when a page overflows horizontally, logs a console error (including CSP violations) or has an image that did not load. It waits at most 5 s for each image, so a lazy image that is never shown (for example one hidden at that width) is reported instead of hanging the run.
 
 ### Interactive checks with the Playwright CLI
 
