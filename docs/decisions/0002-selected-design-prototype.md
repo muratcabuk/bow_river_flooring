@@ -31,5 +31,9 @@ The production site under `src/` uses this prototype as its design reference. Th
 
 - Production work may begin under `src/`. It needs its own spec and plan, approved by the owner before implementation.
 - The prototype's placeholders do not carry over as content. That covers Unsplash photos, sample About text and unconfirmed claims; the list is in its [prototype card](../design/prototypes/claude/prototype3/PROTOTYPE_CARD.md). They are replaced or confirmed before publication.
-- The prototype's static HTML, `site.js` and Tailwind input are design references, not code to copy as-is. Production follows `AGENTS.md`: Razor Pages, server-rendered theme and culture, `/ca-en/` routes, the CSP without inline styles, and so on.
+- The prototype's static HTML, `site.js` and Tailwind input are design references, not code to copy as-is. Production follows `AGENTS.md`: Razor Pages, server-rendered theme and culture, `/en-ca/` routes, the CSP without inline styles, and so on.
 - Changing the selected path later requires a new decision record and a matching update to the brief. If the two disagree, work stops and the owner is warned.
+
+## Change history
+
+- 2026-12-09: Corrected the Canadian English URL prefix to `/en-ca/` (BCP 47 order: language, then region). The earlier `/ca-en/` was a typo by the owner; `ca` alone is the language code for Catalan.

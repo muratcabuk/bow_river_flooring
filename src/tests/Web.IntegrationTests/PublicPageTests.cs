@@ -1,0 +1,129 @@
+using System.Net;
+using System.Text.Json;
+using BowRiver.Web.Catalog;
+
+namespace BowRiver.Web.IntegrationTests;
+
+public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFactory>
+{
+    private const string Site = "https://bowriverflooringyyc.ca";
+
+    [Theory]
+    [MemberData(nameof(PublicPageData.Pages), MemberType = typeof(PublicPageData))]
+    public async Task Page_renders_with_a_complete_head(string path, string title)
+    {
+        using var response = await factory.CreateSiteClient().GetAsync(path, TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        response.Content.Headers.ContentType!.MediaType.ShouldBe("text/html");
+        var doc = await SiteFactory.ParseAsync(response);
+
+        doc.DocumentElement.GetAttribute("lang").ShouldBe("en-CA");
+        doc.DocumentElement.GetAttribute("dir").ShouldBe("ltr");
+        doc.Title.ShouldBe(title);
+        doc.QuerySelectorAll("h1").Length.ShouldBe(1);
+
+        var description = doc.QuerySelector("meta[name=description]")!.GetAttribute("content")!;
+        description.Length.ShouldBeInRange(140, 160);
+
+        var canonical = Site + path.TrimEnd('/') + (path == "/en-ca/" ? "/" : "");
+        doc.QuerySelector("link[rel=canonical]")!.GetAttribute("href").ShouldBe(canonical);
+        doc.QuerySelector("link[rel=alternate][hreflang=en-CA]")!.GetAttribute("href").ShouldBe(canonical);
+        doc.QuerySelector("link[rel=alternate][hreflang=x-default]")!.GetAttribute("href").ShouldBe(canonical);
+
+        doc.QuerySelector("meta[property='og:title']")!.GetAttribute("content").ShouldBe(title);
+        doc.QuerySelector("meta[property='og:url']")!.GetAttribute("content").ShouldBe(canonical);
+        doc.QuerySelector("meta[property='og:image']")!.GetAttribute("content")!.ShouldStartWith(Site + "/img/");
+
+        var jsonLd = doc.QuerySelector("script[type='application/ld+json']")!.TextContent;
+        using var json = JsonDocument.Parse(jsonLd);
+        json.RootElement.GetProperty("address").GetProperty("addressLocality").GetString().ShouldBe("Calgary");
+
+        // Pre-launch default: nothing is indexed until Site:AllowIndexing is switched on.
+        doc.QuerySelector("meta[name=robots]")!.GetAttribute("content").ShouldBe("noindex, nofollow");
+    }
+
+    [Theory]
+    [MemberData(nameof(PublicPageData.Pages), MemberType = typeof(PublicPageData))]
+    public async Task Page_has_landmarks_alt_text_and_no_inline_styles_or_scripts(string path, string title)
+    {
+        _ = title;
+        using var response = await factory.CreateSiteClient().GetAsync(path, TestContext.Current.CancellationToken);
+        var doc = await SiteFactory.ParseAsync(response);
+
+        doc.QuerySelector("header")!.ShouldNotBeNull();
+        doc.QuerySelector("main#main")!.ShouldNotBeNull();
+        doc.QuerySelector("footer")!.ShouldNotBeNull();
+        doc.QuerySelector("a.skip-link[href='#main']")!.ShouldNotBeNull();
+        doc.QuerySelectorAll("img").ShouldAllBe(img => img.HasAttribute("alt"));
+        doc.QuerySelectorAll("[style]").ShouldBeEmpty();
+        doc.QuerySelectorAll("script:not([src]):not([type='application/ld+json'])").ShouldBeEmpty();
+        doc.QuerySelectorAll("a[href='']").ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Every_public_page_in_the_registry_is_reachable()
+    {
+        var client = factory.CreateSiteClient();
+        foreach (var page in PublicPages.All)
+        {
+            using var response = await client.GetAsync(Web.Localization.CulturePath.Build(Web.Localization.CultureCatalog.Default, page.PagePath), TestContext.Current.CancellationToken);
+            response.StatusCode.ShouldBe(HttpStatusCode.OK, page.PagePath);
+        }
+    }
+
+    [Fact]
+    public async Task Listing_pages_generate_a_tile_for_every_catalog_item()
+    {
+        foreach (var (path, category) in new[] { ("/en-ca/flooring", SiteCatalog.Flooring), ("/en-ca/interior", SiteCatalog.Interior) })
+        {
+            using var response = await factory.CreateSiteClient().GetAsync(path, TestContext.Current.CancellationToken);
+            var doc = await SiteFactory.ParseAsync(response);
+
+            var tiles = doc.QuerySelectorAll(".mat-row a").Select(a => a.GetAttribute("href")).ToList();
+            tiles.ShouldBe(category.Items.Select(i => (string?)("#" + i.Anchor)).ToList());
+            foreach (var item in category.Items)
+            {
+                doc.GetElementById(item.Anchor).ShouldNotBeNull($"{path} needs a section with id '{item.Anchor}'");
+            }
+        }
+    }
+
+    [Fact]
+    public async Task Header_links_are_culture_prefixed_and_mark_the_current_section()
+    {
+        using var response = await factory.CreateSiteClient().GetAsync("/en-ca/interior/wall-panelling", TestContext.Current.CancellationToken);
+        var doc = await SiteFactory.ParseAsync(response);
+
+        var nav = doc.QuerySelector("nav[aria-label=Main]")!;
+        nav.QuerySelectorAll("a").Select(a => a.GetAttribute("href")).ShouldBe(
+            ["/en-ca/flooring", "/en-ca/interior", "/en-ca/flooring/carpet#stairs", "/en-ca/#faq", "/en-ca/about"]);
+        nav.QuerySelector("a[aria-current=page]")!.TextContent.ShouldBe("Interior");
+    }
+
+    [Theory]
+    [InlineData("dark", "dark")]
+    [InlineData("light", "light")]
+    [InlineData("system", null)]
+    [InlineData("bogus", null)]
+    public async Task Theme_cookie_is_rendered_on_the_server(string cookie, string? expected)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/en-ca/about");
+        request.Headers.Add("Cookie", $"theme={cookie}");
+        using var response = await factory.CreateSiteClient().SendAsync(request, TestContext.Current.CancellationToken);
+        var doc = await SiteFactory.ParseAsync(response);
+
+        doc.DocumentElement.GetAttribute("data-theme").ShouldBe(expected);
+        var checkedValues = doc.QuerySelectorAll("input[data-theme-option]:checked").Select(i => i.GetAttribute("value")).Distinct();
+        checkedValues.ShouldBe([expected ?? "system"]);
+    }
+
+    [Fact]
+    public async Task Language_selector_is_hidden_while_there_is_one_language()
+    {
+        using var response = await factory.CreateSiteClient().GetAsync("/en-ca/", TestContext.Current.CancellationToken);
+        var doc = await SiteFactory.ParseAsync(response);
+
+        doc.QuerySelector("[aria-label=Language]").ShouldBeNull();
+    }
+}

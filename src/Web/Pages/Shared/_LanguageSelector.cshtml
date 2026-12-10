@@ -1,0 +1,16 @@
+@model SiteShellModel
+@* Hidden while the site has one language; the links and the /culture endpoint are ready for a second. *@
+@if (CultureCatalog.All.Count > 1)
+{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    <ul class="flex items-center gap-1" aria-label="Language">
+        @foreach (var culture in CultureCatalog.All)
+        {
+            <li>
+                <a class="icon-btn" lang="@culture.Name" hreflang="@culture.Name"
+                   href="/culture/@culture.UrlSegment?returnUrl=@Uri.EscapeDataString(returnUrl)"
+                   aria-current="@(culture == Model.Culture ? "true" : null)">@culture.UrlSegment</a>
+            </li>
+        }
+    </ul>
+}

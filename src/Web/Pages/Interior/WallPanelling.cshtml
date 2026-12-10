@@ -1,0 +1,185 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Wall Panelling",
+        Description = "Slat walls, wainscoting, board and batten and beadboard for Calgary homes: styles, materials, heights by room and what to plan before a feature wall goes up.",
+        Section = NavSection.Interior,
+        OgImage = "img/photos/slats-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Interior", SiteCatalog.Interior.Page), new Crumb("Wall panelling")],
+        "Interior · Walls",
+        "Wall panelling",
+        "Texture, height and a quieter room, from one feature wall or a full basement.",
+        new Photo("slats", 1440, 960, "Sample photo: vertical wood slat panelling with dark gaps between the slats."));
+
+    var facts = new FactStripModel("Wall panelling at a glance",
+    [
+        new Fact("Styles", "Four"),
+        new Fact("Materials", "MDF, wood, veneer, PVC"),
+        new Fact("Finish", "Paint-grade or pre-finished"),
+        new Fact("Typical feature wall", "One day"),
+    ]);
+
+    var tips = new TipsModel("Four rules of thumb.",
+    [
+        new Tip("The rule of thirds.", "Classic wainscoting stops at about a third of the wall height. Taller, about two-thirds, makes a dining room feel grander."),
+        new Tip("Lines move walls.", "Vertical lines make a low basement ceiling feel taller; horizontal lines make a narrow hallway feel wider."),
+        new Tip("Dark behind, light in front.", "Paint the wall behind slats a dark colour first, so the gaps read as shadow instead of drywall."),
+        new Tip("Felt hushes a room.", "Slats on an acoustic felt backing take the ring out of a room with hard floors and high ceilings."),
+    ]);
+
+    var faq = new DetailFaqModel("panelling-faq-title", "Panelling questions", "Before you panel a wall", "Ask about a feature wall",
+    [
+        new QuestionAnswer("Can panelling go straight over the existing drywall?", "Usually, yes. We check that the wall is flat and find the studs when we measure."),
+        new QuestionAnswer("Do the baseboards have to come off?", "For wainscoting and board and batten, the old baseboard usually comes off and a matching one goes back on, so the profiles line up."),
+        new QuestionAnswer("Can you panel a basement wall?", "Yes, on framed and insulated walls. We avoid MDF where the basement has had moisture."),
+    ]);
+}
+
+<partial name="_DetailHero" model="hero" />
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="intro-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">Why panel a wall</p>
+            <h2 id="intro-title" class="text-h2 mt-3">The wall is the biggest surface in the room after the floor.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid gap-5 text-lead text-ink-2">
+            <p>Panelling gives a plain drywall box a shadow line, a sense of height and a surface that stands up to chairs, boots and hockey bags. Slats on felt also soften the echo in open-plan rooms.</p>
+            <p>The right style depends on how high it goes, what the room is used for and whether it will be painted. Choose it alongside the floor, so the colours and the trim line up.</p>
+        </div>
+    </div>
+</section>
+
+@* Styles as simple elevation drawings: original inline SVG, coloured from theme tokens. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="style-title">
+    <div class="max-w-[42rem]">
+        <p class="eyebrow">01 · Choose the style</p>
+        <h2 id="style-title" class="text-h2 mt-3">Three ways to dress a wall.</h2>
+        <p class="text-lead text-ink-2 mt-4">Drawn from the front, with the floor at the bottom, so you can compare their height and rhythm.</p>
+    </div>
+    <div class="grid gap-6 mt-12 md:grid-cols-3 lg:gap-8">
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="elev" viewBox="0 0 240 140" role="img" aria-labelledby="el-slat">
+                <title id="el-slat">Slat wall: narrow vertical wood slats run from floor to ceiling with dark gaps between them.</title>
+                <rect class="elev-wall" x="10" y="8" width="220" height="122" />
+                <g class="elev-trim">
+                    @for (var x = 24; x <= 206; x += 14)
+                    {
+                        <rect x="@x" y="8" width="8" height="122" />
+                    }
+                </g>
+                <rect class="elev-floor" x="0" y="130" width="240" height="10" />
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Slat wall</h3>
+                <p class="text-ink-2 mt-2">Floor to ceiling behind a TV or a bed. On felt backing it also absorbs sound.</p>
+            </figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="elev" viewBox="0 0 240 140" role="img" aria-labelledby="el-bb">
+                <title id="el-bb">Board and batten: a top rail at about half height with evenly spaced vertical battens below it.</title>
+                <rect class="elev-wall" x="10" y="8" width="220" height="122" />
+                <g class="elev-paint">
+                    <rect x="10" y="58" width="220" height="6" />
+                    <rect x="10" y="64" width="6" height="60" /><rect x="58" y="64" width="6" height="60" /><rect x="106" y="64" width="6" height="60" />
+                    <rect x="154" y="64" width="6" height="60" /><rect x="202" y="64" width="6" height="60" /><rect x="224" y="64" width="6" height="60" />
+                    <rect x="10" y="122" width="220" height="8" />
+                </g>
+                <rect class="elev-floor" x="0" y="130" width="240" height="10" />
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Board and batten</h3>
+                <p class="text-ink-2 mt-2">Flat boards with battens over the joints. Painted, it suits mudrooms and entries.</p>
+            </figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="elev" viewBox="0 0 240 140" role="img" aria-labelledby="el-wc">
+                <title id="el-wc">Wainscoting: a chair rail at about one third of the wall height with framed panels below it.</title>
+                <rect class="elev-wall" x="10" y="8" width="220" height="122" />
+                <g class="elev-paint">
+                    <rect x="10" y="84" width="220" height="5" />
+                    <rect x="10" y="122" width="220" height="8" />
+                </g>
+                <g class="elev-line">
+                    <rect x="20" y="95" width="56" height="21" /><rect x="92" y="95" width="56" height="21" /><rect x="164" y="95" width="56" height="21" />
+                </g>
+                <rect class="elev-floor" x="0" y="130" width="240" height="10" />
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Wainscoting</h3>
+                <p class="text-ink-2 mt-2">Framed panels under a chair rail. The dining-room classic; beadboard is its cottage cousin.</p>
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="mat-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">02 · Choose the material</p>
+            <h2 id="mat-title" class="text-h2 mt-3">What it is made of decides where it can go.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="mat-cap">
+            <table class="data min-w-[36rem]">
+                <caption id="mat-cap" class="sr-only">Panelling materials compared</caption>
+                <thead><tr><th scope="col">Material</th><th scope="col">Finish</th><th scope="col">Moisture</th><th scope="col">Good for</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">MDF</th><td>Paint any colour</td><td>Keep away from wet areas</td><td>Dining rooms, bedrooms, wainscoting</td></tr>
+                    <tr><th scope="row">Solid wood</th><td>Stain, oil or paint</td><td>Moves with humidity; let it acclimatise</td><td>Feature walls, cabins, accents</td></tr>
+                    <tr><th scope="row">Veneer slats on felt</th><td>Pre-finished</td><td>Dry rooms only</td><td>TV walls, offices, open-plan rooms</td></tr>
+                    <tr><th scope="row">PVC or composite</th><td>Pre-finished or paint</td><td>Moisture-resistant</td><td>Bathrooms, mudrooms, laundry</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="mt-[var(--spacing-section)] bg-sage" aria-labelledby="room-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">03 · Room by room</p>
+            <h2 id="room-title" class="text-h2 mt-3">Which style, how high, in which room.</h2>
+            <p class="text-ink-2 mt-4">Heights are a guide. We mark the line on your wall at the measure visit, so you can see it before anything is cut.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="room-cap">
+            <table class="data min-w-[38rem]">
+                <caption id="room-cap" class="sr-only">Panelling by room</caption>
+                <thead><tr><th scope="col">Room</th><th scope="col">Style</th><th scope="col">Height</th><th scope="col">Why</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Dining room</th><td>Wainscoting</td><td>About a third of the wall</td><td>Chair backs hit the rail, not the drywall</td></tr>
+                    <tr><th scope="row">Living room</th><td>Slat wall</td><td>Floor to ceiling</td><td>A frame for the TV; softer echo</td></tr>
+                    <tr><th scope="row">Mudroom, entry</th><td>Board and batten</td><td>Half to two-thirds</td><td>Wipeable paint, room for a hook rail</td></tr>
+                    <tr><th scope="row">Basement</th><td>Slat or board and batten</td><td>Full height</td><td>Vertical lines lift a low ceiling</td></tr>
+                    <tr><th scope="row">Bedroom</th><td>Slat or wainscoting</td><td>Behind the bed</td><td>Works as a headboard</td></tr>
+                    <tr><th scope="row">Bathroom</th><td>PVC beadboard</td><td>Wainscot height</td><td>Takes splashes</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="spec-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">04 · The technical bit</p>
+            <h2 id="spec-title" class="text-h2 mt-3">What we plan before the first board goes up.</h2>
+        </div>
+        <dl class="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-x-10">
+            <div class="rule py-5"><dt class="font-display text-h3">Acclimatising</dt><dd class="text-ink-2 mt-1">Wood sits in the room for a couple of days first, so it settles to Calgary's dry air before it is fixed.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Fixing</dt><dd class="text-ink-2 mt-1">Construction adhesive plus nails into the studs; felt-backed slats are screwed through the felt.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Outlets and switches</dt><dd class="text-ink-2 mt-1">Box extenders bring them flush with the new surface.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Layout</dt><dd class="text-ink-2 mt-1">Spacing is worked out from the centre of the wall, so the end gaps match.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Paint sheen</dt><dd class="text-ink-2 mt-1">Satin or semi-gloss wipes clean; flat paint shows every scuff.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Meeting the floor</dt><dd class="text-ink-2 mt-1">Panelling sits on the baseboard, so new floors go in first.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<partial name="_Tips" model="tips" />
+<partial name="_DetailFaq" model="faq" />

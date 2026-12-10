@@ -1,0 +1,55 @@
+@inject SiteShell Shell
+@{
+    var meta = ViewData.GetPageMeta();
+    var shell = Shell.Build(Context, meta);
+    var company = Shell.Company;
+}
+<!DOCTYPE html>
+@* Razor never drops data-* attributes, so data-theme is written only when the visitor chose a theme. *@
+<html lang="@shell.Culture.Name" dir="@shell.Culture.Direction" @Html.Raw(shell.ThemeAttribute is null ? string.Empty : $"data-theme=\"{shell.ThemeAttribute}\"")>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>@shell.FullTitle</title>
+    <meta name="description" content="@shell.Description">
+    @if (shell.NoIndex)
+    {
+        <meta name="robots" content="noindex, nofollow">
+    }
+    @if (shell.Canonical is not null)
+    {
+        <link rel="canonical" href="@shell.Canonical">
+    }
+    @foreach (var alternate in shell.Alternates)
+    {
+        <link rel="alternate" hreflang="@alternate.HrefLang" href="@alternate.Href">
+    }
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="@company.Name">
+    <meta property="og:title" content="@shell.FullTitle">
+    <meta property="og:description" content="@shell.Description">
+    <meta property="og:locale" content="@shell.Culture.OpenGraphLocale">
+    <meta property="og:image" content="@shell.OgImageUrl">
+    @if (shell.Canonical is not null)
+    {
+        <meta property="og:url" content="@shell.Canonical">
+    }
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" asp-append-version="true">
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png" asp-append-version="true">
+    <link rel="preload" href="/lib/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/lib/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <!script type="application/ld+json">@Html.Raw(shell.JsonLd)</!script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <partial name="_Header" model="new HeaderModel(shell, meta.Section, company)" />
+    <main id="main">
+        @RenderBody()
+    </main>
+    <partial name="_Footer" model="new FooterModel(shell, company)" />
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* Shared site components: shell, buttons, navigation, theme switch, material tiles, heroes and slideshow. */
+@layer components {
+  .icon { inline-size: 1.25rem; block-size: 1.25rem; flex: none; stroke-width: 1.75; }
+  .icon-brand { inline-size: 1.125rem; block-size: 1.125rem; }
+
+  .wrap { inline-size: 100%; max-inline-size: var(--container-page); margin-inline: auto; padding-inline: var(--spacing-gutter); }
+
+  .skip-link {
+    position: absolute; inset-inline-start: 1rem; inset-block-start: -4rem; z-index: 60;
+    background: var(--color-ink); color: var(--color-paper); padding: 0.75rem 1rem; font-weight: 600;
+  }
+  .skip-link:focus { inset-block-start: 1rem; }
+
+  .eyebrow {
+    font-family: var(--font-body); font-size: var(--text-eyebrow); letter-spacing: var(--text-eyebrow--letter-spacing);
+    text-transform: uppercase; font-weight: 600; color: var(--color-ink-2);
+  }
+
+  /* Signature element: the river line, a wave traced from the logo mark, drawn in the logo blue. */
+  .river {
+    display: block; inline-size: 7.5rem; block-size: 0.75rem; background: var(--color-river);
+    mask: url("/img/brand/river-line.svg") no-repeat center / 100% 100%;
+  }
+  .river--long { inline-size: 100%; block-size: 1rem; mask-size: auto 100%; mask-repeat: repeat-x; opacity: 0.55; }
+
+  /* The logo swaps with the theme; the dark version recolours only the black lettering. */
+  .logo { display: block; inline-size: clamp(9.5rem, 7rem + 8vw, 12.5rem); }
+  .logo img { inline-size: 100%; block-size: auto; }
+  .logo .logo-dark { display: none; }
+  :root[data-theme="dark"] .logo .logo-light { display: none; }
+  :root[data-theme="dark"] .logo .logo-dark { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .logo .logo-light { display: none; }
+    :root:not([data-theme]) .logo .logo-dark { display: block; }
+  }
+
+  /* Header */
+  .site-header { position: sticky; inset-block-start: 0; z-index: 40; background: color-mix(in oklab, var(--color-paper) 94%, transparent); border-block-end: 1px solid var(--color-line); backdrop-filter: saturate(1.2); }
+  .nav-link {
+    display: inline-flex; align-items: center; min-block-size: var(--spacing-touch); padding-inline: 0.25rem;
+    font-weight: 500; text-decoration: none; position: relative;
+  }
+  .nav-link::after {
+    content: ""; position: absolute; inset-inline: 0.25rem; inset-block-end: 0.5rem; block-size: 2px;
+    background: var(--color-river); transform: scaleX(0); transform-origin: left; transition: transform var(--duration-ui) var(--ease-out-soft);
+  }
+  .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+  [dir="rtl"] .nav-link::after { transform-origin: right; }
+
+  .social a { color: var(--color-ink-2); transition: color var(--duration-ui) var(--ease-out-soft); }
+  .social a:hover { color: var(--color-accent); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-block-size: var(--spacing-touch);
+    padding-inline: 1.25rem; font-weight: 600; text-decoration: none; border: 1px solid transparent;
+    transition: background-color var(--duration-ui) var(--ease-out-soft), color var(--duration-ui) var(--ease-out-soft), border-color var(--duration-ui) var(--ease-out-soft);
+  }
+  .btn-primary { background: var(--color-accent); color: var(--color-accent-ink); }
+  .btn-primary:hover { background: var(--color-ink); color: var(--color-paper); }
+  .btn-quiet { border-color: currentColor; }
+  .btn-quiet:hover { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+  .icon-btn { display: inline-grid; place-items: center; inline-size: var(--spacing-touch); block-size: var(--spacing-touch); }
+
+  .text-link { display: inline-flex; align-items: center; gap: 0.4rem; min-block-size: var(--spacing-touch); font-weight: 600; color: var(--color-accent); text-decoration: none; }
+  .text-link .icon { transition: transform var(--duration-ui) var(--ease-out-soft); }
+  .text-link:hover { text-decoration: underline; }
+  .text-link:hover .icon { transform: translateX(3px); }
+  [dir="rtl"] .text-link .icon { transform: scaleX(-1); }
+  [dir="rtl"] .text-link:hover .icon { transform: scaleX(-1) translateX(3px); }
+
+  /* Theme switch: a native radio group, so it works with a keyboard and screen readers. */
+  .theme-switch { display: inline-flex; border: 1px solid var(--color-line); }
+  .theme-switch legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .theme-switch label { display: inline-grid; place-items: center; inline-size: var(--spacing-touch); block-size: var(--spacing-touch); cursor: pointer; color: var(--color-ink-2); }
+  .theme-switch input { position: absolute; opacity: 0; pointer-events: none; }
+  .theme-switch input:checked + label { background: var(--color-ink); color: var(--color-paper); }
+  .theme-switch input:focus-visible + label { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+  .menu-panel { border-block-start: 1px solid var(--color-line); background: var(--color-paper); }
+  .menu-panel[hidden] { display: none; }
+
+  .hero-media { position: relative; overflow: hidden; background: var(--color-paper-2); }
+  .hero-media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+  .photo { background: var(--color-paper-2); overflow: hidden; }
+  .photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+  .rule { border-block-start: 1px solid var(--color-line); }
+
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; font-size: 0.9375rem; color: var(--color-ink-2); }
+  .crumbs li { display: inline-flex; align-items: center; min-block-size: var(--spacing-touch); }
+  .crumbs a { display: inline-flex; align-items: center; min-block-size: var(--spacing-touch); }
+  .crumbs li + li::before { content: "/"; margin-inline-end: 0.5rem; color: var(--color-line); }
+
+  .fact dt { font-size: var(--text-eyebrow); letter-spacing: var(--text-eyebrow--letter-spacing); text-transform: uppercase; color: var(--color-ink-2); font-weight: 600; }
+  .fact dd { font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.2; margin-block-start: 0.25rem; }
+
+  .faq dt { font-family: var(--font-display); font-weight: 500; font-size: 1.1875rem; line-height: 1.3; }
+  .faq dd { color: var(--color-ink-2); margin-block: 0.5rem 1.75rem; max-inline-size: var(--container-prose); }
+
+  .site-footer { background: var(--color-paper-2); }
+
+  /* Material jump row: equal-width tiles with a drawn swatch on top. Tiles keep a fixed width and
+     line up from the start side, so a new material extends the row toward the end side; on wide
+     screens the row may run over the header photo. */
+  .mat-row { display: grid; grid-template-columns: repeat(auto-fill, var(--size-mat-sm)); gap: var(--spacing-seam); justify-content: start; }
+  @media (min-width: 48rem) { .mat-row { grid-template-columns: repeat(auto-fill, var(--size-mat-md)); } }
+  @media (min-width: 64rem) { .mat-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--size-mat); inline-size: max-content; } }
+  .mat-row a { position: relative; overflow: hidden; display: block; background: var(--color-raised); text-decoration: none; outline-offset: 2px; box-shadow: 0 0 0 1px var(--color-line); }
+  .mat-row a:hover .mat-name { text-decoration: underline; }
+  .mat-name { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; min-block-size: 3rem; padding-inline: 0.75rem; font-weight: 600; font-size: 0.9375rem; line-height: 1.2; }
+  .mat-name .icon { inline-size: 1rem; block-size: 1rem; color: var(--color-ink-2); }
+  [dir="rtl"] .mat-name .icon { transform: scaleX(-1); }
+  /* A small descriptor sits on the bottom end corner of the swatch. */
+  .mat-tag { position: absolute; inset-inline-end: 0.25rem; inset-block-start: calc(var(--size-mat-face) - 1.125rem - 0.25rem);
+    block-size: 1.125rem; display: inline-flex; align-items: center; padding-inline: 0.375rem;
+    font-size: 0.625rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1; white-space: nowrap;
+    background: color-mix(in oklab, var(--color-raised) 90%, transparent); color: var(--color-ink); }
+  @media (min-width: 48rem) { .mat-tag { font-size: 0.6875rem; letter-spacing: 0.06em; } }
+
+  /* Drawn swatches: CSS-only, original, decorative, coloured from theme tokens. */
+  .mat { display: block; block-size: var(--size-mat-face); background-color: var(--color-paper-2); }
+  .mat--carpet { background-image: radial-gradient(circle, var(--color-ink-2) 0 0.7px, transparent 1.1px); background-size: 4px 4px; }
+  .mat--hardwood { background: repeating-linear-gradient(90deg, var(--color-walnut) 0 60px, color-mix(in oklab, var(--color-walnut) 72%, black) 60px 61px), var(--color-walnut); }
+  .mat--laminate { background: repeating-linear-gradient(90deg, var(--color-oak) 0 46px, color-mix(in oklab, var(--color-oak) 80%, black) 46px 47px), var(--color-oak); }
+  .mat--vinyl { background: repeating-linear-gradient(90deg, var(--color-slate) 0 70px, color-mix(in oklab, var(--color-slate) 78%, black) 70px 71px), var(--color-slate); }
+  .mat--tile { background-color: var(--color-raised); background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
+  .mat--panelling { background: repeating-linear-gradient(90deg, var(--color-oak) 0 9px, color-mix(in oklab, var(--color-ink) 70%, var(--color-walnut)) 9px 13px); }
+  .mat--moulding { background:
+      linear-gradient(to bottom, var(--color-sage) 0 34%, var(--color-ink-2) 34% 36%, var(--color-trim) 36% 52%, var(--color-ink-2) 52% 54%, var(--color-trim) 54% 80%, var(--color-ink-2) 80% 82%, var(--color-oak) 82% 100%); }
+  .mat--rug { background-color: var(--color-sand); background-image:
+      repeating-linear-gradient(45deg, transparent 0 6px, color-mix(in oklab, var(--color-river) 55%, transparent) 6px 8px),
+      repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in oklab, var(--color-walnut) 45%, transparent) 6px 8px);
+    box-shadow: inset 0 0 0 6px var(--color-sand), inset 0 0 0 8px var(--color-walnut); }
+
+  /* Detail hero: a full-bleed photograph with the material name set large on a scrim. */
+  .photo-hero { position: relative; display: grid; min-block-size: min(40rem, 86svh); background: var(--color-paper-2); overflow: hidden; }
+  @media (min-width: 64rem) { .photo-hero { min-block-size: min(46rem, 80svh); } }
+  .photo-hero > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .photo-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--c-photo-scrim) 0%, var(--c-photo-scrim) 30%, transparent 78%); }
+  .photo-hero-copy { position: relative; z-index: 1; align-self: end; color: var(--color-on-photo); padding-block: 2rem 2.5rem; }
+  @media (min-width: 64rem) { .photo-hero-copy { padding-block-end: 3.5rem; } }
+  .photo-hero .crumbs, .photo-hero .crumbs li + li::before, .photo-hero .eyebrow { color: var(--color-on-photo); }
+  .photo-hero .crumbs li + li::before { opacity: 0.7; }
+  .photo-hero h1 { font-weight: 700; letter-spacing: -0.035em; }
+  .photo-hero .photo-lead { max-inline-size: 36rem; font-size: var(--text-lead); line-height: 1.5; }
+
+  /* Home slideshow. Slides stack; the active one fades in over the previous one.
+     isolation keeps slide z-index inside, so the hero copy stays on top. */
+  .slider { position: relative; overflow: hidden; touch-action: pan-y; isolation: isolate; }
+  .slides { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity var(--duration-slide-fade) var(--ease-in-out-soft); }
+  .slide.is-active { opacity: 1; z-index: 1; }
+  .slide img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+  /* Controls float on the photo's bottom end corner with no backing. A soft drop shadow on the
+     white marks keeps them legible over bright photos such as marble. */
+  .slider-controls { position: absolute; z-index: 2; inset-inline-end: 0.5rem; inset-block-end: 0.5rem;
+    display: flex; align-items: center; gap: 0.5rem; color: var(--color-on-photo);
+    filter: drop-shadow(0 1px 2px var(--c-control-shadow)) drop-shadow(0 0 8px var(--c-control-shadow)); }
+  /* Desktop: about 1 cm higher than on smaller screens (owner request). */
+  @media (min-width: 64rem) { .slider-controls { inset-inline-end: calc(var(--spacing-gutter) - 0.75rem); inset-block-end: 3.375rem; gap: 0.75rem; } }
+  .slider-dots { display: flex; align-items: center; gap: 0.375rem; }
+  .slider-dots li { inline-size: 0.5rem; block-size: 0.5rem; border-radius: 999px; background: color-mix(in oklab, var(--color-on-photo) 55%, transparent);
+    transition: inline-size 400ms var(--ease-out-soft), background-color 400ms var(--ease-out-soft); }
+  .slider-dots li.is-active { inline-size: 1.375rem; background: var(--color-on-photo); }
+  .slider-buttons { display: flex; }
+  .slider-buttons .icon-btn { color: var(--color-on-photo); border: 0; background: transparent; opacity: 0.9; transition: opacity var(--duration-ui) var(--ease-out-soft), transform var(--duration-ui) var(--ease-out-soft); }
+  .slider-buttons .icon { inline-size: 1.5rem; block-size: 1.5rem; stroke-width: 2.25; }
+  .slider-buttons .icon-btn:hover { opacity: 1; transform: scale(1.12); }
+  .slider-buttons .icon-btn:active { transform: scale(0.94); }
+  .slider-buttons .icon-btn:focus-visible { outline: 2px solid var(--color-on-photo); outline-offset: -4px; }
+  [dir="rtl"] .slider-buttons [data-slider-prev] .icon, [dir="rtl"] .slider-buttons [data-slider-next] .icon { transform: scaleX(-1); }
+
+  .contact-strip { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  .contact-list li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 0.75rem; align-items: start; padding-block: 1rem; border-block-start: 1px solid var(--color-line); }
+  .contact-list .icon-chip { display: inline-grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; background: var(--color-glacier); color: var(--color-accent); }
+  .sample-note { font-size: 0.875rem; color: var(--color-ink-2); border-inline-start: 2px solid var(--color-river); padding-inline-start: 0.75rem; }
+}

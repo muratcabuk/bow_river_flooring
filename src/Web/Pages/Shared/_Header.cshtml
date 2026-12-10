@@ -1,0 +1,52 @@
+@model HeaderModel
+@{
+    var company = Model.Company;
+    string? Current(NavSection section) => Model.Section == section ? "page" : null;
+    var stairs = Url.SitePage("/Flooring/Carpet", "stairs");
+    var faq = Model.Shell.HomePath + "#faq";
+}
+<header class="site-header">
+    <div class="wrap flex items-center gap-2 xl:gap-4 min-h-18 xl:min-h-20">
+        <a class="logo me-auto" href="@Model.Shell.HomePath" aria-label="@company.Name, home">
+            <img class="logo-light" src="~/img/brand/company-logo.svg" asp-append-version="true" alt="" width="975" height="276">
+            <img class="logo-dark" src="~/img/brand/company-logo-dark.svg" asp-append-version="true" alt="" width="975" height="276">
+        </a>
+        <nav class="hidden xl:block" aria-label="Main">
+            <ul class="flex items-center gap-6">
+                <li><a class="nav-link" href="@Url.SitePage("/Flooring/Index")" aria-current="@Current(NavSection.Flooring)">Flooring</a></li>
+                <li><a class="nav-link" href="@Url.SitePage("/Interior/Index")" aria-current="@Current(NavSection.Interior)">Interior</a></li>
+                <li><a class="nav-link" href="@stairs" aria-current="@Current(NavSection.StairCarpet)">Stair carpet</a></li>
+                <li><a class="nav-link" href="@faq">FAQ</a></li>
+                <li><a class="nav-link" href="@Url.SitePage("/About")" aria-current="@Current(NavSection.About)">About us</a></li>
+            </ul>
+        </nav>
+        @* Social links stay in the bar at every width, outside the collapsible menu (owner request). *@
+        <ul class="social flex items-center xl:ms-2" aria-label="Social media">
+            <li><a class="icon-btn" href="@company.FacebookHref" aria-label="@company.Name on Facebook"><icon brand="facebook" /></a></li>
+            <li><a class="icon-btn" href="@company.InstagramHref" aria-label="@company.Name on Instagram"><icon brand="instagram" /></a></li>
+        </ul>
+        <partial name="_LanguageSelector" model="Model.Shell" />
+        <partial name="_ThemeSwitch" model='new ThemeSwitchModel("theme-header", "th", null, Model.Shell.Theme, "hidden xl:inline-flex")' />
+        <a class="btn btn-primary hidden xl:inline-flex" href="@company.PhoneHref"><icon name="phone" />@company.PhoneDisplay</a>
+        <a class="icon-btn xl:hidden" href="@company.PhoneHref" aria-label="Call @company.PhoneDisplay"><icon name="phone" /></a>
+        <button class="icon-btn xl:hidden" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-panel"
+                aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
+            <span data-icon-open><icon name="menu" /></span><span data-icon-close hidden><icon name="x" /></span>
+        </button>
+    </div>
+    <div class="menu-panel xl:hidden" id="menu-panel" hidden>
+        <nav class="wrap py-4" aria-label="Main, mobile">
+            <ul class="grid md:grid-cols-2 md:gap-x-10">
+                <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@Url.SitePage("/Flooring/Index")" aria-current="@Current(NavSection.Flooring)">Flooring <icon name="chevron-right" /></a></li>
+                <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@Url.SitePage("/Interior/Index")" aria-current="@Current(NavSection.Interior)">Interior <icon name="chevron-right" /></a></li>
+                <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@stairs" aria-current="@Current(NavSection.StairCarpet)">Stair carpet <icon name="chevron-right" /></a></li>
+                <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@faq">FAQ <icon name="chevron-right" /></a></li>
+                <li class="rule"><a class="flex items-center justify-between min-h-14 text-lg font-medium" href="@Url.SitePage("/About")" aria-current="@Current(NavSection.About)">About us <icon name="chevron-right" /></a></li>
+            </ul>
+            <div class="rule flex items-center justify-between gap-4 pt-4 mt-px">
+                <span class="eyebrow" id="theme-mobile-label">Theme</span>
+                <partial name="_ThemeSwitch" model='new ThemeSwitchModel("theme-mobile", "tm", "theme-mobile-label", Model.Shell.Theme, "")' />
+            </div>
+        </nav>
+    </div>
+</header>

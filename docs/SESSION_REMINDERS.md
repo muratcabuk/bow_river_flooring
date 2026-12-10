@@ -6,6 +6,11 @@
 - [x] Record the owner's feedback on Prototypes 1 and 2 in [spec 002](specs/002-prototype3.md), propose a plan for Claude's Prototype 3 and wait for approval before building it.
 - [x] Get the owner's approval of Claude's Prototype 3. It was approved and selected on 2026-12-09 ([decision 0002](decisions/0002-selected-design-prototype.md)).
 - [ ] Ask the owner to confirm or correct the content claims on the selected prototype's [card](design/prototypes/claude/prototype3/PROTOTYPE_CARD.md), together with those inherited from the Prototype 1 card. These cover the interior range, sample lending, install durations, the service area including Cochrane, product specifications and the About page sample text. Collect the real company photos and the history text.
-- [ ] Fill in the Facebook and Instagram addresses in `docs/COMPANY_CARD.md` when the owner provides them.
-- [ ] Next step: write the spec for the production site under `src/`, based on the selected prototype (decision 0002). Propose a plan and wait for the owner's approval before implementation.
+- [ ] Fill in the Facebook and Instagram addresses in `docs/COMPANY_CARD.md` when the owner provides them. Also set `Company:FacebookUrl` and `Company:InstagramUrl` in `src/Web/appsettings.json`; they feed the header links and the JSON-LD `sameAs`.
+- [x] Write the spec for the production site under `src/`, based on the selected prototype (decision 0002). Done: [spec 003](specs/003-production-site.md), approved and implemented on 2026-12-09.
 - [x] Ask the owner whether the Antigravity section of spec 001 should be closed. The owner decided that Antigravity will not produce designs, and spec 001 now says so.
+- [ ] Ask the owner to review the running production site (`cd src && dotnet run --project Web`, or `docker compose up --build`), and record the feedback in [spec 003](specs/003-production-site.md) or a follow-up spec.
+- [ ] Replace the sample content in `src/Web` as the owner supplies it: real project photos (WebP in 480, 960 and 1440 px widths under `wwwroot/img/photos`), the About history and crew text, and confirmed claims. Remove the "Sample photo:" alt prefixes and the "Sample text" notes once real content is in place.
+- [ ] Before launch, set `Site:AllowIndexing` to `true` (pages are `noindex` and robots.txt disallows crawling until then).
+- [ ] Write the next spec: OpenTofu infrastructure (`src/infra`, Canada Central), Azure Container Apps with GHCR, and the GitHub Actions build-push-deploy workflow.
+- [ ] Ask the owner for the Google Analytics and Microsoft Clarity IDs; the cookie banner (Consent Mode v2 and the Clarity consent API) and the CSP exceptions are added with them.

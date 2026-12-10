@@ -1,0 +1,20 @@
+@model ThemeSwitchModel
+@{
+    var options = new[]
+    {
+        (Value: ThemePreference.Light, Label: "Light", Icon: "sun"),
+        (Value: ThemePreference.Dark, Label: "Dark", Icon: "moon"),
+        (Value: ThemePreference.System, Label: "System", Icon: "monitor"),
+    };
+    var cssClass = string.IsNullOrEmpty(Model.CssClass) ? "theme-switch" : "theme-switch " + Model.CssClass;
+}
+@* A native radio group: works with a keyboard and screen readers. The server checks the saved choice. *@
+<fieldset class="@cssClass" aria-labelledby="@Model.LabelledBy">
+    <legend>Colour theme</legend>
+    @foreach (var option in options)
+    {
+        var value = ThemeCookie.ToValue(option.Value);
+        var id = $"{Model.IdPrefix}-{value}";
+        <input type="radio" name="@Model.GroupName" id="@id" value="@value" data-theme-option checked="@(Model.Selected == option.Value)"><label for="@id" title="@option.Label"><icon name="@option.Icon" /><span class="sr-only">@option.Label</span></label>
+    }
+</fieldset>

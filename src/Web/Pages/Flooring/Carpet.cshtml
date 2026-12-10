@@ -1,0 +1,244 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Carpet and Stair Runners",
+        Description = "Carpet for Calgary homes: pile types, fibres, underpads and which carpet suits which room, plus stair runners templated tread by tread on curved stairs.",
+        Section = NavSection.StairCarpet,
+        OgImage = "img/photos/bedroom-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Flooring", SiteCatalog.Flooring.Page), new Crumb("Carpet")],
+        "Flooring · Soft",
+        "Carpet",
+        "Soft, warm and quiet. For bedrooms, basements and the staircase between them.",
+        new Photo("bedroom", 1440, 910, "Sample photo: a calm bedroom with beige wall-to-wall carpet, a padded headboard and mirrored nightstands."));
+
+    var facts = new FactStripModel("Carpet at a glance",
+    [
+        new Fact("Pile types", "Four"),
+        new Fact("Underpad", "Three densities + moisture barrier"),
+        new Fact("Stair finish", "Waterfall or Hollywood"),
+        new Fact("Typical install", "One day"),
+    ]);
+
+    var tips = new TipsModel("Four things to know before the showroom.",
+    [
+        new Tip("Try the grin test.", "Fold a sample back on itself. The less backing that \"grins\" through between the tufts, the denser the carpet and the longer it lasts."),
+        new Tip("Stairs wear at the nose.", "Every step lands on the front edge, which is why stairs get the densest pad and the toughest pile in the house."),
+        new Tip("Footprints aren't a fault.", "Shading on a plush carpet is the pile catching light at a different angle. It is a sign of a soft, even cut pile."),
+        new Tip("Density beats height.", "A short, tightly packed carpet usually outlasts a tall, loose one, even if the tall one feels softer in the showroom."),
+    ]);
+
+    var faq = new DetailFaqModel("carpet-faq-title", "Carpet questions", "Before you choose a carpet", "Book a measure",
+    [
+        new QuestionAnswer("Can you match new stair carpet to an existing upstairs room?", "Often, if the carpet is still made. Bring a cut-off from a closet and we will compare it against current ranges."),
+        new QuestionAnswer("Do you take the old carpet away?", "Yes. Removal and disposal are listed as their own line on the quote."),
+        new QuestionAnswer("How long do stairs take?", "A straight run of thirteen steps usually takes a morning; curved and pie-shaped stairs take longer because each tread is templated."),
+    ]);
+}
+
+<partial name="_DetailHero" model="hero" />
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="intro-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">Why carpet</p>
+            <h2 id="intro-title" class="text-h2 mt-3">The floor you notice with bare feet.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid gap-5 text-lead text-ink-2">
+            <p>Carpet is the only floor that softens a room as well as covering it. It takes the edge off footsteps, holds warmth on a cold slab and gives a staircase grip that hard floors can't.</p>
+            <p>What separates a carpet that looks tired in three years from one that still looks new in ten is rarely the colour. It is the pile, the fibre, how densely the yarn is packed and the pad underneath. This page walks through each, in that order.</p>
+        </div>
+    </div>
+</section>
+
+@* Pile types with small CSS-drawn swatches. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="pile-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">01 · Choose the pile</p>
+            <h2 id="pile-title" class="text-h2 mt-3">How the yarn is cut decides how it wears.</h2>
+        </div>
+        <ul class="lg:col-span-7 lg:col-start-6 grid gap-0">
+            <li class="rule grid grid-cols-[4rem_1fr] gap-5 py-6">
+                <span class="swatch swatch--cut" aria-hidden="true"></span>
+                <div><h3 class="text-h3">Cut pile</h3><p class="text-ink-2 mt-1">Soft and even: plush, Saxony and frieze. The bedroom carpet. Plush styles show footprints, which is normal.</p></div>
+            </li>
+            <li class="rule grid grid-cols-[4rem_1fr] gap-5 py-6">
+                <span class="swatch swatch--loop" aria-hidden="true"></span>
+                <div><h3 class="text-h3">Loop (Berber)</h3><p class="text-ink-2 mt-1">Firm and hard-wearing for basements and stairs. Pick a tight, low loop if a cat or dog lives with you.</p></div>
+            </li>
+            <li class="rule grid grid-cols-[4rem_1fr] gap-5 py-6">
+                <span class="swatch swatch--mix" aria-hidden="true"></span>
+                <div><h3 class="text-h3">Cut-and-loop</h3><p class="text-ink-2 mt-1">A sculpted surface that hides traffic lanes in family rooms.</p></div>
+            </li>
+            <li class="rule grid grid-cols-[4rem_1fr] gap-5 py-6">
+                <span class="swatch swatch--pattern" aria-hidden="true"></span>
+                <div><h3 class="text-h3">Patterned</h3><p class="text-ink-2 mt-1">Stripes and small geometrics for runners. Needs careful matching on every tread.</p></div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="fibre-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">02 · Choose the fibre</p>
+            <h2 id="fibre-title" class="text-h2 mt-3">Same pile, different yarn, different life.</h2>
+            <p class="text-ink-2 mt-4">Resilience is how well the pile springs back after being walked on. It matters most on stairs and in hallways.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="fibre-cap">
+            <table class="data min-w-[36rem]">
+                <caption id="fibre-cap" class="sr-only">Carpet fibres compared</caption>
+                <thead><tr><th scope="col">Fibre</th><th scope="col">Feel</th><th scope="col">Springs back</th><th scope="col">Stains</th><th scope="col">Good for</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Nylon</th><td>Soft to firm</td><td>Best of the synthetics</td><td>Good with a protective treatment</td><td>Stairs, halls, family rooms</td></tr>
+                    <tr><th scope="row">Polyester</th><td>Very soft</td><td>Fair</td><td>Very good</td><td>Bedrooms, guest rooms</td></tr>
+                    <tr><th scope="row">Triexta</th><td>Soft</td><td>Very good</td><td>Excellent</td><td>Kids, pets, busy basements</td></tr>
+                    <tr><th scope="row">Wool</th><td>Rich, natural</td><td>Very good</td><td>Good; cleans well</td><td>Living rooms, stair runners</td></tr>
+                    <tr><th scope="row">Polypropylene</th><td>Firm</td><td>Low</td><td>Good, but holds oily soil</td><td>Rentals, low-traffic basements</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="mt-[var(--spacing-section)] bg-glacier" aria-labelledby="room-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">03 · Room by room</p>
+            <h2 id="room-title" class="text-h2 mt-3">Which carpet for which room, and which surface underneath.</h2>
+            <p class="text-ink-2 mt-4">A starting point. At the measure visit we check the subfloor too, because a cold slab or in-floor heat changes the answer.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="room-cap">
+            <table class="data min-w-[38rem]">
+                <caption id="room-cap" class="sr-only">Carpet by room and subfloor</caption>
+                <thead><tr><th scope="col">Room or surface</th><th scope="col">Pile</th><th scope="col">Fibre</th><th scope="col">Pad</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Bedrooms</th><td>Plush or Saxony cut pile</td><td>Polyester, triexta</td><td>Softer, thicker</td></tr>
+                    <tr><th scope="row">Stairs</th><td>Dense cut pile or tight loop</td><td>Nylon, wool</td><td>Firm, high density</td></tr>
+                    <tr><th scope="row">Hallways</th><td>Loop or frieze</td><td>Nylon</td><td>Firm</td></tr>
+                    <tr><th scope="row">Family rooms</th><td>Cut-and-loop or frieze</td><td>Nylon, triexta</td><td>Medium</td></tr>
+                    <tr><th scope="row">Basement on concrete</th><td>Cut pile or loop</td><td>Triexta, solution-dyed nylon</td><td>Moisture barrier</td></tr>
+                    <tr><th scope="row">Over in-floor heating</th><td>Low, dense pile</td><td>Any</td><td>Thin, low-resistance</td></tr>
+                    <tr><th scope="row">Homes with pets</th><td>Cut pile; avoid loose loops</td><td>Triexta, nylon</td><td>Medium with spill barrier</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="spec-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">04 · The technical bit</p>
+            <h2 id="spec-title" class="text-h2 mt-3">Reading the back of a sample.</h2>
+            <p class="text-ink-2 mt-4">Every sample in the showroom carries a label. These are the lines worth reading.</p>
+        </div>
+        <dl class="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-x-10">
+            <div class="rule py-5"><dt class="font-display text-h3">Face weight</dt><dd class="text-ink-2 mt-1">Ounces of yarn per square yard on the surface. Useful, but only alongside density.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Density</dt><dd class="text-ink-2 mt-1">How tightly the tufts are packed. Higher density resists crushing better than taller pile.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Twist</dt><dd class="text-ink-2 mt-1">Turns per inch in each yarn. A tighter twist holds its shape longer in traffic.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Pile height</dt><dd class="text-ink-2 mt-1">Taller feels softer underfoot; shorter is easier on stairs and with vacuums.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Performance rating</dt><dd class="text-ink-2 mt-1">The maker's own traffic scale. Compare within one brand, not across brands.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Stain protection</dt><dd class="text-ink-2 mt-1">Built into the fibre (solution-dyed) or applied as a treatment. Built-in lasts longer.</dd></div>
+        </dl>
+    </div>
+</section>
+
+@* Second motion moment (decision 0001): this frame widens to full bleed while it scrolls into view. *@
+<figure class="pt-[var(--spacing-section)]">
+    <div class="photo widen aspect-[4/3] sm:aspect-[21/9]">
+        <responsive-img name="bedroom-twin" width="1440" height="788" sizes="100vw"
+                        alt="Sample photo: a bedroom with pale grey wall-to-wall carpet and two made beds beside a patio door." />
+    </div>
+    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. A low cut pile in a light grey keeps a small bedroom bright.</figcaption>
+</figure>
+
+@* The Stair carpet menu item lands here. *@
+<section id="stairs" class="wrap pt-[var(--spacing-section)] scroll-mt-28" aria-labelledby="wrap-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+            <p class="eyebrow">05 · On the stairs</p>
+            <h2 id="wrap-title" class="text-h2 mt-3">A curved staircase is where carpet fitting shows.</h2>
+            <p class="text-lead text-ink-2 mt-4">Every tread on a winding stair is a different shape. Each one is templated, cut and wrapped on site, so the pattern runs straight from the landing to the floor.</p>
+        </div>
+        <div class="lg:col-span-5">
+            <partial name="_StairFacts" model="@("grid grid-cols-2 gap-x-6 gap-y-6 fact")" />
+        </div>
+    </div>
+    <div class="grid gap-6 mt-12 md:grid-cols-2 lg:gap-8">
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="stair-diagram" viewBox="0 20 240 120" role="img" aria-labelledby="wf-t">
+                <title id="wf-t">Waterfall profile: carpet drops straight down from the tread nose to the next tread.</title>
+                <path class="stair-wood" d="M20 120 H86 V86 H78 V80 H146 V46 H138 V40 H220 V132 H20 Z" />
+                <path class="stair-carpet" d="M20 115 H73 V75 H133 V35 H220" />
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Waterfall</h3>
+                <p class="text-ink-2 mt-2">The carpet runs over the nose and falls straight to the next tread. Quick to fit, clean modern line.</p>
+            </figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="stair-diagram" viewBox="0 20 240 120" role="img" aria-labelledby="hw-t">
+                <title id="hw-t">Hollywood profile: carpet wraps under the tread nose and follows the riser.</title>
+                <path class="stair-wood" d="M20 120 H86 V86 H78 V80 H146 V46 H138 V40 H220 V132 H20 Z" />
+                <path class="stair-carpet" d="M20 115 H81 V91 H73 V75 H141 V51 H133 V35 H220" />
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Hollywood (wrapped)</h3>
+                <p class="text-ink-2 mt-2">Each tread is wrapped tight under the nose and stapled up the riser, so the shape of the stair shows through.</p>
+            </figcaption>
+        </figure>
+    </div>
+    <div class="grid gap-6 mt-6 md:grid-cols-2 lg:gap-8">
+        <div class="photo aspect-[4/3] md:aspect-auto md:min-h-[24rem]">
+            <responsive-img name="stairs-hall" src-width="960" width="960" height="640" sizes="(min-width: 48rem) 48vw, 100vw"
+                            alt="Sample photo: an entry hall with a wooden staircase whose treads are covered with a beige carpet runner." />
+        </div>
+        <div class="photo aspect-[4/5] md:aspect-auto md:min-h-[24rem]">
+            <responsive-img name="stairs-curve" widths="480 960" width="960" height="1440" sizes="(min-width: 48rem) 48vw, 100vw"
+                            alt="Sample photo: a carpeted staircase curving down to a bright landing." />
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="pad-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">06 · Underneath</p>
+            <h2 id="pad-title" class="text-h2 mt-3">The pad you never see does half the work.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="pad-cap">
+            <table class="data min-w-[34rem]">
+                <caption id="pad-cap" class="sr-only">Underpad types</caption>
+                <thead><tr><th scope="col">Underpad</th><th scope="col">Where it goes</th><th scope="col">Why</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Soft rebond</th><td>Bedrooms</td><td>Cushion underfoot and a quieter room</td></tr>
+                    <tr><th scope="row">Medium rebond</th><td>Living and family rooms</td><td>Balance of comfort and support</td></tr>
+                    <tr><th scope="row">High-density</th><td>Stairs, hallways</td><td>Keeps the tread nose tight and stops the pile crushing</td></tr>
+                    <tr><th scope="row">Moisture barrier</th><td>Basement concrete</td><td>Stops slab moisture and spills reaching the carpet back</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<partial name="_Tips" model="tips" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="care-title">
+    <div class="grid gap-10 lg:grid-cols-12 rule pt-10">
+        <h2 id="care-title" class="text-h2 lg:col-span-4">Care</h2>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-8 sm:grid-cols-3">
+            <div><h3 class="text-h3">Weekly</h3><p class="text-ink-2 mt-2">Vacuum slowly, in two directions on busy lanes.</p></div>
+            <div><h3 class="text-h3">Spills</h3><p class="text-ink-2 mt-2">Blot from the outside in; never rub.</p></div>
+            <div><h3 class="text-h3">Every year or two</h3><p class="text-ink-2 mt-2">A hot-water extraction clean lifts what vacuuming leaves.</p></div>
+        </div>
+    </div>
+</section>
+
+<partial name="_DetailFaq" model="faq" />

@@ -1,0 +1,91 @@
+/* Motion (decision 0001: a page may have several purposeful moments that do not compete).
+   Entrances animate only opacity and transform, are gated on the .js class so nothing stays
+   hidden without JavaScript, and prefers-reduced-motion turns everything off with the same layout. */
+@layer components {
+  /* Home: the hero photograph opens upward like water rising over stone; the copy follows in a stagger. */
+  .js .reveal-hero .hero-media .slides { clip-path: inset(18% 0 0 0); }
+  .js .reveal-hero .hero-copy > * { opacity: 0; transform: translateY(14px); }
+  .js .reveal-hero.is-in .hero-media .slides {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1100ms var(--ease-out-soft);
+  }
+  .js .reveal-hero.is-in .hero-copy > * {
+    opacity: 1; transform: none;
+    transition: opacity 600ms var(--ease-out-soft), transform 600ms var(--ease-out-soft);
+    transition-delay: 250ms;
+  }
+  .js .reveal-hero.is-in .hero-copy > :nth-child(2) { transition-delay: 340ms; }
+  .js .reveal-hero.is-in .hero-copy > :nth-child(3) { transition-delay: 430ms; }
+  .js .reveal-hero.is-in .hero-copy > :nth-child(4) { transition-delay: 520ms; }
+
+  /* Slideshow: a slow, flat zoom while a slide is shown (no 3D). Tablet and desktop only, to spare phones. */
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    .js .slide.is-active img { animation: drift var(--duration-slide-drift) linear both; }
+  }
+
+  /* Detail: a framed photograph widens to full bleed as it scrolls through the viewport.
+     Browsers without scroll-driven animations simply show the full image. */
+  @supports (animation-timeline: view()) {
+    .widen { animation: widen linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+
+  /* Material tiles: on hover or focus they lift, a chalk-blue bar grows along the bottom, the swatch
+     pattern slides and the arrow nudges. On touch, a short press-in. */
+  .mat-row a { transition: transform var(--duration-ui) var(--ease-out-soft), box-shadow var(--duration-ui) var(--ease-out-soft); }
+  .mat-row a::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: var(--color-river);
+    transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--ease-out-soft); }
+  [dir="rtl"] .mat-row a::after { transform-origin: right; }
+  .mat-row .mat { transition: background-position 700ms var(--ease-out-soft); }
+  .mat-name .icon { transition: transform var(--duration-ui) var(--ease-out-soft); }
+  .mat-row a:focus-visible::after { transform: scaleX(1); }
+  @media (hover: hover) {
+    .mat-row a:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--color-ink-2); }
+    .mat-row a:hover::after { transform: scaleX(1); }
+    .mat-row a:hover .mat { background-position: 14px 0; }
+    .mat-row a:hover .mat-name .icon { transform: translateY(2px); }
+    .mat-row a:hover .mat-name { text-decoration: none; }
+  }
+  .mat-row a:active { transform: scale(0.97); transition-duration: 90ms; }
+  .mat-row a:active::after { transform: scaleX(1); transition-duration: 90ms; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Listing headers: copy and tiles rise in a short stagger, the photo settles in. */
+    .js .enter .enter-copy > :not(nav) { animation: rise 700ms var(--ease-out-soft) both; }
+    .js .enter .enter-copy > :nth-child(2) { animation-delay: 60ms; }
+    .js .enter .enter-copy > :nth-child(3) { animation-delay: 120ms; }
+    .js .enter .enter-copy > :nth-child(4) { animation-delay: 180ms; }
+    .js .enter .mat-row li { animation: rise 600ms var(--ease-out-soft) both; animation-delay: 260ms; }
+    .js .enter .mat-row li:nth-child(2) { animation-delay: 330ms; }
+    .js .enter .mat-row li:nth-child(3) { animation-delay: 400ms; }
+    .js .enter .mat-row li:nth-child(4) { animation-delay: 470ms; }
+    .js .enter .mat-row li:nth-child(5) { animation-delay: 540ms; }
+    .js .enter .mat-row li:nth-child(n+6) { animation-delay: 610ms; }
+    .js .enter .enter-photo img { animation: settle var(--duration-enter) var(--ease-out-soft) both; animation-delay: 120ms; }
+
+    /* Detail heroes: the photo eases out of a slight zoom while the scrim and title come up. */
+    .js .photo-hero > img { animation: settle 1400ms var(--ease-out-soft) both; }
+    .js .photo-hero::after { animation: fade 1000ms var(--ease-out-soft) both; animation-delay: 200ms; }
+    .js .photo-hero-copy > * { animation: rise 800ms var(--ease-out-soft) both; animation-delay: 450ms; }
+    .js .photo-hero-copy > :nth-child(2) { animation-delay: 520ms; }
+    .js .photo-hero-copy > :nth-child(3) { animation-delay: 600ms; }
+    .js .photo-hero-copy > :nth-child(4) { animation-delay: 700ms; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
+    /* Phones: shorter moves. */
+    .js .enter .mat-row li, .js .enter .enter-copy > :not(nav) { animation-duration: 450ms; }
+  }
+
+  @keyframes drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+  @keyframes widen { from { clip-path: inset(0 14% 0 14%); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes settle { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal-hero .hero-media .slides, .js .reveal-hero .hero-copy > * { clip-path: none !important; transform: none !important; opacity: 1 !important; transition: none !important; }
+    .widen { animation: none !important; clip-path: none !important; }
+    .nav-link::after, .text-link .icon, .btn, .social a, .slide { transition: none !important; }
+    .slider-dots li, .slider-buttons .icon-btn, .mat-row a, .mat-row a::after, .mat-row .mat, .mat-name .icon { transition: none !important; }
+    .mat-row a:hover, .mat-row a:active, .slider-buttons .icon-btn:hover, .slider-buttons .icon-btn:active { transform: none !important; }
+  }
+}

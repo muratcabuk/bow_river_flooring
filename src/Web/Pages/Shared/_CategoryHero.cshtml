@@ -1,0 +1,36 @@
+@model CategoryHeroModel
+@{
+    // Each main category owns a soft ground colour (Flooring = glacier, Interior = sage).
+    var ground = Model.Ground switch
+    {
+        "sage" => "bg-sage",
+        _ => "bg-glacier",
+    };
+    var crumbs = new List<Crumb> { new("Home", IsHome: true), new(Model.Category.Name) };
+}
+<section class="@ground enter" aria-labelledby="page-title">
+    <div class="wrap grid gap-8 pt-4 pb-12 lg:grid-cols-12 lg:gap-8 lg:pb-0">
+        <div class="lg:col-span-12">
+            <partial name="_Breadcrumbs" model="crumbs" />
+        </div>
+        <div class="lg:col-span-6 lg:pb-20 self-end enter-copy">
+            <p class="eyebrow">@Model.Category.Name</p>
+            <h1 id="page-title" class="text-display mt-3">@Model.Title</h1>
+            <p class="text-lead text-ink-2 mt-5 max-w-[34rem]">@Model.Lead</p>
+            @* Equal-width material tiles generated from the catalog; the row grows toward the end side
+               and may run over the photo on wide screens. *@
+            <nav class="mt-10 relative z-20" aria-label="@Model.JumpLabel">
+                <ul class="mat-row">
+                    @foreach (var item in Model.Category.Items)
+                    {
+                        <li><a href="#@item.Anchor"><span class="mat mat--@item.Swatch" aria-hidden="true"></span><span class="mat-name">@item.TileName <icon name="arrow-down" /></span><span class="mat-tag">@item.Descriptor</span></a></li>
+                    }
+                </ul>
+            </nav>
+        </div>
+        <div class="photo enter-photo aspect-[4/3] lg:aspect-auto lg:col-start-8 lg:col-span-5 lg:mt-6 lg:-mb-16 lg:min-h-[30rem] relative z-10">
+            <responsive-img name="@Model.Photo.Name" widths="@Model.Photo.Widths" src-width="@Model.Photo.SrcWidth" width="@Model.Photo.Width" height="@Model.Photo.Height"
+                            sizes="(min-width: 64rem) 40vw, 100vw" alt="@Model.Photo.Alt" priority="true" />
+        </div>
+    </div>
+</section>

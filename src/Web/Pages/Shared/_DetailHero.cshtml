@@ -1,0 +1,12 @@
+@model DetailHeroModel
+@* Detail hero: a full-bleed photo with the material name set large on a bottom scrim, so text never sits on a bare photo. *@
+<section class="photo-hero" aria-labelledby="page-title">
+    <responsive-img name="@Model.Photo.Name" widths="@Model.Photo.Widths" src-width="@Model.Photo.SrcWidth" width="@Model.Photo.Width" height="@Model.Photo.Height"
+                    sizes="100vw" alt="@Model.Photo.Alt" priority="true" />
+    <div class="photo-hero-copy wrap">
+        <partial name="_Breadcrumbs" model="Model.Crumbs" />
+        <p class="eyebrow mt-4">@Model.Eyebrow</p>
+        <h1 id="page-title" class="text-mega mt-2">@Model.Title</h1>
+        <p class="photo-lead mt-5">@Model.Lead</p>
+    </div>
+</section>

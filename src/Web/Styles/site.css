@@ -1,0 +1,14 @@
+/* Tailwind v4 entry point for the public site; compiled to wwwroot/css/site.css by `pnpm run build:css`.
+   Sources are listed explicitly so only classes used in Razor views and site.js are generated. */
+@import "tailwindcss" source(none);
+@source "../Pages/**/*.cshtml";
+@source "../wwwroot/js/site.js";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./content.css";
+@import "./motion.css";

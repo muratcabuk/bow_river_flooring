@@ -1,0 +1,17 @@
+@model TipsModel
+@* "Worth remembering": numbered facts customers can carry into the showroom. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="tips-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">Worth remembering</p>
+            <h2 id="tips-title" class="text-h2 mt-3">@Model.Heading</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <ol class="tips lg:col-span-7 lg:col-start-6">
+            @foreach (var tip in Model.Tips)
+            {
+                <li><p><strong>@tip.Title</strong><span class="text-ink-2">@tip.Text</span></p></li>
+            }
+        </ol>
+    </div>
+</section>

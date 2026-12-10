@@ -1,0 +1,20 @@
+@model CrossCategoryModel
+@{
+    var ground = Model.Ground switch
+    {
+        "sage" => "bg-sage",
+        _ => "bg-glacier",
+    };
+}
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="@Model.Id">
+    <div class="@ground p-6 sm:p-10 lg:p-14 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-6">
+            <p class="eyebrow">@Model.Eyebrow</p>
+            <h2 id="@Model.Id" class="text-h2 mt-3">@Model.Title</h2>
+            <p class="text-ink-2 mt-4">@Model.Text</p>
+        </div>
+        <div class="lg:col-span-5 lg:col-start-8 flex flex-wrap gap-3 lg:justify-end">
+            <a class="btn btn-quiet" href="@Url.SitePage(Model.Page)">@Model.LinkLabel <icon name="arrow-right" /></a>
+        </div>
+    </div>
+</section>

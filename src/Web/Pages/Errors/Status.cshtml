@@ -1,0 +1,30 @@
+@page "/errors/{code:int}"
+@model BowRiver.Web.Pages.Errors.StatusModel
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = Model.IsNotFound ? "Page not found" : "Something went wrong",
+        Description = "This page could not be shown. Browse flooring and interior finishing from the Bow River Flooring & Decor showroom on Bowness Road in Calgary.",
+        Indexable = false,
+    });
+    var home = SiteRequest.HomePath(HttpContext);
+}
+
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="page-title">
+    <div class="max-w-[40rem]">
+        <p class="eyebrow">@(Model.IsNotFound ? "Error 404" : "Error")</p>
+        <h1 id="page-title" class="text-display mt-3">@(Model.IsNotFound ? "This page isn't here." : "Something went wrong on our side.")</h1>
+        <p class="text-lead text-ink-2 mt-5">
+            @(Model.IsNotFound
+                ? "The link may be old, or the page may have moved. These are good places to start."
+                : "Please try again in a moment. If it keeps happening, call us and we will help over the phone.")
+        </p>
+        <span class="river mt-8" aria-hidden="true"></span>
+        <ul class="mt-8 grid max-w-[28rem]">
+            <li class="rule"><a class="flex items-center justify-between min-h-12" href="@home">Home <icon name="arrow-right" /></a></li>
+            <li class="rule"><a class="flex items-center justify-between min-h-12" href="@Url.SitePage("/Flooring/Index")">Flooring <icon name="arrow-right" /></a></li>
+            <li class="rule"><a class="flex items-center justify-between min-h-12" href="@Url.SitePage("/Interior/Index")">Interior <icon name="arrow-right" /></a></li>
+            <li class="rule"><a class="flex items-center justify-between min-h-12" href="@Url.SitePage("/About")">About us <icon name="arrow-right" /></a></li>
+        </ul>
+    </div>
+</section>

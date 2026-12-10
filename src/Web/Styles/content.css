@@ -1,0 +1,40 @@
+/* Long-form content on detail and listing pages: comparison and data tables, tips, drawings. */
+@layer components {
+  .compare { inline-size: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+  .compare th, .compare td { text-align: start; padding-block: 0.875rem; padding-inline: 0 1rem; border-block-end: 1px solid var(--color-line); vertical-align: top; }
+  .compare thead th { font-size: var(--text-eyebrow); letter-spacing: var(--text-eyebrow--letter-spacing); text-transform: uppercase; color: var(--color-ink-2); font-weight: 600; }
+  .compare tbody th { font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; }
+
+  .data { inline-size: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+  .data caption { text-align: start; font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.2; padding-block-end: 1rem; }
+  .data th, .data td { text-align: start; padding-block: 0.75rem; padding-inline: 0 1rem; border-block-end: 1px solid var(--color-line); vertical-align: top; }
+  .data thead th { font-size: var(--text-eyebrow); letter-spacing: var(--text-eyebrow--letter-spacing); text-transform: uppercase; color: var(--color-ink-2); font-weight: 600; border-block-end-color: var(--color-ink); }
+  .data tbody th { font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; }
+  .data td { color: var(--color-ink-2); }
+  .table-scroll { overflow-x: auto; }
+
+  /* "Worth remembering": numbered facts, set like notes on a sample board. */
+  .tips { counter-reset: tip; display: grid; gap: 0; }
+  .tips li { counter-increment: tip; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding-block: 1.25rem; border-block-start: 1px solid var(--color-line); }
+  .tips li::before { content: counter(tip, decimal-leading-zero); font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--color-river); }
+  .tips strong { font-family: var(--font-display); font-weight: 500; font-size: 1.1875rem; display: block; color: var(--color-ink); }
+
+  /* Pile swatches: CSS-only textures, an original decorative asset. */
+  .swatch { inline-size: 4rem; block-size: 4rem; background-color: var(--color-sand); border: 1px solid var(--color-line); }
+  .swatch--cut { background-image: radial-gradient(circle at 50% 50%, var(--color-ink-2) 0 0.6px, transparent 1.2px); background-size: 5px 5px; }
+  .swatch--loop { background-image: radial-gradient(circle, transparent 0 2px, var(--color-ink-2) 2.2px 2.8px, transparent 3px); background-size: 8px 8px; }
+  .swatch--mix { background-image: radial-gradient(circle, transparent 0 2px, var(--color-ink-2) 2.2px 2.8px, transparent 3px), linear-gradient(var(--color-sand) 50%, var(--color-paper-2) 50%); background-size: 8px 8px, 100% 16px; }
+  .swatch--pattern { background-image: repeating-linear-gradient(90deg, var(--color-ink-2) 0 3px, transparent 3px 10px, var(--color-river) 10px 12px, transparent 12px 18px); }
+
+  .stair-diagram { inline-size: 100%; block-size: auto; max-block-size: 11rem; }
+  .stair-wood { fill: var(--color-line); stroke: var(--color-ink-2); stroke-width: 1.5; stroke-linejoin: miter; }
+  .stair-carpet { fill: none; stroke: var(--color-river); stroke-width: 5; stroke-linejoin: round; stroke-linecap: square; }
+
+  /* Elevation drawings for panelling styles. */
+  .elev { inline-size: 100%; block-size: auto; max-block-size: 12rem; }
+  .elev-wall { fill: var(--color-raised); stroke: var(--color-ink-2); stroke-width: 1.5; }
+  .elev-trim { fill: var(--color-oak); stroke: var(--color-ink-2); stroke-width: 1; }
+  .elev-paint { fill: var(--color-paper-2); stroke: var(--color-ink-2); stroke-width: 1; }
+  .elev-line { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; }
+  .elev-floor { fill: var(--color-line); }
+}

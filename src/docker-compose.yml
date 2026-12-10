@@ -1,0 +1,12 @@
+# Local run of the production image: docker compose up --build, then open http://localhost:8080/
+services:
+  web:
+    build: .
+    image: bow-river-web:local
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    read_only: true
+    tmpfs:
+      - /tmp

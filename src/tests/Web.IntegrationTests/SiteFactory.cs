@@ -1,0 +1,41 @@
+using AngleSharp;
+using AngleSharp.Dom;
+using Microsoft.AspNetCore.Mvc.Testing;
+
+namespace BowRiver.Web.IntegrationTests;
+
+/// <summary>The real application on the in-memory test server, reached over https like production.</summary>
+public sealed class SiteFactory : WebApplicationFactory<Program>
+{
+    // Not localhost: HSTS is deliberately never sent for localhost, and production is never localhost.
+    public const string HttpsBase = "https://site.test";
+    public const string HttpBase = "http://site.test";
+
+    public HttpClient CreateSiteClient(bool followRedirects = false) => CreateClient(new WebApplicationFactoryClientOptions
+    {
+        AllowAutoRedirect = followRedirects,
+        BaseAddress = new Uri(SiteFactory.HttpsBase),
+        HandleCookies = false,
+    });
+
+    public static async Task<IDocument> ParseAsync(HttpResponseMessage response)
+    {
+        var html = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+        var context = BrowsingContext.New(Configuration.Default);
+        return await context.OpenAsync(req => req.Content(html), TestContext.Current.CancellationToken);
+    }
+}
+
+public static class PublicPageData
+{
+    /// <summary>Every public page with its expected title.</summary>
+    public static TheoryData<string, string> Pages => new()
+    {
+        { "/en-ca/", "Flooring and Decor in Bowness, Calgary | Bow River Flooring & Decor" },
+        { "/en-ca/flooring", "Flooring | Bow River Flooring & Decor" },
+        { "/en-ca/flooring/carpet", "Carpet and Stair Runners | Bow River Flooring & Decor" },
+        { "/en-ca/interior", "Interior Finishing | Bow River Flooring & Decor" },
+        { "/en-ca/interior/wall-panelling", "Wall Panelling | Bow River Flooring & Decor" },
+        { "/en-ca/about", "About Us | Bow River Flooring & Decor" },
+    };
+}

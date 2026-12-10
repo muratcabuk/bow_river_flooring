@@ -1,0 +1,19 @@
+{
+  "name": "bow-river-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i Styles/site.css -o wwwroot/css/site.css --minify",
+    "watch:css": "tailwindcss -i Styles/site.css -o wwwroot/css/site.css --watch",
+    "build:assets": "node scripts/copy-assets.mjs",
+    "build": "pnpm run build:assets && pnpm run build:css"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource-variable/outfit": "5.3.1",
+    "@tailwindcss/cli": "4.3.5",
+    "lucide-static": "1.89.0",
+    "simple-icons": "16.40.0",
+    "tailwindcss": "4.3.5"
+  }
+}
