@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Playwright;
@@ -14,6 +15,7 @@ namespace BowRiver.Web.UiTests;
 /// </summary>
 public sealed class SiteServer : IAsyncLifetime
 {
+    private WebApplicationFactory<Program>? _baseFactory;
     private WebApplicationFactory<Program>? _factory;
     private IPlaywright? _playwright;
 
@@ -30,7 +32,9 @@ public sealed class SiteServer : IAsyncLifetime
         }
         else
         {
-            _factory = new WebApplicationFactory<Program>();
+            // The measure form treats posts within seconds of loading as bots; tests fill it instantly.
+            _baseFactory = new WebApplicationFactory<Program>();
+            _factory = _baseFactory.WithWebHostBuilder(host => host.UseSetting("MeasureRequest:MinimumFillSeconds", "0"));
             _factory.UseKestrel(0);
             _factory.StartServer();
             var addresses = _factory.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!;
@@ -59,6 +63,11 @@ public sealed class SiteServer : IAsyncLifetime
         if (_factory is not null)
         {
             await _factory.DisposeAsync();
+        }
+
+        if (_baseFactory is not null)
+        {
+            await _baseFactory.DisposeAsync();
         }
     }
 }

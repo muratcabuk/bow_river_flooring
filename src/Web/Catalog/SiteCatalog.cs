@@ -67,6 +67,8 @@ public static class PublicPages
         new("/interior/carpet", SecondRelease),
         new("/interior/area-rugs", SecondRelease),
         new("/about", FirstRelease),
+        new("/book-a-measure", SecondRelease),
+        new("/privacy", SecondRelease),
         new("/faq/choosing", SecondRelease),
         new("/faq/installation", SecondRelease),
     ];

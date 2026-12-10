@@ -17,6 +17,8 @@ public static class AccessibilityPages
         "/en-ca/interior/carpet",
         "/en-ca/interior/area-rugs",
         "/en-ca/about",
+        "/en-ca/book-a-measure",
+        "/en-ca/privacy",
         "/en-ca/faq/choosing",
         "/en-ca/faq/installation",
         "/en-ca/not-a-page",

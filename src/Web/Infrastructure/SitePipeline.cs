@@ -33,6 +33,7 @@ public static class SitePipeline
                 context.Context.Response.Headers.CacheControl = StaticFileCaching.CacheControlFor(context.Context.Request.Query),
         });
         app.UseRouting();
+        app.UseRateLimiter();
 
         // Liveness checks only the process; readiness is where external dependency checks go, so an
         // outage of a dependency never causes a restart loop.

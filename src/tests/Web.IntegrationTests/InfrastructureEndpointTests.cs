@@ -29,6 +29,8 @@ public sealed class InfrastructureEndpointTests(SiteFactory factory) : IClassFix
             "https://bowriverflooringyyc.ca/en-ca/interior/carpet",
             "https://bowriverflooringyyc.ca/en-ca/interior/area-rugs",
             "https://bowriverflooringyyc.ca/en-ca/about",
+            "https://bowriverflooringyyc.ca/en-ca/book-a-measure",
+            "https://bowriverflooringyyc.ca/en-ca/privacy",
             "https://bowriverflooringyyc.ca/en-ca/faq/choosing",
             "https://bowriverflooringyyc.ca/en-ca/faq/installation",
         ]);

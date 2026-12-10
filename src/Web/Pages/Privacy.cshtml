@@ -1,0 +1,38 @@
+@page
+@inject SiteShell Shell
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Privacy Notice",
+        Description = "How Bow River Flooring & Decor handles the details you send through the measure request form, and the few cookies this website uses to work.",
+    });
+    var company = Shell.Company;
+    var crumbs = new List<Crumb> { new("Home", IsHome: true), new("Privacy notice") };
+}
+
+<section class="wrap pt-4 pb-[var(--spacing-section)]" aria-labelledby="page-title">
+    <partial name="_Breadcrumbs" model="crumbs" />
+    <div class="mt-6 lg:pt-10 grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">Privacy</p>
+            <h1 id="page-title" class="text-display mt-3">Privacy notice.</h1>
+        </div>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-10 text-ink-2">
+            <p class="text-sm">Sample text. The company will review it before the site launches.</p>
+            <div>
+                <h2 class="text-h3 text-ink">The measure request form</h2>
+                <p class="mt-3">When you ask for a free measure, we collect your name, phone number or email, the way you'd like us to reach you, your neighbourhood or postal code, and what you tell us about the project.</p>
+                <p class="mt-3">We use these details only to contact you about that project. The website sends them to us by email and does not keep a copy. We don't sell them or use them for advertising, and we don't add you to a mailing list.</p>
+            </div>
+            <div>
+                <h2 class="text-h3 text-ink">Cookies</h2>
+                <p class="mt-3">The site sets a few small cookies it needs to work: your theme choice, your language choice, and a security cookie that protects the form. They don't track you across other websites.</p>
+                <p class="mt-3">If we add visitor statistics later, they will run only after you accept them in a cookie banner.</p>
+            </div>
+            <div>
+                <h2 class="text-h3 text-ink">Questions or corrections</h2>
+                <p class="mt-3">To ask what we hold about you, or to have it corrected or deleted, call <a class="underline underline-offset-4" href="@company.PhoneHref">@company.PhoneDisplay</a> or email <a class="underline underline-offset-4 [overflow-wrap:anywhere]" href="@company.EmailHref">@company.Email</a>.</p>
+            </div>
+        </div>
+    </div>
+</section>

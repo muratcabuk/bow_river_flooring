@@ -1,0 +1,173 @@
+@page
+@model BookAMeasureModel
+@using BowRiver.Web.Requests
+@inject SiteShell Shell
+@{
+    var errors = Model.SummaryErrors();
+    ViewData.SetPageMeta(new PageMeta
+    {
+        // Screen reader users hear the error state first, from the page title.
+        Title = errors.Count > 0 ? "Error: Book a Free Measure" : "Book a Free Measure",
+        Description = "Ask for a free in-home measure in Calgary: tell us the rooms and the floors you're thinking about, and we'll call, text or email to book a time.",
+    });
+    var company = Shell.Company;
+    var crumbs = new List<Crumb> { new("Home", IsHome: true), new("Book a free measure") };
+    var interestGroups = MeasureInterests.All.Select((choice, index) => (choice, index)).GroupBy(x => x.choice.Group).ToList();
+
+    string? Invalid(string key) => Model.HasError(key) ? "true" : null;
+}
+
+<section class="wrap pt-4" aria-labelledby="page-title">
+    <partial name="_Breadcrumbs" model="crumbs" />
+    <div class="mt-6 lg:pt-10 max-w-[44rem]">
+        <p class="eyebrow">Free, no obligation</p>
+        <h1 id="page-title" class="text-display mt-3">Book a free measure.</h1>
+        <p class="text-lead text-ink-2 mt-5">Tell us a little about the job. We'll get back to you to pick a time to measure, check the subfloor and talk through the options.</p>
+    </div>
+</section>
+
+<section class="wrap py-[var(--spacing-section)]" aria-label="Request form and contact details">
+    <div class="grid gap-14 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-7">
+            @if (Model.Sent)
+            {
+                <div class="bg-glacier p-6 sm:p-10" role="status">
+                    <h2 class="text-h2">Thanks, we've got your request.</h2>
+                    <p class="text-ink-2 mt-4">We'll get in touch the way you asked, usually within one business day, to book the measure. If it's urgent, call <a class="underline underline-offset-4" href="@company.PhoneHref">@company.PhoneDisplay</a>.</p>
+                    <a class="text-link mt-6" href="@Url.SitePage("/BookAMeasure")">Send another request <icon name="arrow-right" /></a>
+                </div>
+            }
+            else
+            {
+                @if (errors.Count > 0)
+                {
+                    <div class="error-summary mb-10" role="alert" aria-labelledby="error-summary-title">
+                        <h2 id="error-summary-title" class="text-h3">Please check @(errors.Count == 1 ? "one thing" : $"{errors.Count} things")</h2>
+                        <ul class="mt-3 grid gap-2">
+                            @foreach (var (targetId, message) in errors)
+                            {
+                                <li><a href="#@targetId">@message</a></li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <form method="post" class="form-stack" novalidate>
+                    <div class="field">
+                        <label class="field-label" asp-for="Input.Name">Name</label>
+                        <span class="field-error" asp-validation-for="Input.Name" id="name-error"></span>
+                        <input class="input" asp-for="Input.Name" autocomplete="name" aria-describedby="name-error" aria-invalid="@Invalid("Input.Name")" />
+                    </div>
+
+                    <div class="grid gap-7 sm:grid-cols-2 sm:gap-6">
+                        <div class="field content-start">
+                            <label class="field-label" asp-for="Input.Phone">Phone</label>
+                            <span class="field-error" asp-validation-for="Input.Phone" id="phone-error"></span>
+                            <input class="input" asp-for="Input.Phone" type="tel" autocomplete="tel" aria-describedby="contact-hint phone-error" aria-invalid="@Invalid("Input.Phone")" />
+                        </div>
+                        <div class="field content-start">
+                            <label class="field-label" asp-for="Input.Email">Email</label>
+                            <span class="field-error" asp-validation-for="Input.Email" id="email-error"></span>
+                            <input class="input" asp-for="Input.Email" type="email" autocomplete="email" spellcheck="false" aria-describedby="contact-hint email-error" aria-invalid="@Invalid("Input.Email")" />
+                        </div>
+                        <p id="contact-hint" class="field-hint sm:col-span-2 -mt-4 sm:-mt-3">A phone number or an email address. Both is fine too.</p>
+                    </div>
+
+                    <fieldset class="field" aria-describedby="contact-method-error">
+                        <legend class="field-label mb-1">Best way to reach you</legend>
+                        <span class="field-error" asp-validation-for="Input.ContactMethod" id="contact-method-error"></span>
+                        <div class="flex flex-wrap gap-x-8">
+                            <label class="choice"><input type="radio" id="contact-phone" name="Input.ContactMethod" value="@ContactMethod.Phone" checked="@(Model.Input.ContactMethod == ContactMethod.Phone)" />Phone call</label>
+                            <label class="choice"><input type="radio" id="contact-text" name="Input.ContactMethod" value="@ContactMethod.Text" checked="@(Model.Input.ContactMethod == ContactMethod.Text)" />Text message</label>
+                            <label class="choice"><input type="radio" id="contact-email" name="Input.ContactMethod" value="@ContactMethod.Email" checked="@(Model.Input.ContactMethod == ContactMethod.Email)" />Email</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field">
+                        <label class="field-label" asp-for="Input.Area">Neighbourhood or postal code</label>
+                        <span id="area-hint" class="field-hint">For example Bowness, Tuscany or T3B 0E6.</span>
+                        <span class="field-error" asp-validation-for="Input.Area" id="area-error"></span>
+                        <input class="input sm:max-w-[20rem]" asp-for="Input.Area" autocomplete="postal-code" aria-describedby="area-hint area-error" aria-invalid="@Invalid("Input.Area")" />
+                    </div>
+
+                    <fieldset class="field" aria-describedby="interests-hint interests-error">
+                        <legend class="field-label mb-1">What are you thinking about?</legend>
+                        <span id="interests-hint" class="field-hint">Choose any that apply.</span>
+                        <span class="field-error" asp-validation-for="Input.Interests" id="interests-error"></span>
+                        @foreach (var group in interestGroups)
+                        {
+                            @if (group.Key.Length > 0)
+                            {
+                                <p class="eyebrow mt-3" aria-hidden="true">@group.Key</p>
+                            }
+                            <div class="choice-grid">
+                                @foreach (var (choice, index) in group)
+                                {
+                                    <label class="choice"><input type="checkbox" id="interest-@index" name="Input.Interests" value="@choice.Value" checked="@Model.Input.Interests.Contains(choice.Value, StringComparer.Ordinal)" />@choice.Label</label>
+                                }
+                            </div>
+                        }
+                    </fieldset>
+
+                    <div class="field">
+                        <label class="field-label" asp-for="Input.Rooms">Rooms or stairs <span class="font-normal text-ink-2">(optional)</span></label>
+                        <span id="rooms-hint" class="field-hint">For example "basement and 13 stairs".</span>
+                        <span class="field-error" asp-validation-for="Input.Rooms" id="rooms-error"></span>
+                        <input class="input" asp-for="Input.Rooms" aria-describedby="rooms-hint rooms-error" aria-invalid="@Invalid("Input.Rooms")" />
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" asp-for="Input.CallTime">Best time to call <span class="font-normal text-ink-2">(optional)</span></label>
+                        <span class="field-error" asp-validation-for="Input.CallTime" id="call-time-error"></span>
+                        <select class="input sm:max-w-[20rem]" asp-for="Input.CallTime" aria-describedby="call-time-error" aria-invalid="@Invalid("Input.CallTime")">
+                            <option value="@CallTime.Any">Any time</option>
+                            <option value="@CallTime.Morning">Morning</option>
+                            <option value="@CallTime.Afternoon">Afternoon</option>
+                            <option value="@CallTime.Evening">Evening</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" asp-for="Input.Notes">Anything else? <span class="font-normal text-ink-2">(optional)</span></label>
+                        <span class="field-error" asp-validation-for="Input.Notes" id="notes-error"></span>
+                        <textarea class="input" asp-for="Input.Notes" rows="5" aria-describedby="notes-error" aria-invalid="@Invalid("Input.Notes")"></textarea>
+                    </div>
+
+                    @* Honeypot: hidden from people and screen readers; bots tend to fill every field. *@
+                    <div class="trap" aria-hidden="true">
+                        <label for="Input_Website">Leave this empty</label>
+                        <input asp-for="Input.Website" tabindex="-1" autocomplete="off" />
+                    </div>
+                    <input type="hidden" asp-for="Input.Stamp" />
+
+                    <div class="grid gap-4">
+                        <button type="submit" class="btn btn-primary justify-self-start">Send request <icon name="arrow-right" /></button>
+                        <p class="text-sm text-ink-2 max-w-[36rem]">We use these details only to reply about your project. They are sent to us by email and not stored on this website. See our <a class="underline underline-offset-4" href="@Url.SitePage("/Privacy")">privacy notice</a>.</p>
+                    </div>
+                </form>
+            }
+        </div>
+
+        <aside class="lg:col-span-4 lg:col-start-9 grid gap-10 content-start" aria-labelledby="next-title">
+            <div>
+                <h2 id="next-title" class="text-h3">What happens next</h2>
+                <ol class="mt-4 grid gap-4 text-ink-2">
+                    <li><strong class="text-ink font-medium">We get in touch</strong> to book a time that suits you.</li>
+                    <li><strong class="text-ink font-medium">We measure</strong> every room and stair and check the subfloor.</li>
+                    <li><strong class="text-ink font-medium">You get a written quote</strong>, with each part on its own line.</li>
+                </ol>
+            </div>
+            <div class="rule pt-8 grid gap-3">
+                <h2 class="text-h3">Rather talk now?</h2>
+                <a class="text-link text-ink" href="@company.PhoneHref"><icon name="phone" />@company.PhoneDisplay</a>
+                <a class="text-link text-ink" href="@company.TollFreeHref"><icon name="phone" />@company.TollFreeDisplay <span class="font-normal text-ink-2">toll-free</span></a>
+                <a class="text-link text-ink [overflow-wrap:anywhere]" href="@company.EmailHref"><icon name="mail" />@company.Email</a>
+            </div>
+            <address class="not-italic rule pt-8 grid gap-3">
+                <span class="eyebrow">Showroom</span>
+                <span>@company.StreetAddress<br>@company.Locality, @company.Region @company.PostalCode</span>
+                <a class="text-link" href="@company.MapUrl" rel="noopener"><icon name="map-pin" />Directions</a>
+            </address>
+        </aside>
+    </div>
+</section>
