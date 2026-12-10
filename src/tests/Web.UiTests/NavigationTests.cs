@@ -105,6 +105,7 @@ public sealed class MobileNavigationTests(SiteServer server) : BrowserTest(serve
 
         await Page.GetByRole(AriaRole.Link, new() { Name = "Carpet details" }).ClickAsync();
         await WaitForPageAsync("**/en-ca/flooring/carpet");
+        (await Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).TextContentAsync()).ShouldBe("Carpet");
         var overflow = await Page.EvaluateAsync<int>("document.documentElement.scrollWidth - window.innerWidth");
         overflow.ShouldBeLessThanOrEqualTo(0);
     }

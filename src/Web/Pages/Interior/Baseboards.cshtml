@@ -1,0 +1,199 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Baseboards and Mouldings",
+        Description = "Baseboards, quarter round, door casing, crown and floor transitions for Calgary homes: profiles, heights by ceiling, materials, and how trim meets a new floor.",
+        Section = NavSection.Interior,
+        OgImage = "img/photos/white-study-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Interior", SiteCatalog.Interior.Page), new Crumb("Baseboards")],
+        "Interior · Trim",
+        "Baseboards",
+        "Baseboards, casing and mouldings. The lines that make a new floor look finished.",
+        new Photo("white-study", 1440, 960, "Sample photo: a bright room with white-painted brick, white window casings, a tall baseboard and a pine plank floor."),
+        ShowFloor: true);
+
+    var facts = new FactStripModel("Trim at a glance",
+    [
+        new Fact("Profiles", "Square, bevel, colonial, craftsman"),
+        new Fact("Heights", "3¼ to 7¼ inches"),
+        new Fact("Materials", "MDF, pine, hardwood, PVC"),
+        new Fact("Typical main floor", "One to two days"),
+    ]);
+
+    var tips = new TipsModel("Four rules of thumb for trim.",
+    [
+        new Tip("Taller ceilings, taller boards.", "A 3¼-inch baseboard looks lost under a 9-foot ceiling. Go up a size when the ceiling goes up."),
+        new Tip("Match the casing to the base.", "Door casing usually runs a little thinner than the baseboard it lands on, so the joint reads as a step, not a gap."),
+        new Tip("Caulk and fill before paint.", "Filled nail holes and a fine bead of caulk along the wall are what make trim look built-in."),
+        new Tip("Floor first, trim last.", "New baseboards go on after the floor, so they sit down on it and cover the expansion gap."),
+    ]);
+}
+
+<partial name="_DetailHero" model="hero" />
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="intro-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">Why trim matters</p>
+            <h2 id="intro-title" class="text-h2 mt-3">The finish you notice when it isn't there.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid gap-5 text-lead text-ink-2">
+            <p>Baseboards cover the gap a new floor needs at the wall, take the knocks from vacuums and boots, and give the room a clean bottom edge.</p>
+            <p>Changing the floor is the best time to change the trim. A taller board, matching door casing and proper transitions at each doorway make the whole job look planned rather than patched.</p>
+        </div>
+    </div>
+</section>
+
+@* Profiles drawn in cross-section: wall on the start side, floor below. Original inline SVG. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="profile-title">
+    <div class="max-w-[42rem]">
+        <p class="eyebrow">01 · Choose the profile</p>
+        <h2 id="profile-title" class="text-h2 mt-3">Four profiles, cut through.</h2>
+        <p class="text-lead text-ink-2 mt-4">Drawn as if the baseboard were sawn in half, with the wall behind it and the floor below.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4 mt-12 lg:grid-cols-4 lg:gap-8">
+        <figure class="bg-paper-2 p-5 sm:p-8">
+            <svg class="drawing" viewBox="0 12 36 90" role="img" aria-labelledby="pr-sq">
+                <title id="pr-sq">Square-edge baseboard: a flat board with a square top edge.</title>
+                <rect class="tone-paper" x="0" y="4" width="10" height="92" />
+                <rect class="tone-oak" x="0" y="96" width="36" height="4" />
+                <path class="tone-trim" d="M10 96 V38 H17 V96 Z" />
+            </svg>
+            <figcaption class="mt-4"><h3 class="text-h3">Square edge</h3><p class="text-ink-2 mt-1">Flat and modern. Suits slab doors and minimal rooms.</p></figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-5 sm:p-8">
+            <svg class="drawing" viewBox="0 12 36 90" role="img" aria-labelledby="pr-bev">
+                <title id="pr-bev">Bevelled baseboard: a flat board with its top edge cut at an angle.</title>
+                <rect class="tone-paper" x="0" y="4" width="10" height="92" />
+                <rect class="tone-oak" x="0" y="96" width="36" height="4" />
+                <path class="tone-trim" d="M10 96 V36 H13 L17 42 V96 Z" />
+            </svg>
+            <figcaption class="mt-4"><h3 class="text-h3">Bevelled</h3><p class="text-ink-2 mt-1">A small chamfer softens the top. The most common in newer Calgary homes.</p></figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-5 sm:p-8">
+            <svg class="drawing" viewBox="0 12 36 90" role="img" aria-labelledby="pr-col">
+                <title id="pr-col">Colonial baseboard: a tall board with a curved ogee top, and a quarter-round moulding at the floor.</title>
+                <rect class="tone-paper" x="0" y="4" width="10" height="92" />
+                <rect class="tone-oak" x="0" y="96" width="36" height="4" />
+                <path class="tone-trim" d="M10 96 V22 H12 C16 22 13 30 16 32 C18 33 18 36 18 38 V96 Z" />
+                <path class="tone-trim" d="M18 96 V89 A7 7 0 0 1 25 96 Z" />
+            </svg>
+            <figcaption class="mt-4"><h3 class="text-h3">Colonial</h3><p class="text-ink-2 mt-1">A curved top and a quarter round at the floor. Traditional and tall.</p></figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-5 sm:p-8">
+            <svg class="drawing" viewBox="0 12 36 90" role="img" aria-labelledby="pr-cr">
+                <title id="pr-cr">Craftsman baseboard: a wide flat board topped with a separate cap moulding.</title>
+                <rect class="tone-paper" x="0" y="4" width="10" height="92" />
+                <rect class="tone-oak" x="0" y="96" width="36" height="4" />
+                <path class="tone-trim" d="M10 96 V36 H17 V96 Z" />
+                <path class="tone-trim" d="M10 36 V24 H19 V30 L17 33 V36 Z" />
+            </svg>
+            <figcaption class="mt-4"><h3 class="text-h3">Craftsman</h3><p class="text-ink-2 mt-1">A wide flat board with a cap. Pairs with flat, square door casing.</p></figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="height-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">02 · How tall</p>
+            <h2 id="height-title" class="text-h2 mt-3">Baseboard height by ceiling height.</h2>
+            <p class="text-ink-2 mt-4">A starting point. We hold samples against your wall at the measure visit, so you can see the proportion.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="height-cap">
+            <table class="data min-w-[34rem]">
+                <caption id="height-cap" class="sr-only">Baseboard height by ceiling height</caption>
+                <thead><tr><th scope="col">Ceiling</th><th scope="col">Baseboard</th><th scope="col">Typical rooms</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">8 ft</th><td>3¼ to 4¼ in</td><td>Bungalows, basements, bedrooms</td></tr>
+                    <tr><th scope="row">9 ft</th><td>4¼ to 5¼ in</td><td>Main floors in newer homes</td></tr>
+                    <tr><th scope="row">10 ft and up</th><td>5¼ to 7¼ in</td><td>Open-plan main floors, great rooms</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="mt-[var(--spacing-section)] bg-sage" aria-labelledby="pieces-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">03 · The pieces</p>
+            <h2 id="pieces-title" class="text-h2 mt-3">Every moulding has a job.</h2>
+        </div>
+        <dl class="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-x-10">
+            <div class="rule py-5"><dt class="font-display text-h3">Baseboard</dt><dd class="text-ink-2 mt-1">Covers the joint between wall and floor, and the floor's expansion gap.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Quarter round</dt><dd class="text-ink-2 mt-1">A small moulding at the foot of an existing baseboard, used when the old base stays on.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Door casing</dt><dd class="text-ink-2 mt-1">Frames the door and covers the gap between jamb and drywall.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Crown</dt><dd class="text-ink-2 mt-1">Bridges wall and ceiling. Hides an uneven ceiling line in older homes.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Stair nosing</dt><dd class="text-ink-2 mt-1">The rounded front edge of a hard-floored step, matched to the floor.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Transitions</dt><dd class="text-ink-2 mt-1">T-mouldings, reducers and end caps where one floor meets another.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="mat-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">04 · Choose the material</p>
+            <h2 id="mat-title" class="text-h2 mt-3">Painted, stained or wipe-clean.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="mat-cap">
+            <table class="data min-w-[36rem]">
+                <caption id="mat-cap" class="sr-only">Trim materials compared</caption>
+                <thead><tr><th scope="col">Material</th><th scope="col">Finish</th><th scope="col">Knocks</th><th scope="col">Good for</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">MDF</th><td>Primed, painted</td><td>Fair; swells if soaked</td><td>Most dry rooms</td></tr>
+                    <tr><th scope="row">Finger-jointed pine</th><td>Primed, painted</td><td>Good</td><td>Halls, stairs, busy rooms</td></tr>
+                    <tr><th scope="row">Oak or maple</th><td>Stained to match a floor</td><td>Very good</td><td>Stained trim, stair nosing</td></tr>
+                    <tr><th scope="row">PVC</th><td>Pre-finished white</td><td>Good; waterproof</td><td>Bathrooms, laundry, basements</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@* Second motion moment (decision 0001): this frame widens to full bleed while it scrolls into view. *@
+<figure class="pt-[var(--spacing-section)]">
+    <div class="photo widen aspect-[4/3] sm:aspect-[21/9]">
+        <responsive-img name="trim-room" width="1440" height="960" sizes="100vw"
+                        alt="Sample photo: an empty bedroom with grey walls, white baseboards and white door casings over grey wood-look plank flooring." />
+    </div>
+    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. White baseboard and casing against grey walls and a grey plank floor.</figcaption>
+</figure>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="old-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+            <p class="eyebrow">05 · New floor, old trim</p>
+            <h2 id="old-title" class="text-h2 mt-3">Keep the baseboards, or replace them?</h2>
+            <ul class="mt-6 grid">
+                <li class="rule py-4"><h3 class="text-h3">Keep and add quarter round</h3><p class="text-ink-2 mt-1">The quickest option. The old baseboard stays, and a small moulding covers the new floor's edge.</p></li>
+                <li class="rule py-4"><h3 class="text-h3">Remove and reinstall</h3><p class="text-ink-2 mt-1">The base comes off before the floor and goes back on top of it. Cleaner, with no quarter round.</p></li>
+                <li class="rule py-4"><h3 class="text-h3">Replace</h3><p class="text-ink-2 mt-1">New, taller trim fitted after the floor. Often only a little more than reinstalling the old.</p></li>
+            </ul>
+        </div>
+        <div class="photo aspect-[4/5] max-h-[34rem] lg:col-span-4 lg:col-start-9">
+            <responsive-img name="chair" widths="480 960" width="960" height="1440" sizes="(min-width: 64rem) 30vw, 100vw"
+                            alt="Sample photo: a pink armchair and a floor lamp against a cream wall with a low white baseboard." />
+        </div>
+    </div>
+</section>
+
+<partial name="_Tips" model="tips" />
+
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="care-title">
+    <div class="grid gap-10 lg:grid-cols-12 rule pt-10">
+        <h2 id="care-title" class="text-h2 lg:col-span-4">Care</h2>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-8 sm:grid-cols-3">
+            <div><h3 class="text-h3">Dusting</h3><p class="text-ink-2 mt-2">A damp microfibre cloth along the top edge, where dust sits.</p></div>
+            <div><h3 class="text-h3">Scuffs</h3><p class="text-ink-2 mt-2">Semi-gloss paint wipes clean; keep a small tin of the trim colour for touch-ups.</p></div>
+            <div><h3 class="text-h3">Mopping</h3><p class="text-ink-2 mt-2">Wring the mop out well. Standing water wicks into MDF at the bottom edge.</p></div>
+        </div>
+    </div>
+</section>

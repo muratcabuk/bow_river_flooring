@@ -1,6 +1,6 @@
 @model DetailHeroModel
 @* Detail hero: a full-bleed photo with the material name set large on a bottom scrim, so text never sits on a bare photo. *@
-<section class="photo-hero" aria-labelledby="page-title">
+<section class="photo-hero@(Model.ShowFloor ? " photo-hero--floor" : "")" aria-labelledby="page-title">
     <responsive-img name="@Model.Photo.Name" widths="@Model.Photo.Widths" src-width="@Model.Photo.SrcWidth" width="@Model.Photo.Width" height="@Model.Photo.Height"
                     sizes="100vw" alt="@Model.Photo.Alt" priority="true" />
     <div class="photo-hero-copy wrap">

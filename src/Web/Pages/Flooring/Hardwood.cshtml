@@ -1,0 +1,193 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Hardwood and Engineered Flooring",
+        Description = "Solid and engineered hardwood for Calgary homes: species, widths, finishes and patterns, and how to keep wood floors steady through dry winters and chinooks.",
+        Section = NavSection.Flooring,
+        OgImage = "img/photos/oak-lounge-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Flooring", SiteCatalog.Flooring.Page), new Crumb("Hardwood")],
+        "Flooring · Natural",
+        "Hardwood",
+        "Real wood underfoot. Sanded, oiled or lacquered, and chosen to cope with Calgary's dry air.",
+        new Photo("oak-lounge", 1440, 960, "Sample photo: an open living and dining room with wide, pale oak planks, a light sofa and two velvet armchairs."),
+        ShowFloor: true);
+
+    var facts = new FactStripModel("Hardwood at a glance",
+    [
+        new Fact("Construction", "Solid or engineered"),
+        new Fact("Plank widths", "3¼ to 9½ inches"),
+        new Fact("Indoor humidity", "Keep 35–45%"),
+        new Fact("Typical main floor", "Two to three days"),
+    ]);
+
+    var tips = new TipsModel("Four things to know before you pick a board.",
+    [
+        new Tip("Gaps in February are normal.", "Wood gives up moisture in a heated Calgary winter and the boards shrink a little. The gaps close again in spring; a humidifier keeps them small."),
+        new Tip("Look at the whole box, not one board.", "Character grades vary from board to board. Ask to see an open box or a large display, so the knots and colour range are not a surprise."),
+        new Tip("Wider boards move more.", "A 9-inch plank shows seasonal movement more than a 4-inch one. Over in-floor heat, wide boards should be engineered."),
+        new Tip("Matte hides more than gloss.", "A matte or satin finish hides fine scratches and dust; high gloss shows every grain of grit from the front door."),
+    ]);
+}
+
+<partial name="_DetailHero" model="hero" />
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="intro-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">Why hardwood</p>
+            <h2 id="intro-title" class="text-h2 mt-3">The one floor that can be sanded back to new.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid gap-5 text-lead text-ink-2">
+            <p>A hardwood floor is real timber from the top surface down. It warms up as it ages, it can be refinished when it wears, and it suits almost every room above grade.</p>
+            <p>It is also a living material. Wood takes on and gives up moisture with the seasons, and Calgary swings from bone-dry January air to a damp spring in a few weeks. Choosing the right construction for your room matters as much as choosing the colour.</p>
+        </div>
+    </div>
+</section>
+
+@* Construction: an original cross-section drawing with a legend that uses the same tones. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="build-title">
+    <div class="max-w-[42rem]">
+        <p class="eyebrow">01 · Solid or engineered</p>
+        <h2 id="build-title" class="text-h2 mt-3">Both are real wood on top. The difference is underneath.</h2>
+    </div>
+    <div class="grid gap-6 mt-12 md:grid-cols-2 lg:gap-8">
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="drawing" viewBox="0 0 240 110" role="img" aria-labelledby="xs-solid">
+                <title id="xs-solid">Solid hardwood board in cross-section: one piece of oak about three quarters of an inch thick, with a tongue on one edge and a groove on the other.</title>
+                <path class="tone-oak" d="M20 40 H200 V52 H216 V64 H200 V76 H20 V64 H8 V52 H20 Z" />
+                <path class="hairline" d="M30 48 C80 44 130 52 190 47 M30 58 C90 62 140 54 190 60 M30 68 C70 66 150 72 190 67" />
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Solid hardwood</h3>
+                <p class="text-ink-2 mt-2">One piece of wood, usually ¾ inch thick. Can be sanded and refinished many times. Nailed down over a wood subfloor, so it suits main and upper floors, not concrete.</p>
+            </figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="drawing" viewBox="0 0 240 110" role="img" aria-labelledby="xs-eng">
+                <title id="xs-eng">Engineered hardwood board in cross-section: a thin oak top layer glued over several cross-laid plywood layers.</title>
+                <rect class="tone-oak" x="20" y="40" width="180" height="9" />
+                <rect class="tone-sand" x="20" y="49" width="180" height="9" />
+                <rect class="tone-paper" x="20" y="58" width="180" height="9" />
+                <rect class="tone-sand" x="20" y="67" width="180" height="9" />
+                <path class="tone-sand" d="M200 52 H216 V64 H200 Z" />
+                <path class="tone-paper" d="M8 52 H20 V64 H8 Z" />
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Engineered hardwood</h3>
+                <p class="text-ink-2 mt-2">A hardwood top layer over cross-laid plywood that resists swelling and shrinking. Floats, glues or nails down, so it can go over concrete and in-floor heat.</p>
+            </figcaption>
+        </figure>
+    </div>
+    <ul class="legend mt-8 max-w-[42rem]">
+        <li><span class="key tone-oak" aria-hidden="true"></span><div><strong>Hardwood wear layer</strong><span class="text-ink-2">The part you see and sand. On engineered boards, a thicker wear layer (3 mm or more) allows a full refinish later.</span></div></li>
+        <li><span class="key tone-sand" aria-hidden="true"></span><div><strong>Plywood core</strong><span class="text-ink-2">Layers laid at right angles, so the board stays flat when the air changes.</span></div></li>
+    </ul>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="species-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">02 · Choose the species</p>
+            <h2 id="species-title" class="text-h2 mt-3">Hardness, colour and grain, side by side.</h2>
+            <p class="text-ink-2 mt-4">Harder woods resist dents from chair legs and dropped pots. Grain pattern decides how much a scratch shows.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="species-cap">
+            <table class="data min-w-[36rem]">
+                <caption id="species-cap" class="sr-only">Hardwood species compared</caption>
+                <thead><tr><th scope="col">Species</th><th scope="col">Colour</th><th scope="col">Hardness</th><th scope="col">Grain</th><th scope="col">Good for</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">White oak</th><td>Pale grey-brown, takes stain evenly</td><td>Hard</td><td>Straight, with rays</td><td>Wide planks, modern rooms</td></tr>
+                    <tr><th scope="row">Red oak</th><td>Warm, slightly pink</td><td>Hard</td><td>Open, pronounced</td><td>Traditional homes, busy families</td></tr>
+                    <tr><th scope="row">Maple</th><td>Creamy, very light</td><td>Harder</td><td>Fine, quiet</td><td>Bright rooms; shows scratches less on matte</td></tr>
+                    <tr><th scope="row">Hickory</th><td>Strong light-to-dark contrast</td><td>Hardest of these</td><td>Wild, rustic</td><td>Homes with dogs, cabin looks</td></tr>
+                    <tr><th scope="row">Walnut</th><td>Deep chocolate brown</td><td>Softer</td><td>Smooth, flowing</td><td>Bedrooms, dens, low traffic</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="mt-[var(--spacing-section)] bg-glacier" aria-labelledby="season-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">03 · Calgary's climate</p>
+            <h2 id="season-title" class="text-h2 mt-3">What a year of dry air and chinooks does to wood.</h2>
+            <p class="text-ink-2 mt-4">Wood moves with the humidity in the room. Keeping the house between 35 and 45 percent all year keeps that movement small.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="season-cap">
+            <table class="data min-w-[38rem]">
+                <caption id="season-cap" class="sr-only">Hardwood through the seasons</caption>
+                <thead><tr><th scope="col">Season</th><th scope="col">Indoor air</th><th scope="col">What you may see</th><th scope="col">What helps</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Deep winter</th><td>Very dry with the furnace on</td><td>Thin gaps between boards</td><td>A humidifier on the furnace</td></tr>
+                    <tr><th scope="row">Chinook days</th><td>Warm, dry swings</td><td>Gaps open and close quickly</td><td>Steady thermostat settings</td></tr>
+                    <tr><th scope="row">Spring melt</th><td>Damper</td><td>Gaps close again</td><td>Nothing; this is normal</td></tr>
+                    <tr><th scope="row">Summer storms</th><td>Humid spells</td><td>Slight cupping on wide boards</td><td>Air conditioning or a dehumidifier</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="finish-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">04 · Surface and finish</p>
+            <h2 id="finish-title" class="text-h2 mt-3">How the top is treated decides how it ages.</h2>
+        </div>
+        <dl class="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-x-10">
+            <div class="rule py-5"><dt class="font-display text-h3">Factory lacquer</dt><dd class="text-ink-2 mt-1">Several UV-cured coats applied before the boards leave the mill. Tough, and ready to walk on as soon as it is installed.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Hardwax oil</dt><dd class="text-ink-2 mt-1">Soaks into the wood for a soft, natural look. Scratches can be spot-repaired instead of sanding the whole room.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Wire-brushed</dt><dd class="text-ink-2 mt-1">The soft grain is brushed out, leaving a textured surface that hides everyday wear and pet nails.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Smooth sanded</dt><dd class="text-ink-2 mt-1">A flat, classic surface. Shows the grain clearly, and shows scratches more.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Sheen</dt><dd class="text-ink-2 mt-1">From matte to gloss. Matte and satin are the easiest to live with.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Grade</dt><dd class="text-ink-2 mt-1">Select grades are calm and even; character grades keep knots and colour changes.</dd></div>
+        </dl>
+    </div>
+</section>
+
+@* Second motion moment (decision 0001): this frame widens to full bleed while it scrolls into view. *@
+<figure class="pt-[var(--spacing-section)]">
+    <div class="photo widen aspect-[4/3] sm:aspect-[21/9]">
+        <responsive-img name="plank-dining" width="1440" height="960" sizes="100vw"
+                        alt="Sample photo: a dining area with long, wide hardwood planks running towards the windows." />
+    </div>
+    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. Long boards laid towards the light make a room look deeper.</figcaption>
+</figure>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="pattern-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="photo aspect-[4/3] lg:col-span-6">
+            <responsive-img name="chevron" widths="480 960" width="960" height="640" sizes="(min-width: 64rem) 48vw, 100vw"
+                            alt="Sample photo: a chevron-pattern wood floor in a bright room." />
+        </div>
+        <div class="lg:col-span-5 lg:col-start-8">
+            <p class="eyebrow">05 · Patterns</p>
+            <h2 id="pattern-title" class="text-h2 mt-3">Straight, herringbone or chevron.</h2>
+            <ul class="mt-6 grid">
+                <li class="rule py-4"><h3 class="text-h3">Straight lay</h3><p class="text-ink-2 mt-1">The quickest to install and the easiest to extend into the next room later.</p></li>
+                <li class="rule py-4"><h3 class="text-h3">Herringbone</h3><p class="text-ink-2 mt-1">Short boards meeting at right angles. Adds labour and some waste, and turns a hallway into a feature.</p></li>
+                <li class="rule py-4"><h3 class="text-h3">Chevron</h3><p class="text-ink-2 mt-1">Boards cut at an angle so the points line up down the room. Made as its own product, not cut on site.</p></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<partial name="_Tips" model="tips" />
+
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="care-title">
+    <div class="grid gap-10 lg:grid-cols-12 rule pt-10">
+        <h2 id="care-title" class="text-h2 lg:col-span-4">Care</h2>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-8 sm:grid-cols-3">
+            <div><h3 class="text-h3">Daily</h3><p class="text-ink-2 mt-2">Sweep or vacuum grit, which scratches like sandpaper. Felt pads under every chair leg.</p></div>
+            <div><h3 class="text-h3">Spills and snow</h3><p class="text-ink-2 mt-2">Wipe up melted snow and salt quickly. Use a damp, never wet, mop with a wood floor cleaner.</p></div>
+            <div><h3 class="text-h3">Every few years</h3><p class="text-ink-2 mt-2">A screen and recoat refreshes a lacquered floor; oiled floors take a maintenance oil.</p></div>
+        </div>
+    </div>
+</section>

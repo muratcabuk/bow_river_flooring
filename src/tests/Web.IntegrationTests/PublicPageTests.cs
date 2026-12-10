@@ -90,6 +90,36 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
     }
 
     [Fact]
+    public async Task Every_catalog_item_has_a_detail_page_linked_from_its_section_and_the_home_page()
+    {
+        var client = factory.CreateSiteClient();
+        using var homeResponse = await client.GetAsync("/en-ca/", TestContext.Current.CancellationToken);
+        var home = await SiteFactory.ParseAsync(homeResponse);
+        var homeLinks = home.QuerySelectorAll("a").Select(a => a.GetAttribute("href")).ToHashSet();
+
+        foreach (var (path, category) in new[] { ("/en-ca/flooring", SiteCatalog.Flooring), ("/en-ca/interior", SiteCatalog.Interior) })
+        {
+            using var response = await client.GetAsync(path, TestContext.Current.CancellationToken);
+            var doc = await SiteFactory.ParseAsync(response);
+            foreach (var item in category.Items)
+            {
+                item.DetailPage.ShouldNotBeNull($"'{item.Anchor}' needs a detail page");
+                // "/Interior/WallPanelling" is served at "/interior/wall-panelling": compare without hyphens.
+                var pagePath = PublicPages.All.Single(page => page.PagePath.Replace("-", "", StringComparison.Ordinal)
+                    .Equals(item.DetailPage.ToLowerInvariant(), StringComparison.Ordinal)).PagePath;
+                var detailPath = Web.Localization.CulturePath.Build(Web.Localization.CultureCatalog.Default, pagePath);
+
+                doc.GetElementById(item.Anchor)!.QuerySelectorAll("a").Select(a => a.GetAttribute("href"))
+                    .ShouldContain(detailPath, $"{path}#{item.Anchor} should link to {detailPath}");
+                homeLinks.ShouldContain(detailPath);
+
+                using var detail = await client.GetAsync(detailPath, TestContext.Current.CancellationToken);
+                detail.StatusCode.ShouldBe(HttpStatusCode.OK, detailPath);
+            }
+        }
+    }
+
+    [Fact]
     public async Task Header_links_are_culture_prefixed_and_mark_the_current_section()
     {
         using var response = await factory.CreateSiteClient().GetAsync("/en-ca/interior/wall-panelling", TestContext.Current.CancellationToken);

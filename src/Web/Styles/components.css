@@ -137,6 +137,8 @@
   .photo-hero { position: relative; display: grid; min-block-size: min(40rem, 86svh); background: var(--color-paper-2); overflow: hidden; }
   @media (min-width: 64rem) { .photo-hero { min-block-size: min(46rem, 80svh); } }
   .photo-hero > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* Flooring photos: keep the lower part of the frame, where the floor is, when the hero crops. */
+  .photo-hero--floor > img { object-position: 50% 80%; }
   .photo-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--c-photo-scrim) 0%, var(--c-photo-scrim) 30%, transparent 78%); }
   .photo-hero-copy { position: relative; z-index: 1; align-self: end; color: var(--color-on-photo); padding-block: 2rem 2.5rem; }
   @media (min-width: 64rem) { .photo-hero-copy { padding-block-end: 3.5rem; } }

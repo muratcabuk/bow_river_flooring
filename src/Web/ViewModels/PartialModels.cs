@@ -27,12 +27,14 @@ public sealed record CategoryHeroModel(
     Photo Photo);
 
 /// <summary>Full-bleed photo hero of a detail page with the material name set large.</summary>
+/// <param name="ShowFloor">Anchors the photo to its lower part, so a floor stays in view when the hero crops it.</param>
 public sealed record DetailHeroModel(
     IReadOnlyList<Crumb> Crumbs,
     string Eyebrow,
     string Title,
     string Lead,
-    Photo Photo);
+    Photo Photo,
+    bool ShowFloor = false);
 
 public sealed record Fact(string Term, string Value);
 

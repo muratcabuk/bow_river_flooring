@@ -37,4 +37,26 @@
   .elev-paint { fill: var(--color-paper-2); stroke: var(--color-ink-2); stroke-width: 1; }
   .elev-line { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; }
   .elev-floor { fill: var(--color-line); }
+
+  /* Material drawings on detail pages: board cross-sections, tile layouts, trim profiles and rug
+     plans. Original inline SVG. A tone class colours an SVG shape (fill) and its legend key
+     (background) the same way, so the key next to a drawing always matches it in both themes. */
+  .drawing { inline-size: 100%; block-size: auto; max-block-size: 15rem; }
+  .drawing :where(rect, path, polygon, circle, ellipse) { stroke: var(--color-ink-2); stroke-width: 1; stroke-linejoin: miter; }
+  .drawing .hairline { fill: none; stroke-width: 0.75; }
+  .drawing .bold-line { fill: none; stroke: var(--color-river); stroke-width: 3; }
+  .tone-oak { fill: var(--color-oak); background-color: var(--color-oak); }
+  .tone-walnut { fill: var(--color-walnut); background-color: var(--color-walnut); }
+  .tone-slate { fill: var(--color-slate); background-color: var(--color-slate); }
+  .tone-sand { fill: var(--color-sand); background-color: var(--color-sand); }
+  .tone-raised { fill: var(--color-raised); background-color: var(--color-raised); }
+  .tone-paper { fill: var(--color-paper-2); background-color: var(--color-paper-2); }
+  .tone-line { fill: var(--color-line); background-color: var(--color-line); }
+  .tone-trim { fill: var(--color-trim); background-color: var(--color-trim); }
+  .tone-river { fill: var(--color-river); background-color: var(--color-river); }
+  .tone-glass { fill: color-mix(in oklab, var(--color-river) 22%, transparent); background-color: color-mix(in oklab, var(--color-river) 22%, transparent); }
+  .key { display: inline-block; inline-size: 1rem; block-size: 1rem; border: 1px solid var(--color-ink-2); flex: none; margin-block-start: 0.3rem; }
+  .legend { display: grid; gap: 0; }
+  .legend li { display: flex; gap: 0.875rem; padding-block: 0.875rem; border-block-end: 1px solid var(--color-line); }
+  .legend strong { font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; color: var(--color-ink); display: block; }
 }
