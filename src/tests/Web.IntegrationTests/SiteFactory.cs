@@ -29,7 +29,7 @@ public sealed class SiteFactory : WebApplicationFactory<Program>
 public static class PublicPageData
 {
     /// <summary>Every public page with its expected title.</summary>
-    public static TheoryData<string, string> Pages => new()
+    public static TheoryData<string, string> Pages => WithWork(new()
     {
         { "/en-ca/", "Flooring and Decor in Bowness, Calgary | Bow River Flooring & Decor" },
         { "/en-ca/flooring", "Flooring | Bow River Flooring & Decor" },
@@ -48,5 +48,20 @@ public static class PublicPageData
         { "/en-ca/privacy", "Privacy Notice | Bow River Flooring & Decor" },
         { "/en-ca/faq/choosing", "Choosing a Floor: Questions and Answers | Bow River Flooring & Decor" },
         { "/en-ca/faq/installation", "Installation and Care: Questions and Answers | Bow River Flooring & Decor" },
-    };
+    });
+
+    /// <summary>The "Our work" pages exist only while there are projects (spec 010).</summary>
+    private static TheoryData<string, string> WithWork(TheoryData<string, string> pages)
+    {
+        if (BowRiver.Web.Work.SiteWork.Projects.Count > 0)
+        {
+            pages.Add("/en-ca/our-work", "Our Work | Bow River Flooring & Decor");
+            foreach (var project in BowRiver.Web.Work.SiteWork.Projects)
+            {
+                pages.Add("/en-ca/our-work/" + project.Slug, project.Title + " | Bow River Flooring & Decor");
+            }
+        }
+
+        return pages;
+    }
 }

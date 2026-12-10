@@ -1,6 +1,7 @@
 using BowRiver.Web.Catalog;
 using BowRiver.Web.Localization;
 using BowRiver.Web.Seo;
+using BowRiver.Web.Work;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 
@@ -77,8 +78,8 @@ public static class SitePipeline
             return Results.LocalRedirect(CultureSwitch.BuildReturnUrl(returnUrl, culture));
         });
 
-        app.MapGet("/sitemap.xml", (SiteUrls urls) =>
-            Results.Text(Sitemap.Build(PublicPages.All, urls), "application/xml; charset=utf-8"));
+        app.MapGet("/sitemap.xml", (SiteUrls urls, IWorkCatalog work) =>
+            Results.Text(Sitemap.Build(PublicPages.All.Concat(work.PublicPages()), urls), "application/xml; charset=utf-8"));
 
         app.MapGet("/robots.txt", (SiteUrls urls, IOptions<SiteOptions> site) =>
             Results.Text(Robots.Build(site.Value.AllowIndexing, urls), "text/plain; charset=utf-8"));

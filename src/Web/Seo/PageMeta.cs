@@ -10,6 +10,7 @@ public enum NavSection
     Flooring,
     Interior,
     StairCarpet,
+    OurWork,
     About,
 }
 

@@ -130,6 +130,10 @@
     </div>
 </section>
 
+@* "Our work" (spec 010): the latest three projects; nothing while the gallery is empty. *@
+@{ var recentWork = new RecentWorkModel("Recent jobs around Calgary.", Work.Projects); }
+<partial name="_RecentWork" model="recentWork" />
+
 @* Process: four plain steps joined by rules, not a card grid. *@
 <section class="wrap pt-[var(--spacing-section)]" aria-labelledby="process-title">
     <div class="max-w-[40rem]">

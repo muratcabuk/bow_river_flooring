@@ -138,6 +138,47 @@
       repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in oklab, var(--color-walnut) 45%, transparent) 6px 8px);
     box-shadow: inset 0 0 0 6px var(--color-sand), inset 0 0 0 8px var(--color-walnut); }
 
+  /* "Our work" (spec 010). Cards: the heading link covers the whole card; focus shows on the card. */
+  .work-card { position: relative; display: grid; gap: 1rem; align-content: start; }
+  .work-card-link::after { content: ""; position: absolute; inset: 0; }
+  .work-card-link:focus-visible { outline: none; }
+  .work-card:has(.work-card-link:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 4px; }
+  .work-card:hover .work-card-link { text-decoration: underline; text-underline-offset: 0.15em; }
+  @media (min-width: 64rem) {
+    .work-card--large { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2.5rem; align-items: end; }
+  }
+  .work-grid { display: grid; gap: 3.5rem 2.5rem; }
+  @media (min-width: 40rem) {
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-grid > :nth-child(even) { margin-block-start: 5rem; }
+  }
+  .work-photos { display: grid; gap: 1.25rem; align-items: start; }
+  @media (min-width: 40rem) { .work-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .work-photos img { inline-size: 100%; block-size: auto; }
+  .sample-tag { justify-self: start; display: inline-block; padding: 0.125rem 0.5rem; background: var(--color-sand); color: var(--color-ink);
+    font-size: var(--text-eyebrow); letter-spacing: var(--text-eyebrow--letter-spacing); text-transform: uppercase; font-weight: 600; }
+  .sample-note { border-inline-start: 3px solid var(--color-river); padding-inline-start: 1rem; color: var(--color-ink-2); max-inline-size: 42rem; }
+  .chip { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1rem; border: 1px solid var(--color-line); color: var(--color-ink); }
+  .chip:hover { border-color: var(--color-ink); }
+  .chip[aria-current="page"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+
+  /* Before and after: side by side without JavaScript; stacked with a divider once the script runs. */
+  .compare-frame { display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .compare-frame { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .compare-pane { position: relative; }
+  .compare-pane img { display: block; inline-size: 100%; block-size: auto; }
+  .compare-label { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; padding: 0.125rem 0.5rem;
+    background: var(--c-photo-scrim); color: var(--color-on-photo); font-size: 0.875rem; font-weight: 600; }
+  .compare.is-live .compare-frame { display: block; position: relative; overflow: hidden; }
+  .compare.is-live .compare-pane--before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+    border-inline-end: 2px solid var(--color-on-photo); }
+  .compare.is-live .compare-pane--before img { block-size: 100%; object-fit: cover; }
+  .compare.is-live .compare-pane--after .compare-label { inset-inline-start: auto; inset-inline-end: 0.75rem; }
+  [dir="rtl"] .compare.is-live .compare-pane--before { clip-path: inset(0 0 0 calc(100% - var(--pos, 50%))); }
+  .compare-control { display: grid; gap: 0.5rem; }
+  .compare-control[hidden] { display: none; }
+  .compare-control input { inline-size: 100%; min-block-size: 2.75rem; accent-color: var(--color-accent); }
+
   /* Opening hours: day range and time on one line, wrapping under each other on narrow columns. */
   .opening-hours { display: grid; gap: 0.25rem; }
   .opening-hours > div { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }

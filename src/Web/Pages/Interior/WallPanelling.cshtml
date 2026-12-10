@@ -183,3 +183,7 @@
 
 <partial name="_Tips" model="tips" />
 <partial name="_DetailFaq" model="faq" />
+
+@* "Our work" (spec 010): matching projects, or a link to the gallery; nothing while it is empty. *@
+@{ var recentWork = new RecentWorkModel("Recent panelling jobs.", Work.WithMaterial("panelling"), "panelling", TopSpace: false); }
+<partial name="_RecentWork" model="recentWork" />

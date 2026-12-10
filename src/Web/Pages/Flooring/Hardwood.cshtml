@@ -191,3 +191,7 @@
         </div>
     </div>
 </section>
+
+@* "Our work" (spec 010): matching projects, or a link to the gallery; nothing while it is empty. *@
+@{ var recentWork = new RecentWorkModel("Recent hardwood jobs.", Work.WithMaterial("hardwood"), "hardwood", TopSpace: false); }
+<partial name="_RecentWork" model="recentWork" />

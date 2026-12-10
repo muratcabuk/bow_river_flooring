@@ -1,0 +1,112 @@
+@page "/OurWork/{slug}"
+@model BowRiver.Web.Pages.OurWork.ProjectModel
+@using System.Globalization
+@inject SiteShell Shell
+@{
+    var project = Model.Project;
+    var culture = CultureInfo.CurrentCulture;
+    var heroPhoto = project.Hero.ToPhoto();
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = project.Title,
+        Description = project.Description,
+        Section = NavSection.OurWork,
+        OgImage = "img/photos/" + heroPhoto.Name + (project.Hero.IsLandscape ? "-1440.webp" : "-960.webp"),
+    });
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Our work", "/OurWork/Index"), new Crumb(project.Neighbourhood)],
+        "Our work · " + project.Neighbourhood,
+        project.Title,
+        project.Rooms + ".",
+        heroPhoto,
+        ShowFloor: true,
+        Compact: true);
+    var size = project.AreaSqFt is { } area ? area.ToString("N0", culture) + " sq ft"
+        : project.Steps is { } steps ? steps.ToString("N0", culture) + " steps" : "—";
+    var facts = new FactStripModel("Project at a glance",
+    [
+        new Fact("Where", project.Neighbourhood + ", Calgary"),
+        new Fact("Floor", string.Join(" and ", project.MaterialItems.Select(item => item.TileName))),
+        new Fact("Size", size),
+        new Fact("Time on site", project.Duration),
+    ]);
+    var company = Shell.Company;
+}
+
+<partial name="_DetailHero" model="hero" />
+@if (project.IsSample)
+{
+    <div class="wrap pt-6"><p class="sample-note">Sample project: the photos and details are placeholders for review, not a real job.</p></div>
+}
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="story-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">Finished <time datetime="@project.CompletedIso">@project.CompletedLabel(culture)</time></p>
+            <h2 id="story-title" class="text-h2 mt-3">The job.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-5 text-lead text-ink-2">
+            @foreach (var paragraph in project.Story)
+            {
+                <p>@paragraph</p>
+            }
+        </div>
+    </div>
+</section>
+
+@if (project.HasBeforeAfter)
+{
+    <partial name="_BeforeAfter" model="project" />
+}
+
+@if (project.More.Count > 0)
+{
+    <section class="wrap pt-[var(--spacing-section)]" aria-labelledby="photos-title">
+        <h2 id="photos-title" class="text-h2">More photos.</h2>
+        <div class="work-photos mt-8">
+            @foreach (var photo in project.More.Select(more => more.ToPhoto()))
+            {
+                <div class="photo">
+                    <responsive-img name="@photo.Name" widths="@photo.Widths" width="@photo.Width" height="@photo.Height"
+                                    sizes="(min-width: 40rem) 45vw, 100vw" alt="@photo.Alt" />
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="next-step-title">
+    <div class="grid gap-10 lg:grid-cols-12 rule pt-10">
+        <div class="lg:col-span-5">
+            <h2 id="next-step-title" class="text-h2">Want a floor like this?</h2>
+            <div class="flex flex-wrap gap-3 mt-6">
+                <a class="btn btn-primary" href="@Url.SitePage("/BookAMeasure")">Book a free measure <icon name="arrow-right" /></a>
+                <a class="btn btn-quiet" href="@company.PhoneHref"><icon name="phone" />@company.PhoneDisplay</a>
+            </div>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7">
+            <h3 class="text-h3">Floors in this project</h3>
+            <ul class="mt-3 grid gap-1">
+                @foreach (var item in project.MaterialItems)
+                {
+                    <li><a class="text-link" href="@Url.SitePage(item.DetailPage!)">@item.ListName details <icon name="arrow-right" /></a></li>
+                }
+            </ul>
+        </div>
+    </div>
+</section>
+
+<nav class="wrap py-[var(--spacing-section)]" aria-label="More projects">
+    <ul class="grid gap-6 sm:grid-cols-2 rule pt-8">
+        @if (Model.Newer is { } newer)
+        {
+            <li><a class="text-link" href="@Url.ProjectPage(newer.Slug)"><icon name="arrow-left" />Newer: @newer.Title</a></li>
+        }
+        @if (Model.Older is { } older)
+        {
+            <li class="sm:col-start-2 sm:justify-self-end"><a class="text-link" href="@Url.ProjectPage(older.Slug)">Older: @older.Title <icon name="arrow-right" /></a></li>
+        }
+    </ul>
+</nav>

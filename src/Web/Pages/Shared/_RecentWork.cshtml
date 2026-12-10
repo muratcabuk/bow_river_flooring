@@ -1,0 +1,34 @@
+@model RecentWorkModel
+@{
+    if (!Work.HasProjects())
+    {
+        return;
+    }
+
+    var shown = Model.Projects.Take(3).ToList();
+    const string cardSizes = "(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw";
+}
+@if (shown.Count > 0)
+{
+    <section class="wrap @(Model.TopSpace ? "py-[var(--spacing-section)]" : "pb-[var(--spacing-section)]")" aria-labelledby="recent-work-title">
+        <div class="rule pt-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+                <p class="eyebrow">Our work</p>
+                <h2 id="recent-work-title" class="text-h2 mt-3">@Model.Heading</h2>
+            </div>
+            <a class="text-link" href="@Url.WorkListing(Model.Filter)">@(Model.Filter is null ? "See all our work" : "More jobs like these") <icon name="arrow-right" /></a>
+        </div>
+        <div class="grid gap-10 mt-10 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach (var project in shown)
+            {
+                <partial name="_WorkCard" model="new WorkCardModel(project, 3, cardSizes)" />
+            }
+        </div>
+    </section>
+}
+else
+{
+    <section class="wrap pb-[var(--spacing-section)]" aria-label="Our work">
+        <p class="rule pt-8"><a class="text-link" href="@Url.WorkListing()">See our work around Calgary <icon name="arrow-right" /></a></p>
+    </section>
+}

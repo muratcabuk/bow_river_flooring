@@ -32,6 +32,10 @@
             <ul class="flex flex-wrap gap-x-6">
                 <li><a class="inline-flex items-center min-h-11" href="@Url.SitePage("/Flooring/Index")">Flooring</a></li>
                 <li><a class="inline-flex items-center min-h-11" href="@Url.SitePage("/Interior/Index")">Interior</a></li>
+                @if (Work.HasProjects())
+                {
+                    <li><a class="inline-flex items-center min-h-11" href="@Url.SitePage("/OurWork/Index")">Our work</a></li>
+                }
                 <li><a class="inline-flex items-center min-h-11" href="@faq">FAQ</a></li>
                 <li><a class="inline-flex items-center min-h-11" href="@Url.SitePage("/About")">About us</a></li>
                 <li><a class="inline-flex items-center min-h-11" href="@Url.SitePage("/Privacy")">Privacy</a></li>

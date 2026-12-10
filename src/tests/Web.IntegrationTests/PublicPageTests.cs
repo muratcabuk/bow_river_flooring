@@ -180,6 +180,8 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
         oldResponse.StatusCode.ShouldBe(HttpStatusCode.NotFound);
     }
 
+    private static readonly string[] OurWorkLink = ["/en-ca/our-work"];
+
     [Fact]
     public async Task Header_links_are_culture_prefixed_and_mark_the_current_section()
     {
@@ -188,7 +190,11 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
 
         var nav = doc.QuerySelector("nav[aria-label=Main]")!;
         nav.QuerySelectorAll("a").Select(a => a.GetAttribute("href")).ShouldBe(
-            ["/en-ca/flooring", "/en-ca/interior", "/en-ca/interior/carpet#stairs", "/en-ca/#faq", "/en-ca/about"]);
+            [
+                "/en-ca/flooring", "/en-ca/interior", "/en-ca/interior/carpet#stairs",
+                .. (BowRiver.Web.Work.SiteWork.Projects.Count > 0 ? OurWorkLink : []),
+                "/en-ca/#faq", "/en-ca/about",
+            ]);
         nav.QuerySelector("a[aria-current=page]")!.TextContent.ShouldBe("Interior");
     }
 

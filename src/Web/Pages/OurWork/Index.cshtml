@@ -1,0 +1,54 @@
+@page
+@model BowRiver.Web.Pages.OurWork.IndexModel
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Our Work",
+        Description = "Floors we have fitted in Calgary homes, from Montgomery to Tuscany: hardwood, vinyl, carpet and trim, with the size of each job and how long it took.",
+        Section = NavSection.OurWork,
+        OgImage = "img/photos/work/" + Model.Projects[0].Hero.Name + (Model.Projects[0].Hero.IsLandscape ? "-1440.webp" : "-960.webp"),
+    });
+    var crumbs = new List<Crumb> { new("Home", IsHome: true), new("Our work") };
+    var first = Model.Projects[0];
+    var rest = Model.Projects.Skip(1).ToList();
+    var firstCard = new WorkCardModel(first, 2, "(min-width: 64rem) 58vw, 100vw", Large: true);
+    const string cardSizes = "(min-width: 40rem) 45vw, 100vw";
+}
+
+<section class="wrap pt-4" aria-labelledby="page-title">
+    <partial name="_Breadcrumbs" model="crumbs" />
+    <div class="mt-6 lg:pt-10 grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+            <p class="eyebrow">Our work</p>
+            <h1 id="page-title" class="text-display mt-3">Floors in Calgary homes.</h1>
+            <p class="text-lead text-ink-2 mt-5 max-w-[38rem]">Recent jobs with the neighbourhood, the floor we fitted, how big it was and how long we were there.</p>
+            @if (Model.HasSamples)
+            {
+                <p class="sample-note mt-6">These are sample projects for review. They will be replaced with the company's own jobs.</p>
+            }
+        </div>
+    </div>
+    <nav class="mt-10" aria-label="Filter projects by floor">
+        <ul class="flex flex-wrap gap-2">
+            <li><a class="chip" href="@Url.WorkListing()" aria-current="@(Model.Material is null ? "page" : null)">All</a></li>
+            @foreach (var item in Model.Filters)
+            {
+                <li><a class="chip" href="@Url.WorkListing(item.Anchor)" aria-current="@(Model.Material == item.Anchor ? "page" : null)">@item.TileName</a></li>
+            }
+        </ul>
+    </nav>
+</section>
+
+@* Newest job large, the rest in two staggered columns, so the page is not a grid of identical cards. *@
+<section class="wrap py-[var(--spacing-section)]" aria-label="Projects">
+    <partial name="_WorkCard" model="firstCard" />
+    @if (rest.Count > 0)
+    {
+        <div class="work-grid mt-16">
+            @foreach (var project in rest)
+            {
+                <partial name="_WorkCard" model="new WorkCardModel(project, 2, cardSizes)" />
+            }
+        </div>
+    }
+</section>
