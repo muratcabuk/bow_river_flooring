@@ -71,7 +71,7 @@ Every feature or bug fix comes with tests. Work is not considered complete until
 - Manage the shared site shell in a root layout. Repeated structures on category and detail pages must be centrally editable while using that root layout. Extract repeated UI into shared pieces, using nested layouts, partial views, or View Components where appropriate. Preserve page-specific content and differences; choose the simplest suitable structure rather than prescribing file names or requiring a separate layout for every page type.
 - Write simple, clear code. Do not use **MediatR/CQRS or AutoMapper** unless requested.
 - Prefer the simplest solution. Flag requests that introduce significant complexity in advance.
-- **No production code in the root directory.** Everything that is compiled, run, or tested as part of the production application belongs under `src/`: `src/Web`, `src/tests`, `src/infra`, the solution, `global.json`, `Directory.*.props`, `.config/dotnet-tools.json`, `Dockerfile`, and `docker-compose.yml`. The root contains documentation and tool settings (`AGENTS.md`, `README.md`, `docs/`, `mise.toml`, `.editorconfig`, `.github/`) and agent tooling that is not part of the application (`tools/`, for example `tools/visual-check/`). Standalone design examples live in `docs/design/prototypes/`. Production code is implemented under `src/` using the selected prototype as a design reference. Run `dotnet` and `docker` commands from `src/`.
+- **No production code in the root directory.** Everything that is compiled, run, or tested as part of the production application belongs under `src/`: `src/Web`, `src/tests`, `src/deploy`, the solution, `global.json`, `Directory.*.props`, `.config/dotnet-tools.json`, `Dockerfile`, and `docker-compose.yml`. The root contains documentation and tool settings (`AGENTS.md`, `README.md`, `docs/`, `mise.toml`, `.editorconfig`, `.github/`) and agent tooling that is not part of the application (`tools/`, for example `tools/visual-check/`). Standalone design examples live in `docs/design/prototypes/`. Production code is implemented under `src/` using the selected prototype as a design reference. Run `dotnet` and `docker` commands from `src/`.
 
 ## 2. Technology Stack
 
@@ -85,7 +85,7 @@ Every feature or bug fix comes with tests. Work is not considered complete until
 | Images and media | Added to the repository as static files (`wwwroot`), served by the application itself |
 | Container | Docker (multi-stage), image stored in GitHub Container Registry (GHCR) |
 | Hosting | Azure Container Apps |
-| Infrastructure as code | OpenTofu (`src/infra`) |
+| Infrastructure | Configured by hand in the Azure portal; no infrastructure-as-code tool ([decision 0003](docs/decisions/0003-no-infrastructure-as-code.md)) |
 | Optional | htmx, only if a specific page requires a partial update and the reason is stated in advance |
 
 ## 3. Coding Rules
@@ -334,3 +334,4 @@ The site must not look machine-generated. Check every page against the following
 - 2026-12-09: Clarified shared Razor UI structure: a root layout, centrally editable category and detail structures, and reusable UI pieces without mandatory file names or a layout per page type.
 - 2026-12-09: Corrected the Canadian English URL prefix to `/en-ca/` (BCP 47 order: language, then region). The earlier `/ca-en/` was a typo by the owner; `ca` alone is the language code for Catalan.
 - 2026-12-09: Added `tools/visual-check/` (Playwright CLI and screenshot scripts) for local visual verification, documented in `docs/tools/visual-check.md`, and allowed agent tooling under `tools/` in the root.
+- 2026-12-09: Dropped OpenTofu and `src/infra`; Azure resources are configured by hand ([decision 0003](docs/decisions/0003-no-infrastructure-as-code.md)). Deployment scripts live in `src/deploy`.
