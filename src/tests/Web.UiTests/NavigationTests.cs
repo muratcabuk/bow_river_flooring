@@ -5,19 +5,19 @@ namespace BowRiver.Web.UiTests;
 public sealed class DesktopNavigationTests(SiteServer server) : BrowserTest(server)
 {
     [Fact]
-    public async Task Home_to_flooring_to_carpet()
+    public async Task Home_to_flooring_to_lvp_lvt()
     {
         await GoAsync("/en-ca/");
         await Page.GetByRole(AriaRole.Navigation, new() { Name = "Main", Exact = true }).GetByRole(AriaRole.Link, new() { Name = "Flooring" }).ClickAsync();
         await WaitForPageAsync("**/en-ca/flooring");
         (await Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).TextContentAsync()).ShouldBe("Five floors, chosen room by room.");
 
-        await Page.GetByRole(AriaRole.Navigation, new() { Name = "Jump to a floor type" }).GetByRole(AriaRole.Link, new() { Name = "Carpet" }).ClickAsync();
-        await WaitForPageAsync("**/en-ca/flooring#carpet");
+        await Page.GetByRole(AriaRole.Navigation, new() { Name = "Jump to a floor type" }).GetByRole(AriaRole.Link, new() { Name = "LVP & LVT" }).ClickAsync();
+        await WaitForPageAsync("**/en-ca/flooring#lvp-lvt");
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Carpet details" }).ClickAsync();
-        await WaitForPageAsync("**/en-ca/flooring/carpet");
-        (await Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).TextContentAsync()).ShouldBe("Carpet");
+        await Page.GetByRole(AriaRole.Link, new() { Name = "LVP & LVT details" }).ClickAsync();
+        await WaitForPageAsync("**/en-ca/flooring/lvp-lvt");
+        (await Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).TextContentAsync()).ShouldBe("LVP & LVT");
     }
 
     [Fact]
@@ -92,19 +92,19 @@ public sealed class MobileNavigationTests(SiteServer server) : BrowserTest(serve
         await toggle.ClickAsync();
         await menu.GetByRole(AriaRole.Link, new() { Name = "Interior" }).ClickAsync();
         await WaitForPageAsync("**/en-ca/interior");
-        (await Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).TextContentAsync()).ShouldBe("The finishing around the floor.");
+        (await Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).TextContentAsync()).ShouldBe("Soft floors, and the finishing around them.");
     }
 
     [Fact]
-    public async Task Home_to_flooring_to_carpet_through_the_menu()
+    public async Task Home_to_interior_to_carpet_through_the_menu()
     {
         await GoAsync("/en-ca/");
         await Page.GetByRole(AriaRole.Button, new() { Name = "Open menu" }).ClickAsync();
-        await Page.GetByRole(AriaRole.Navigation, new() { Name = "Main, mobile" }).GetByRole(AriaRole.Link, new() { Name = "Flooring" }).ClickAsync();
-        await WaitForPageAsync("**/en-ca/flooring");
+        await Page.GetByRole(AriaRole.Navigation, new() { Name = "Main, mobile" }).GetByRole(AriaRole.Link, new() { Name = "Interior" }).ClickAsync();
+        await WaitForPageAsync("**/en-ca/interior");
 
         await Page.GetByRole(AriaRole.Link, new() { Name = "Carpet details" }).ClickAsync();
-        await WaitForPageAsync("**/en-ca/flooring/carpet");
+        await WaitForPageAsync("**/en-ca/interior/carpet");
         (await Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).TextContentAsync()).ShouldBe("Carpet");
         var overflow = await Page.EvaluateAsync<int>("document.documentElement.scrollWidth - window.innerWidth");
         overflow.ShouldBeLessThanOrEqualTo(0);

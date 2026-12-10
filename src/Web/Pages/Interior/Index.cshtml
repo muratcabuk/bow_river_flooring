@@ -3,7 +3,7 @@
     ViewData.SetPageMeta(new PageMeta
     {
         Title = "Interior Finishing",
-        Description = "Wall panelling, baseboards, mouldings and area rugs cut and bound to size, chosen with your new floor at our Bowness Road showroom in northwest Calgary.",
+        Description = "Carpet and stair runners, wall panelling, baseboards, mouldings and area rugs cut to size, chosen with your new floor at our Bowness Road showroom in Calgary.",
         Section = NavSection.Interior,
         OgImage = "img/photos/living-1440.webp",
     });
@@ -11,14 +11,14 @@
     var hero = new CategoryHeroModel(
         SiteCatalog.Interior,
         "sage",
-        "The finishing around the floor.",
-        "A new floor looks settled in once the walls, trim and rugs around it agree with it. We choose them together, from the same sample wall.",
+        "Soft floors, and the finishing around them.",
+        "Soft floors for bedrooms and stairs, and the walls, trim and rugs that make a room look settled in. We choose them together, from the same sample wall.",
         "Jump to an interior finish",
         new Photo("living", 960, 768, "Sample photo: a bright living room with pale walls, a round rug and two upholstered chairs on a wide-plank floor.", SrcWidth: 960));
 
     var crossLink = new CrossCategoryModel(
         "floor-title", "glacier", "The other half of the showroom", "Flooring",
-        "Carpet, hardwood, laminate, vinyl and tile, measured in your home and fitted by hand.",
+        "Hardwood, laminate, vinyl, LVP and LVT, and tile, measured in your home and fitted by hand.",
         "See flooring", SiteCatalog.Flooring.Page);
 }
 
@@ -59,13 +59,30 @@
         </div>
     </article>
 
+    <article id="carpet" class="grid gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28" aria-labelledby="carpet-title">
+        <div class="photo aspect-[3/2] lg:col-span-7">
+            <responsive-img name="bedroom-twin" src-width="960" width="960" height="525" sizes="(min-width: 64rem) 55vw, 100vw"
+                            alt="Sample photo: a bedroom with pale grey wall-to-wall carpet and two made beds beside a patio door." />
+        </div>
+        <div class="lg:col-span-4 lg:col-start-9">
+            <p class="eyebrow">03 · Soft</p>
+            <h2 id="carpet-title" class="text-h2 mt-2">Carpet &amp; stair runners</h2>
+            <p class="text-ink-2 mt-4">Warm on a January morning and quiet under kids' feet. Our most-fitted floor on stairs.</p>
+            <ul class="mt-5 text-ink-2 grid gap-1">
+                <li>Cut pile · loop (Berber) · cut-and-loop · patterned</li>
+                <li>Stair runners and full wraps</li>
+            </ul>
+            <a class="text-link mt-4" href="@Url.SitePage("/Interior/Carpet")">Carpet details <icon name="arrow-right" /></a>
+        </div>
+    </article>
+
     <article id="rugs" class="grid gap-8 lg:grid-cols-12 lg:items-end scroll-mt-28 bg-paper-2" aria-labelledby="rugs-title">
-        <div class="photo aspect-[16/9] lg:aspect-auto lg:col-span-6 lg:min-h-[24rem]">
+        <div class="photo aspect-[16/9] lg:aspect-auto lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:min-h-[24rem]">
             <responsive-img name="sunlit" src-width="960" width="960" height="638" sizes="(min-width: 64rem) 48vw, 100vw"
                             alt="Sample photo: a woven rug on a wood floor in low sunlight." />
         </div>
-        <div class="p-6 pt-0 lg:p-12 lg:col-span-5 lg:col-start-8">
-            <p class="eyebrow">03 · Soft</p>
+        <div class="p-6 pt-0 lg:p-12 lg:col-span-5 lg:row-start-1">
+            <p class="eyebrow">04 · Soft</p>
             <h2 id="rugs-title" class="text-h2 mt-2">Area rugs &amp; runners</h2>
             <p class="text-ink-2 mt-4">Cut from broadloom to the exact size of the room or hallway, with the edges bound or serged so they don't fray.</p>
             <ul class="mt-5 text-ink-2 grid gap-1"><li>Custom sizes · bound or serged edges · hall runners</li></ul>
@@ -79,7 +96,7 @@
         <div class="lg:col-span-4">
             <p class="eyebrow">Side by side</p>
             <h2 id="guide-title" class="text-h2 mt-3">Which finish for which job?</h2>
-            <p class="text-ink-2 mt-4">Most projects use two of the three. The measure visit is a good time to plan them with the floor.</p>
+            <p class="text-ink-2 mt-4">Most projects use two or three of the four. The measure visit is a good time to plan them with the floor.</p>
         </div>
         <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-label="Interior finishes compared, scrolls sideways on small screens">
             <table class="compare min-w-[36rem]">
@@ -87,6 +104,7 @@
                 <tbody>
                     <tr><th scope="row">Wall panelling</th><td>Feature walls, dining rooms, basements</td><td>Texture, height, sound</td><td>Any floor</td></tr>
                     <tr><th scope="row">Baseboards</th><td>Every room with a new floor</td><td>The finished edge</td><td>Hardwood, laminate, vinyl</td></tr>
+                    <tr><th scope="row">Carpet</th><td>Bedrooms, basements, stairs</td><td>Warmth, quiet, grip</td><td>Hard floors in the rooms next door</td></tr>
                     <tr><th scope="row">Area rugs</th><td>Living rooms, halls, under a table</td><td>Warmth, zones</td><td>Hard floors</td></tr>
                 </tbody>
             </table>

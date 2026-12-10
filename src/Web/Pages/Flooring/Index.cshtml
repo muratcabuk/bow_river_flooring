@@ -3,7 +3,7 @@
     ViewData.SetPageMeta(new PageMeta
     {
         Title = "Flooring",
-        Description = "Compare carpet, hardwood, laminate, luxury vinyl and tile for Calgary homes, with notes on basements, pets and stairs, at our Bowness Road showroom.",
+        Description = "Compare hardwood, laminate, vinyl, LVP and LVT, and tile for Calgary homes, with notes on basements, kitchens and pets, at our Bowness Road showroom.",
         Section = NavSection.Flooring,
         OgImage = "img/photos/hall-oak-1440.webp",
     });
@@ -12,13 +12,13 @@
         SiteCatalog.Flooring,
         "glacier",
         "Five floors, chosen room by room.",
-        "Start with how the room is used — wet boots, a dog, a cold slab, a staircase — and the right floor usually narrows to one or two families.",
+        "Start with how the room is used — wet boots, a dog, a cold slab, a sunny kitchen — and the right floor usually narrows to one or two families.",
         "Jump to a floor type",
         new Photo("hall-oak", 960, 1280, "Sample photo: a long, light-filled gallery with honey-toned wood strip flooring along a wall of windows.", SrcWidth: 960));
 
     var crossLink = new CrossCategoryModel(
         "interior-title", "sage", "Also in the showroom", "Interior finishing",
-        "Wall panelling, baseboards and mouldings, and area rugs cut and bound to size.",
+        "Carpet and stair runners, wall panelling, baseboards and mouldings, and area rugs cut and bound to size.",
         "See interior finishing", SiteCatalog.Interior.Page);
 }
 
@@ -27,26 +27,9 @@
 @* Floor families: alternating, unequal rows rather than a grid of identical cards. Section ids match the catalog anchors. *@
 <div class="wrap pt-[var(--spacing-section)] grid gap-[var(--spacing-section)]">
 
-    <article id="carpet" class="grid gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28" aria-labelledby="carpet-title">
-        <div class="photo aspect-[3/2] lg:col-span-7">
-            <responsive-img name="bedroom-twin" src-width="960" width="960" height="525" sizes="(min-width: 64rem) 55vw, 100vw"
-                            alt="Sample photo: a bedroom with pale grey wall-to-wall carpet and two made beds beside a patio door." />
-        </div>
-        <div class="lg:col-span-4 lg:col-start-9">
-            <p class="eyebrow">01 · Soft</p>
-            <h2 id="carpet-title" class="text-h2 mt-2">Carpet &amp; stair runners</h2>
-            <p class="text-ink-2 mt-4">Warm on a January morning and quiet under kids' feet. Our most-fitted floor on stairs.</p>
-            <ul class="mt-5 text-ink-2 grid gap-1">
-                <li>Cut pile · loop (Berber) · cut-and-loop · patterned</li>
-                <li>Stair runners and full wraps</li>
-            </ul>
-            <a class="text-link mt-4" href="@Url.SitePage("/Flooring/Carpet")">Carpet details <icon name="arrow-right" /></a>
-        </div>
-    </article>
-
     <article id="hardwood" class="grid gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28" aria-labelledby="hardwood-title">
         <div class="lg:col-span-4 lg:row-start-1">
-            <p class="eyebrow">02 · Natural</p>
+            <p class="eyebrow">01 · Natural</p>
             <h2 id="hardwood-title" class="text-h2 mt-2">Hardwood &amp; engineered hardwood</h2>
             <p class="text-ink-2 mt-4">Real wood on top. Engineered boards handle Calgary's dry winters and chinooks better than solid planks over in-floor heat.</p>
             <ul class="mt-5 text-ink-2 grid gap-1">
@@ -67,7 +50,7 @@
                             alt="Sample photo: an open-plan room with a long wood-look floor running from the living area to the dining table." />
         </div>
         <div class="p-6 pt-0 lg:p-12 lg:col-span-6 lg:col-start-7">
-            <p class="eyebrow">03 · Hard-wearing</p>
+            <p class="eyebrow">02 · Hard-wearing</p>
             <h2 id="laminate-title" class="text-h2 mt-2">Laminate</h2>
             <p class="text-ink-2 mt-4">A wood look with a tougher top layer for busy hallways and rentals. Newer water-resistant boards cope with kitchen spills.</p>
             <ul class="mt-5 text-ink-2 grid gap-1"><li>AC4 and AC5 wear ratings · water-resistant cores</li></ul>
@@ -77,11 +60,11 @@
 
     <article id="vinyl" class="grid gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28" aria-labelledby="vinyl-title">
         <div class="lg:col-span-4">
-            <p class="eyebrow">04 · Waterproof</p>
-            <h2 id="vinyl-title" class="text-h2 mt-2">Luxury vinyl plank &amp; tile</h2>
+            <p class="eyebrow">03 · Waterproof</p>
+            <h2 id="vinyl-title" class="text-h2 mt-2">Vinyl</h2>
             <p class="text-ink-2 mt-4">The basement floor. Rigid-core planks float over concrete, shrug off water and stay warmer underfoot than tile.</p>
             <ul class="mt-5 text-ink-2 grid gap-1">
-                <li>Luxury vinyl plank · luxury vinyl tile · sheet vinyl</li>
+                <li>SPC and WPC rigid cores · glue-down · sheet vinyl</li>
             </ul>
             <a class="text-link mt-4" href="@Url.SitePage("/Flooring/Vinyl")">Vinyl details <icon name="arrow-right" /></a>
         </div>
@@ -91,12 +74,29 @@
         </div>
     </article>
 
+    <article id="lvp-lvt" class="grid gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28" aria-labelledby="lvp-lvt-title">
+        <div class="photo aspect-[3/2] lg:col-span-7">
+            <responsive-img name="grey-kitchen" src-width="960" width="960" height="640" sizes="(min-width: 64rem) 55vw, 100vw"
+                            alt="Sample photo: a white galley kitchen with grey, weathered wood-look vinyl planks running its full length." />
+        </div>
+        <div class="lg:col-span-4 lg:col-start-9">
+            <p class="eyebrow">04 · Lifelike</p>
+            <h2 id="lvp-lvt-title" class="text-h2 mt-2">LVP &amp; LVT</h2>
+            <p class="text-ink-2 mt-4">Luxury vinyl plank looks like wood; luxury vinyl tile looks like stone or concrete. Embossed grain and bevelled edges make them hard to tell from the real thing.</p>
+            <ul class="mt-5 text-ink-2 grid gap-1">
+                <li>Wood-look planks · stone-look tiles · groutable LVT</li>
+                <li>Click or glue-down · matching stair nose</li>
+            </ul>
+            <a class="text-link mt-4" href="@Url.SitePage("/Flooring/LvpLvt")">LVP &amp; LVT details <icon name="arrow-right" /></a>
+        </div>
+    </article>
+
     <article id="tile" class="grid gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28" aria-labelledby="tile-title">
-        <div class="photo aspect-[4/5] lg:col-span-4 lg:col-start-2">
+        <div class="photo aspect-[4/5] lg:col-span-4 lg:col-start-8 lg:row-start-1">
             <responsive-img name="tile-pattern" widths="480 960" width="960" height="1440" sizes="(min-width: 64rem) 30vw, 100vw"
                             alt="Sample photo: a small bathroom with black-and-white patterned floor tile and a grey vanity." />
         </div>
-        <div class="lg:col-span-5 lg:col-start-7">
+        <div class="lg:col-span-5 lg:col-start-2 lg:row-start-1">
             <p class="eyebrow">05 · Stone-hard</p>
             <h2 id="tile-title" class="text-h2 mt-2">Porcelain &amp; ceramic tile</h2>
             <p class="text-ink-2 mt-4">Entries, bathrooms and mudrooms where salt and slush come in. Patterned tile turns a small floor into the feature of the room.</p>
@@ -118,10 +118,10 @@
             <table class="compare min-w-[38rem]">
                 <thead><tr><th scope="col">Floor</th><th scope="col">Water</th><th scope="col">Pets</th><th scope="col">Stairs</th><th scope="col">Underfoot</th></tr></thead>
                 <tbody>
-                    <tr><th scope="row">Carpet</th><td>Avoid wet rooms</td><td>Loop pile can snag</td><td>Best grip and quiet</td><td>Soft, warm</td></tr>
-                    <tr><th scope="row">Hardwood</th><td>Wipe spills quickly</td><td>Shows scratches</td><td>With matching nosing</td><td>Firm, warm</td></tr>
+                                        <tr><th scope="row">Hardwood</th><td>Wipe spills quickly</td><td>Shows scratches</td><td>With matching nosing</td><td>Firm, warm</td></tr>
                     <tr><th scope="row">Laminate</th><td>Water-resistant ranges</td><td>Good</td><td>Possible, noisier</td><td>Firm</td></tr>
-                    <tr><th scope="row">Vinyl plank</th><td>Waterproof</td><td>Very good</td><td>With stair nosing</td><td>Firm, slightly soft</td></tr>
+                    <tr><th scope="row">Vinyl</th><td>Waterproof</td><td>Very good</td><td>With stair nosing</td><td>Firm, slightly soft</td></tr>
+                    <tr><th scope="row">LVP &amp; LVT</th><td>Waterproof</td><td>Very good, textured finishes hide scratches</td><td>With matching stair nose</td><td>Firm, warmer than tile</td></tr>
                     <tr><th scope="row">Tile</th><td>Waterproof</td><td>Very good</td><td>Rarely indoors</td><td>Hard, cool</td></tr>
                 </tbody>
             </table>

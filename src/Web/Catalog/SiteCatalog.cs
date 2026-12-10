@@ -28,10 +28,10 @@ public static class SiteCatalog
 {
     public static readonly CatalogCategory Flooring = new("Flooring", "/Flooring/Index",
     [
-        new("carpet", "Carpet", "Carpet & stair runners", "Soft", "carpet", "/Flooring/Carpet"),
         new("hardwood", "Hardwood", "Hardwood & engineered", "Natural", "hardwood", "/Flooring/Hardwood"),
         new("laminate", "Laminate", "Laminate", "Hard-wearing", "laminate", "/Flooring/Laminate"),
-        new("vinyl", "Vinyl", "Luxury vinyl plank & tile", "Waterproof", "vinyl", "/Flooring/Vinyl"),
+        new("vinyl", "Vinyl", "Vinyl", "Waterproof", "vinyl", "/Flooring/Vinyl"),
+        new("lvp-lvt", "LVP & LVT", "LVP & LVT", "Lifelike", "lvp", "/Flooring/LvpLvt"),
         new("tile", "Tile", "Porcelain & ceramic tile", "Stone-hard", "tile", "/Flooring/Tile"),
     ]);
 
@@ -39,6 +39,7 @@ public static class SiteCatalog
     [
         new("panelling", "Wall panelling", "Wall panelling", "Walls", "panelling", "/Interior/WallPanelling"),
         new("baseboards", "Baseboards", "Baseboards & mouldings", "Trim", "moulding", "/Interior/Baseboards"),
+        new("carpet", "Carpet", "Carpet & stair runners", "Soft", "carpet", "/Interior/Carpet"),
         new("rugs", "Area rugs", "Area rugs & runners", "Soft", "rug", "/Interior/AreaRugs"),
     ]);
 
@@ -55,14 +56,15 @@ public static class PublicPages
     [
         new("/", FirstRelease),
         new("/flooring", FirstRelease),
-        new("/flooring/carpet", FirstRelease),
         new("/flooring/hardwood", SecondRelease),
         new("/flooring/laminate", SecondRelease),
         new("/flooring/vinyl", SecondRelease),
+        new("/flooring/lvp-lvt", SecondRelease),
         new("/flooring/tile", SecondRelease),
         new("/interior", FirstRelease),
         new("/interior/wall-panelling", FirstRelease),
         new("/interior/baseboards", SecondRelease),
+        new("/interior/carpet", SecondRelease),
         new("/interior/area-rugs", SecondRelease),
         new("/about", FirstRelease),
         new("/faq/choosing", SecondRelease),

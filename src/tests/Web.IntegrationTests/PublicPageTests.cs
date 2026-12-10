@@ -149,6 +149,27 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
     }
 
     [Fact]
+    public async Task Carpet_is_listed_under_interior_and_no_longer_under_flooring()
+    {
+        var client = factory.CreateSiteClient();
+        using var flooringResponse = await client.GetAsync("/en-ca/flooring", TestContext.Current.CancellationToken);
+        var flooring = await SiteFactory.ParseAsync(flooringResponse);
+        flooring.GetElementById("carpet").ShouldBeNull();
+        flooring.QuerySelectorAll("main a").Select(a => a.GetAttribute("href")).ShouldNotContain("/en-ca/interior/carpet");
+
+        using var interiorResponse = await client.GetAsync("/en-ca/interior", TestContext.Current.CancellationToken);
+        var interior = await SiteFactory.ParseAsync(interiorResponse);
+        interior.GetElementById("carpet")!.QuerySelectorAll("a").Select(a => a.GetAttribute("href")).ShouldContain("/en-ca/interior/carpet");
+
+        using var carpetResponse = await client.GetAsync("/en-ca/interior/carpet", TestContext.Current.CancellationToken);
+        var carpet = await SiteFactory.ParseAsync(carpetResponse);
+        carpet.QuerySelectorAll("nav[aria-label=Breadcrumb] a").Select(a => a.GetAttribute("href")).ShouldContain("/en-ca/interior");
+
+        using var oldResponse = await client.GetAsync("/en-ca/flooring/carpet", TestContext.Current.CancellationToken);
+        oldResponse.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
     public async Task Header_links_are_culture_prefixed_and_mark_the_current_section()
     {
         using var response = await factory.CreateSiteClient().GetAsync("/en-ca/interior/wall-panelling", TestContext.Current.CancellationToken);
@@ -156,7 +177,7 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
 
         var nav = doc.QuerySelector("nav[aria-label=Main]")!;
         nav.QuerySelectorAll("a").Select(a => a.GetAttribute("href")).ShouldBe(
-            ["/en-ca/flooring", "/en-ca/interior", "/en-ca/flooring/carpet#stairs", "/en-ca/#faq", "/en-ca/about"]);
+            ["/en-ca/flooring", "/en-ca/interior", "/en-ca/interior/carpet#stairs", "/en-ca/#faq", "/en-ca/about"]);
         nav.QuerySelector("a[aria-current=page]")!.TextContent.ShouldBe("Interior");
     }
 
