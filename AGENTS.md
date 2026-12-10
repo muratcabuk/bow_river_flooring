@@ -68,6 +68,7 @@ Every feature or bug fix comes with tests. Work is not considered complete until
 - Build **a single ASP.NET Core application**. Do not add a separate API project, SPA, microservices, queues, or background job infrastructure unless explicitly requested.
 - The project has one application. Separate layers through folders and namespaces rather than numerous assemblies.
 - **Keep page models thin.** Logic belongs in services injected through DI.
+- Manage the shared site shell in a root layout. Repeated structures on category and detail pages must be centrally editable while using that root layout. Extract repeated UI into shared pieces, using nested layouts, partial views, or View Components where appropriate. Preserve page-specific content and differences; choose the simplest suitable structure rather than prescribing file names or requiring a separate layout for every page type.
 - Write simple, clear code. Do not use **MediatR/CQRS or AutoMapper** unless requested.
 - Prefer the simplest solution. Flag requests that introduce significant complexity in advance.
 - **No production code in the root directory.** Everything that is compiled, run, or tested as part of the production application belongs under `src/`: `src/Web`, `src/tests`, `src/infra`, the solution, `global.json`, `Directory.*.props`, `.config/dotnet-tools.json`, `Dockerfile`, and `docker-compose.yml`. The root contains documentation and tool settings (`AGENTS.md`, `README.md`, `docs/`, `mise.toml`, `.editorconfig`, `.github/`). Standalone design examples live in `docs/design/prototypes/`. Production code is implemented under `src/` using the selected prototype as a design reference. Run `dotnet` and `docker` commands from `src/`.
@@ -327,3 +328,7 @@ The site must not look machine-generated. Check every page against the following
 | Reviews pull request changes in particular and reports potential bugs and risks. | Claude | Plugin | Code Review |
 | Helps find current documentation for Tailwind, JavaScript, and other libraries. The Codex plugin bundles a documentation-lookup skill with a connection to the hosted Context7 MCP server. See the [official Codex guide](https://context7.com/docs/clients/codex). | Codex | Plugin | Context7 |
 | Built-in command that reviews uncommitted changes or compares changes against a base branch and reports prioritized potential bugs and risks without modifying the working tree. See the [official code review guide](https://learn.chatgpt.com/docs/code-review). | Codex | Command | `/review` |
+
+# Change History
+
+- 2026-12-09: Clarified shared Razor UI structure: a root layout, centrally editable category and detail structures, and reusable UI pieces without mandatory file names or a layout per page type.
