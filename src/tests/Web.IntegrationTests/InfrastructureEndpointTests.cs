@@ -19,8 +19,14 @@ public sealed class InfrastructureEndpointTests(SiteFactory factory) : IClassFix
             "https://bowriverflooringyyc.ca/en-ca/",
             "https://bowriverflooringyyc.ca/en-ca/flooring",
             "https://bowriverflooringyyc.ca/en-ca/flooring/carpet",
+            "https://bowriverflooringyyc.ca/en-ca/flooring/hardwood",
+            "https://bowriverflooringyyc.ca/en-ca/flooring/laminate",
+            "https://bowriverflooringyyc.ca/en-ca/flooring/vinyl",
+            "https://bowriverflooringyyc.ca/en-ca/flooring/tile",
             "https://bowriverflooringyyc.ca/en-ca/interior",
             "https://bowriverflooringyyc.ca/en-ca/interior/wall-panelling",
+            "https://bowriverflooringyyc.ca/en-ca/interior/baseboards",
+            "https://bowriverflooringyyc.ca/en-ca/interior/area-rugs",
             "https://bowriverflooringyyc.ca/en-ca/about",
         ]);
         urls.ShouldAllBe(u => u.Element(ns + "lastmod")!.Value.EndsWith('Z'));

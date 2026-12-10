@@ -1,0 +1,221 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Porcelain and Ceramic Tile",
+        Description = "Porcelain and ceramic floor tile for Calgary entries, bathrooms and kitchens: tile types, layouts, large-format tile, heated floors, grout and slip resistance.",
+        Section = NavSection.Flooring,
+        OgImage = "img/photos/shower-tile-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Flooring", SiteCatalog.Flooring.Page), new Crumb("Tile")],
+        "Flooring · Stone-hard",
+        "Tile",
+        "Porcelain and ceramic for the floors that meet salt, slush and shower water.",
+        new Photo("shower-tile", 1440, 960, "Sample photo: a bathroom with large charcoal floor tiles running into a curbless glass shower with marble-look walls."),
+        ShowFloor: true);
+
+    var facts = new FactStripModel("Tile at a glance",
+    [
+        new Fact("Types", "Porcelain, ceramic"),
+        new Fact("Common sizes", "12×24 to 24×48 in"),
+        new Fact("Heated floors", "Yes, under any tile"),
+        new Fact("Typical bathroom", "Two to three days"),
+    ]);
+
+    var tips = new TipsModel("Four things to know before tile goes down.",
+    [
+        new Tip("Order ten percent extra.", "Cuts, breakage and a few spare tiles for future repairs. The same batch later may not match in shade."),
+        new Tip("Darker grout at the door.", "A mid-grey or charcoal grout hides the salt and grit of a Calgary winter far better than white."),
+        new Tip("Smaller tiles in the shower.", "Small mosaics follow the slope to the drain and give bare feet more grip than one large slab."),
+        new Tip("Tile feels cold; heat fixes that.", "An electric heating mat under a bathroom or entry floor runs on a thermostat and costs little to use."),
+    ]);
+}
+
+<partial name="_DetailHero" model="hero" />
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="intro-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">Why tile</p>
+            <h2 id="intro-title" class="text-h2 mt-3">The floor that outlasts the house around it.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid gap-5 text-lead text-ink-2">
+            <p>Tile doesn't mind water, salt or boots. It is the natural choice for front entries, mudrooms, bathrooms and showers, and it pairs well with in-floor heat.</p>
+            <p>It is also the most permanent floor we fit, so the decisions made before the first tile is set matter: the layout, the size, the grout and what goes underneath.</p>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="type-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">01 · Porcelain or ceramic</p>
+            <h2 id="type-title" class="text-h2 mt-3">Both are fired clay. Porcelain is fired harder.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="type-cap">
+            <table class="data min-w-[36rem]">
+                <caption id="type-cap" class="sr-only">Porcelain and ceramic tile compared</caption>
+                <thead><tr><th scope="col"></th><th scope="col">Porcelain</th><th scope="col">Ceramic</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Water absorption</th><td>Very low</td><td>Higher</td></tr>
+                    <tr><th scope="row">Strength</th><td>Dense and hard</td><td>Softer, easier to cut</td></tr>
+                    <tr><th scope="row">Chips</th><td>Colour often runs through the body</td><td>A chip shows the clay underneath</td></tr>
+                    <tr><th scope="row">Sizes</th><td>Up to large format</td><td>Mostly smaller formats</td></tr>
+                    <tr><th scope="row">Good for</th><td>Entries, floors, showers, heated floors</td><td>Walls, backsplashes, low-traffic floors</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@* Layout patterns drawn as plans: original inline SVG, coloured from theme tokens. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="layout-title">
+    <div class="max-w-[42rem]">
+        <p class="eyebrow">02 · Choose the layout</p>
+        <h2 id="layout-title" class="text-h2 mt-3">The same tile, laid three ways.</h2>
+        <p class="text-lead text-ink-2 mt-4">Seen from above. The layout changes how big the room looks and how much is cut away.</p>
+    </div>
+    <div class="grid gap-6 mt-12 md:grid-cols-3 lg:gap-8">
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="drawing" viewBox="0 0 160 100" role="img" aria-labelledby="ly-stack">
+                <title id="ly-stack">Stacked layout: rectangular tiles in straight rows and columns, every joint lined up.</title>
+                @for (var y = 0; y < 100; y += 25)
+                {
+                    for (var x = 0; x < 160; x += 50)
+                    {
+                        <rect class="tone-raised" x="@x" y="@y" width="50" height="25" />
+                    }
+                }
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Stacked</h3>
+                <p class="text-ink-2 mt-2">Clean and modern, with every grout line straight. Needs tiles that are very flat.</p>
+            </figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="drawing" viewBox="0 0 160 100" role="img" aria-labelledby="ly-third">
+                <title id="ly-third">One-third offset layout: rectangular tiles in rows, each row shifted by a third of a tile.</title>
+                @for (var row = 0; row < 4; row++)
+                {
+                    var shift = -(row % 3) * 50 / 3;
+                    for (var x = shift; x < 160; x += 50)
+                    {
+                        <rect class="tone-raised" x="@x" y="@(row * 25)" width="50" height="25" />
+                    }
+                }
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">One-third offset</h3>
+                <p class="text-ink-2 mt-2">The safe choice for long tiles. A third, not a half, avoids lippage from the slight bow in large tiles.</p>
+            </figcaption>
+        </figure>
+        <figure class="bg-paper-2 p-6 sm:p-8">
+            <svg class="drawing" viewBox="0 0 160 100" role="img" aria-labelledby="ly-herr">
+                <title id="ly-herr">Herringbone layout: narrow rectangular tiles set at right angles to each other in a zigzag.</title>
+                @* Each chain is a horizontal 2:1 tile at (k, k) and a vertical one below it; chains repeat every four units. *@
+                @for (var m = -6; m < 5; m++)
+                {
+                    for (var k = -2; k < 12; k++)
+                    {
+                        var x = (k + 4 * m) * 10;
+                        var y = k * 10;
+                        if (x < -20 || x > 160 || y > 100)
+                        {
+                            continue;
+                        }
+                        <rect class="tone-raised" x="@x" y="@y" width="20" height="10" />
+                        <rect class="tone-raised" x="@x" y="@(y + 10)" width="10" height="20" />
+                    }
+                }
+            </svg>
+            <figcaption class="mt-5">
+                <h3 class="text-h3">Herringbone</h3>
+                <p class="text-ink-2 mt-2">Wood-look or narrow tiles in a zigzag. More cuts and more labour; a feature in an entry or a hall.</p>
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="mt-[var(--spacing-section)] bg-glacier" aria-labelledby="large-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="photo aspect-[2/3] max-h-[36rem] lg:col-span-4 lg:col-start-2">
+            <responsive-img name="vanity-tile" widths="480 960" width="960" height="1440" sizes="(min-width: 64rem) 30vw, 100vw"
+                            alt="Sample photo: a powder room with large grey porcelain floor tiles, marble-look wall slabs and a floating vanity." />
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7">
+            <p class="eyebrow">03 · Large format</p>
+            <h2 id="large-title" class="text-h2 mt-3">Bigger tiles, fewer grout lines, more preparation.</h2>
+            <p class="text-lead text-ink-2 mt-4">Tiles of 24 inches and up make a small room look calm and larger. They are also far less forgiving.</p>
+            <ul class="mt-6 grid">
+                <li class="rule py-4"><h3 class="text-h3">A flat floor first</h3><p class="text-ink-2 mt-1">The subfloor is levelled so the long edges sit in one plane.</p></li>
+                <li class="rule py-4"><h3 class="text-h3">Full mortar contact</h3><p class="text-ink-2 mt-1">Mortar on the floor and on the back of the tile, so there are no hollow spots to crack.</p></li>
+                <li class="rule py-4"><h3 class="text-h3">Levelling clips</h3><p class="text-ink-2 mt-1">They hold neighbouring edges flush while the mortar sets.</p></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="under-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">04 · The technical bit</p>
+            <h2 id="under-title" class="text-h2 mt-3">What sits under and between the tiles.</h2>
+        </div>
+        <dl class="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-x-10">
+            <div class="rule py-5"><dt class="font-display text-h3">Uncoupling membrane</dt><dd class="text-ink-2 mt-1">A thin layer that lets the subfloor move without cracking the tile or the grout above it.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Heating mat</dt><dd class="text-ink-2 mt-1">Electric cables set in the floor and run from a thermostat. Planned before anything else.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Waterproofing</dt><dd class="text-ink-2 mt-1">In showers, a membrane under the tile does the waterproofing; the tile and grout do not.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Grout</dt><dd class="text-ink-2 mt-1">Cement grout needs sealing; urethane and epoxy grouts resist stains without it.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Slip resistance</dt><dd class="text-ink-2 mt-1">Look for the wet DCOF value on the box. A matte or textured face grips better in entries.</dd></div>
+            <div class="rule py-5"><dt class="font-display text-h3">Rectified edges</dt><dd class="text-ink-2 mt-1">Ground square after firing, which allows tight, thin grout joints.</dd></div>
+        </dl>
+    </div>
+</section>
+
+@* Second motion moment (decision 0001): this frame widens to full bleed while it scrolls into view. *@
+<figure class="pt-[var(--spacing-section)]">
+    <div class="photo widen aspect-[4/3] sm:aspect-[21/9]">
+        <responsive-img name="marble" width="1440" height="961" sizes="100vw"
+                        alt="Sample photo: a floor of large, polished marble-look porcelain tiles." />
+    </div>
+    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. Marble-look porcelain gives the veining of stone without the sealing and etching.</figcaption>
+</figure>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="room-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">05 · Room by room</p>
+            <h2 id="room-title" class="text-h2 mt-3">Which tile, where.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="room-cap">
+            <table class="data min-w-[36rem]">
+                <caption id="room-cap" class="sr-only">Tile by room</caption>
+                <thead><tr><th scope="col">Room</th><th scope="col">Tile</th><th scope="col">Finish</th><th scope="col">Grout</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Front entry</th><td>Porcelain, 12×24 or larger</td><td>Matte or textured</td><td>Mid-grey or darker</td></tr>
+                    <tr><th scope="row">Mudroom</th><td>Porcelain</td><td>Textured</td><td>Urethane, dark</td></tr>
+                    <tr><th scope="row">Bathroom floor</th><td>Porcelain, any size</td><td>Matte</td><td>To match the tile</td></tr>
+                    <tr><th scope="row">Shower floor</th><td>Small mosaic or linear-drain slab</td><td>Textured</td><td>Epoxy or urethane</td></tr>
+                    <tr><th scope="row">Kitchen</th><td>Porcelain, large format</td><td>Matte or honed</td><td>Narrow joints, sealed</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<partial name="_Tips" model="tips" />
+
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="care-title">
+    <div class="grid gap-10 lg:grid-cols-12 rule pt-10">
+        <h2 id="care-title" class="text-h2 lg:col-span-4">Care</h2>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-8 sm:grid-cols-3">
+            <div><h3 class="text-h3">Weekly</h3><p class="text-ink-2 mt-2">Sweep, then mop with a pH-neutral tile cleaner.</p></div>
+            <div><h3 class="text-h3">Winter</h3><p class="text-ink-2 mt-2">Rinse salt residue off entry tile; it dulls the surface and the grout.</p></div>
+            <div><h3 class="text-h3">Every year or two</h3><p class="text-ink-2 mt-2">Reseal cement grout where water no longer beads on it.</p></div>
+        </div>
+    </div>
+</section>

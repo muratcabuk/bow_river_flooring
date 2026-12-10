@@ -1,5 +1,6 @@
 using Deque.AxeCore.Commons;
 using Deque.AxeCore.Playwright;
+using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 
 namespace BowRiver.Web.UiTests;
@@ -73,11 +74,19 @@ public abstract class BrowserTest(SiteServer server) : IAsyncLifetime
     }
 
     /// <summary>
-    /// Waits for a navigation to reach the URL and its DOM. Waiting for the full load event made the
-    /// mobile run flaky: large hero photos can delay it past the timeout after navigation already succeeded.
+    /// Waits until the page URL ends with the given path, for example <c>**/en-ca/flooring</c>.
+    /// A web-first assertion polls the URL. WaitForURLAsync was flaky here: when the click's navigation
+    /// had already committed, it only waited for a load-state event that had fired a moment earlier,
+    /// and timed out on a page that was fully loaded (spec 005). Checks after this call use locators,
+    /// which wait for their own elements.
     /// </summary>
-    protected Task WaitForPageAsync(string urlGlob) =>
-        Page.WaitForURLAsync(urlGlob, new() { WaitUntil = WaitUntilState.DOMContentLoaded });
+    protected Task WaitForPageAsync(string urlGlob)
+    {
+        var path = urlGlob.StartsWith("**", StringComparison.Ordinal) ? urlGlob[2..] : urlGlob;
+        return Assertions.Expect(Page).ToHaveURLAsync(
+            new Regex(Regex.Escape(path) + "$"),
+            new() { Timeout = 10_000 });
+    }
 
     /// <summary>Runs axe with the WCAG 2.2 AA rule set and fails with a readable list of violations.</summary>
     protected async Task AssertAccessibleAsync()

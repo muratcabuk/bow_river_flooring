@@ -1,0 +1,161 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Luxury Vinyl Plank and Tile",
+        Description = "Luxury vinyl plank and tile for Calgary basements, kitchens and bathrooms: rigid cores, wear layers, what a concrete slab needs and which vinyl suits each room.",
+        Section = NavSection.Flooring,
+        OgImage = "img/photos/winter-plank-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Flooring", SiteCatalog.Flooring.Page), new Crumb("Vinyl")],
+        "Flooring · Waterproof",
+        "Vinyl",
+        "Luxury vinyl plank and tile. Waterproof, warmer than tile, and made for basements.",
+        new Photo("winter-plank", 1440, 960, "Sample photo: a lower-level room with dark wood-look vinyl planks, white walls and snow outside the window."),
+        ShowFloor: true);
+
+    var facts = new FactStripModel("Vinyl at a glance",
+    [
+        new Fact("Formats", "Plank, tile, sheet"),
+        new Fact("Cores", "SPC, WPC, glue-down"),
+        new Fact("Water", "Waterproof core"),
+        new Fact("Typical basement", "One to two days"),
+    ]);
+
+    var tips = new TipsModel("Four things to know before the basement goes in.",
+    [
+        new Tip("Waterproof floor, not a waterproof basement.", "The planks won't swell, but water can still run underneath. A leak or a high water table needs fixing before any floor goes down."),
+        new Tip("Flat matters more than level.", "Rigid planks bridge small dips, but a hump or hollow on the slab makes the joints click and flex. We grind or fill before we lay."),
+        new Tip("Rubber-backed mats can stain.", "Some rubber and latex mat backings react with vinyl and leave yellow marks. Use mats labelled safe for vinyl."),
+        new Tip("Mind the big south window.", "Strong sun through glass heats dark planks. In sunrooms and by patio doors, choose a lighter colour and a rigid SPC core."),
+    ]);
+}
+
+<partial name="_DetailHero" model="hero" />
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="intro-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">Why vinyl</p>
+            <h2 id="intro-title" class="text-h2 mt-3">The floor for the rooms that get wet.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid gap-5 text-lead text-ink-2">
+            <p>Luxury vinyl looks like wood or stone, but its core doesn't absorb water. Melted snow at the back door, a dishwasher leak or a wet dog won't swell the boards.</p>
+            <p>It is also softer and warmer underfoot than tile, which is why it has become the usual choice for finishing a basement in Calgary.</p>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="core-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">01 · Choose the core</p>
+            <h2 id="core-title" class="text-h2 mt-3">What is in the middle decides how it feels.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="core-cap">
+            <table class="data min-w-[38rem]">
+                <caption id="core-cap" class="sr-only">Vinyl core types compared</caption>
+                <thead><tr><th scope="col">Core</th><th scope="col">Made of</th><th scope="col">Underfoot</th><th scope="col">Dents</th><th scope="col">Good for</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">SPC (rigid)</th><td>Stone and plastic composite</td><td>Firm</td><td>Resists heavy furniture</td><td>Basements, kitchens, sunrooms</td></tr>
+                    <tr><th scope="row">WPC</th><td>Foamed plastic composite</td><td>Softer, quieter</td><td>Can dent under point loads</td><td>Bedrooms, upper floors</td></tr>
+                    <tr><th scope="row">Glue-down</th><td>Thin flexible vinyl</td><td>Firm, close to the slab</td><td>Good</td><td>Large areas, ramps, under cabinets</td></tr>
+                    <tr><th scope="row">Sheet vinyl</th><td>One continuous roll</td><td>Soft</td><td>Fair</td><td>Laundry rooms, small bathrooms</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@* Layers of a rigid-core plank, with the wear layer drawn thicker so it reads at small sizes. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="wear-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <figure class="lg:col-span-6 bg-paper-2 p-6 sm:p-10">
+            <svg class="drawing" viewBox="0 0 240 120" role="img" aria-labelledby="lvp-t">
+                <title id="lvp-t">Rigid-core vinyl plank in cross-section, from top to bottom: a clear wear layer, a printed design film, a solid stone-plastic core with a click joint, and an attached foam pad.</title>
+                <rect class="tone-glass" x="16" y="34" width="208" height="7" />
+                <rect class="tone-walnut" x="16" y="41" width="208" height="4" />
+                <path class="tone-paper" d="M16 45 H224 V54 H232 V60 H224 V72 H16 V64 H8 V58 H16 Z" />
+                <rect class="tone-river" x="16" y="72" width="208" height="8" />
+            </svg>
+        </figure>
+        <div class="lg:col-span-5 lg:col-start-8">
+            <p class="eyebrow">02 · The wear layer</p>
+            <h2 id="wear-title" class="text-h2 mt-3">Measured in mils, and worth paying for.</h2>
+            <ol class="legend mt-8">
+                <li><span class="key tone-glass" aria-hidden="true"></span><div><strong>Wear layer</strong><span class="text-ink-2">12 mil for bedrooms and rentals, 20 mil for family homes, 22 mil or more for pets and busy entries.</span></div></li>
+                <li><span class="key tone-walnut" aria-hidden="true"></span><div><strong>Design film</strong><span class="text-ink-2">The printed wood or stone. It never wears as long as the layer above it lasts.</span></div></li>
+                <li><span class="key tone-paper" aria-hidden="true"></span><div><strong>Rigid core</strong><span class="text-ink-2">Waterproof, with the click joint cut into it.</span></div></li>
+                <li><span class="key tone-river" aria-hidden="true"></span><div><strong>Attached pad</strong><span class="text-ink-2">Softens footsteps and takes the chill off a slab.</span></div></li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="mt-[var(--spacing-section)] bg-glacier" aria-labelledby="slab-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">03 · On a basement slab</p>
+            <h2 id="slab-title" class="text-h2 mt-3">What we check before a basement floor goes down.</h2>
+            <dl class="mt-6 grid">
+                <div class="rule py-4"><dt class="font-display text-h3">Moisture</dt><dd class="text-ink-2 mt-1">A moisture reading on the concrete; a damp slab gets a barrier first.</dd></div>
+                <div class="rule py-4"><dt class="font-display text-h3">Flatness</dt><dd class="text-ink-2 mt-1">High spots ground down, low spots filled, so every joint sits tight.</dd></div>
+                <div class="rule py-4"><dt class="font-display text-h3">Access</dt><dd class="text-ink-2 mt-1">Floor drains, sump lids and clean-outs stay reachable, with trim around them.</dd></div>
+                <div class="rule py-4"><dt class="font-display text-h3">Transitions</dt><dd class="text-ink-2 mt-1">Clean edges where the vinyl meets stairs, carpet or a utility room.</dd></div>
+            </dl>
+        </div>
+        <div class="photo aspect-[3/2] lg:col-span-6 lg:col-start-7">
+            <responsive-img name="basement" widths="480 960" width="960" height="639" sizes="(min-width: 64rem) 48vw, 100vw"
+                            alt="Sample photo: a finished basement lounge with navy walls, a brick fireplace and oak-look plank flooring." />
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="room-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">04 · Room by room</p>
+            <h2 id="room-title" class="text-h2 mt-3">Which vinyl for which room.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="room-cap">
+            <table class="data min-w-[36rem]">
+                <caption id="room-cap" class="sr-only">Vinyl by room</caption>
+                <thead><tr><th scope="col">Room</th><th scope="col">Format</th><th scope="col">Wear layer</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Basement</th><td>SPC plank with attached pad</td><td>20 mil</td></tr>
+                    <tr><th scope="row">Kitchen</th><td>SPC plank, run under the island edge</td><td>20 mil or more</td></tr>
+                    <tr><th scope="row">Bathroom</th><td>Plank or stone-look tile, sealed at the tub</td><td>12–20 mil</td></tr>
+                    <tr><th scope="row">Laundry, mudroom</th><td>Tile format or sheet</td><td>20 mil or more</td></tr>
+                    <tr><th scope="row">Sunroom</th><td>Light-coloured SPC</td><td>20 mil</td></tr>
+                    <tr><th scope="row">Rental suite</th><td>SPC plank throughout</td><td>12–20 mil</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@* Second motion moment (decision 0001): this frame widens to full bleed while it scrolls into view. *@
+<figure class="pt-[var(--spacing-section)]">
+    <div class="photo widen aspect-[4/3] sm:aspect-[21/9]">
+        <responsive-img name="galley-kitchen" width="1440" height="960" sizes="100vw"
+                        alt="Sample photo: a narrow white kitchen with grey wood-look plank flooring running to a small dining nook." />
+    </div>
+    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. A wood-look plank in a galley kitchen, laid lengthwise to stretch the room.</figcaption>
+</figure>
+
+<partial name="_Tips" model="tips" />
+
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="care-title">
+    <div class="grid gap-10 lg:grid-cols-12 rule pt-10">
+        <h2 id="care-title" class="text-h2 lg:col-span-4">Care</h2>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-8 sm:grid-cols-3">
+            <div><h3 class="text-h3">Daily</h3><p class="text-ink-2 mt-2">Sweep or vacuum. Grit is the only thing that really wears vinyl.</p></div>
+            <div><h3 class="text-h3">Mopping</h3><p class="text-ink-2 mt-2">Warm water and a pH-neutral cleaner. No wax, polish or abrasive pads.</p></div>
+            <div><h3 class="text-h3">Heavy things</h3><p class="text-ink-2 mt-2">Wide furniture cups under fridges, pianos and gym equipment.</p></div>
+        </div>
+    </div>
+</section>

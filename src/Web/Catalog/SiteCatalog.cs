@@ -29,17 +29,17 @@ public static class SiteCatalog
     public static readonly CatalogCategory Flooring = new("Flooring", "/Flooring/Index",
     [
         new("carpet", "Carpet", "Carpet & stair runners", "Soft", "carpet", "/Flooring/Carpet"),
-        new("hardwood", "Hardwood", "Hardwood & engineered", "Natural", "hardwood"),
-        new("laminate", "Laminate", "Laminate", "Hard-wearing", "laminate"),
-        new("vinyl", "Vinyl", "Luxury vinyl plank & tile", "Waterproof", "vinyl"),
-        new("tile", "Tile", "Porcelain & ceramic tile", "Stone-hard", "tile"),
+        new("hardwood", "Hardwood", "Hardwood & engineered", "Natural", "hardwood", "/Flooring/Hardwood"),
+        new("laminate", "Laminate", "Laminate", "Hard-wearing", "laminate", "/Flooring/Laminate"),
+        new("vinyl", "Vinyl", "Luxury vinyl plank & tile", "Waterproof", "vinyl", "/Flooring/Vinyl"),
+        new("tile", "Tile", "Porcelain & ceramic tile", "Stone-hard", "tile", "/Flooring/Tile"),
     ]);
 
     public static readonly CatalogCategory Interior = new("Interior", "/Interior/Index",
     [
         new("panelling", "Wall panelling", "Wall panelling", "Walls", "panelling", "/Interior/WallPanelling"),
-        new("baseboards", "Baseboards", "Baseboards & mouldings", "Trim", "moulding"),
-        new("rugs", "Area rugs", "Area rugs & runners", "Soft", "rug"),
+        new("baseboards", "Baseboards", "Baseboards & mouldings", "Trim", "moulding", "/Interior/Baseboards"),
+        new("rugs", "Area rugs", "Area rugs & runners", "Soft", "rug", "/Interior/AreaRugs"),
     ]);
 
     public static IReadOnlyList<CatalogCategory> All { get; } = [Flooring, Interior];
@@ -49,14 +49,21 @@ public static class SiteCatalog
 public static class PublicPages
 {
     private static readonly DateTimeOffset FirstRelease = new(2026, 12, 9, 0, 0, 0, TimeSpan.Zero);
+    private static readonly DateTimeOffset DetailPagesRelease = new(2026, 12, 10, 0, 0, 0, TimeSpan.Zero);
 
     public static IReadOnlyList<PublicPage> All { get; } =
     [
         new("/", FirstRelease),
         new("/flooring", FirstRelease),
         new("/flooring/carpet", FirstRelease),
+        new("/flooring/hardwood", DetailPagesRelease),
+        new("/flooring/laminate", DetailPagesRelease),
+        new("/flooring/vinyl", DetailPagesRelease),
+        new("/flooring/tile", DetailPagesRelease),
         new("/interior", FirstRelease),
         new("/interior/wall-panelling", FirstRelease),
+        new("/interior/baseboards", DetailPagesRelease),
+        new("/interior/area-rugs", DetailPagesRelease),
         new("/about", FirstRelease),
     ];
 }

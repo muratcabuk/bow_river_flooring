@@ -34,8 +34,14 @@ public static class PublicPageData
         { "/en-ca/", "Flooring and Decor in Bowness, Calgary | Bow River Flooring & Decor" },
         { "/en-ca/flooring", "Flooring | Bow River Flooring & Decor" },
         { "/en-ca/flooring/carpet", "Carpet and Stair Runners | Bow River Flooring & Decor" },
+        { "/en-ca/flooring/hardwood", "Hardwood and Engineered Flooring | Bow River Flooring & Decor" },
+        { "/en-ca/flooring/laminate", "Laminate Flooring | Bow River Flooring & Decor" },
+        { "/en-ca/flooring/vinyl", "Luxury Vinyl Plank and Tile | Bow River Flooring & Decor" },
+        { "/en-ca/flooring/tile", "Porcelain and Ceramic Tile | Bow River Flooring & Decor" },
         { "/en-ca/interior", "Interior Finishing | Bow River Flooring & Decor" },
         { "/en-ca/interior/wall-panelling", "Wall Panelling | Bow River Flooring & Decor" },
+        { "/en-ca/interior/baseboards", "Baseboards and Mouldings | Bow River Flooring & Decor" },
+        { "/en-ca/interior/area-rugs", "Area Rugs and Runners | Bow River Flooring & Decor" },
         { "/en-ca/about", "About Us | Bow River Flooring & Decor" },
     };
 }

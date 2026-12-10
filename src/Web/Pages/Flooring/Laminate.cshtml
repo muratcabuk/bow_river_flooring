@@ -1,0 +1,181 @@
+@page
+@{
+    ViewData.SetPageMeta(new PageMeta
+    {
+        Title = "Laminate Flooring",
+        Description = "Laminate flooring for Calgary homes: what is inside a board, AC wear ratings, water-resistant ranges, underlays and patterns, and where laminate works best.",
+        Section = NavSection.Flooring,
+        OgImage = "img/photos/grey-plank-1440.webp",
+    });
+
+    var hero = new DetailHeroModel(
+        [new Crumb("Home", IsHome: true), new Crumb("Flooring", SiteCatalog.Flooring.Page), new Crumb("Laminate")],
+        "Flooring · Hard-wearing",
+        "Laminate",
+        "A wood look with a tough, scratch-resistant top. Built for hallways, kids and rentals.",
+        new Photo("grey-plank", 1440, 960, "Sample photo: a living room with long, grey-washed wood-look planks, a round jute rug and a blue sofa."),
+        ShowFloor: true);
+
+    var facts = new FactStripModel("Laminate at a glance",
+    [
+        new Fact("Wear ratings", "AC3 to AC5"),
+        new Fact("Board thickness", "8 to 12 mm"),
+        new Fact("Install", "Floating, click-together"),
+        new Fact("Typical main floor", "One to two days"),
+    ]);
+
+    var tips = new TipsModel("Four things to know before you choose.",
+    [
+        new Tip("Water-resistant is not waterproof.", "Water-resistant laminate copes with a spill for hours, not a flood. In a bathroom or a laundry room, choose vinyl or tile."),
+        new Tip("Thicker sounds better.", "A 12 mm board with a good underlay sounds more solid underfoot than an 8 mm board, which matters in condos and on upper floors."),
+        new Tip("Mix boxes as you lay.", "Boards from three or four boxes at once spread the print variations evenly, so no patch of the floor looks repeated."),
+        new Tip("Leave the gap.", "A floating floor needs a small gap at every wall, hidden under the baseboard. Without it, the floor buckles in a humid summer."),
+    ]);
+}
+
+<partial name="_DetailHero" model="hero" />
+<partial name="_FactStrip" model="facts" />
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="intro-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">Why laminate</p>
+            <h2 id="intro-title" class="text-h2 mt-3">The wood look that shrugs off hockey bags.</h2>
+            <span class="river mt-6" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid gap-5 text-lead text-ink-2">
+            <p>Laminate is a photograph of wood under a clear, hard wear layer, pressed onto a dense fibreboard core. The top resists scratches and fading better than most real wood finishes.</p>
+            <p>It clicks together and floats over the subfloor, so a main floor is often done in a day or two. Newer boards with sealed edges also cope with kitchen spills that older laminate couldn't.</p>
+        </div>
+    </div>
+</section>
+
+@* Inside a board: a layered cross-section with a matching legend. *@
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="layers-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">01 · Inside a board</p>
+            <h2 id="layers-title" class="text-h2 mt-3">Four layers, pressed into one.</h2>
+            <ol class="legend mt-8">
+                <li><span class="key tone-glass" aria-hidden="true"></span><div><strong>Wear layer</strong><span class="text-ink-2">Clear and hard. This is what the AC rating measures.</span></div></li>
+                <li><span class="key tone-oak" aria-hidden="true"></span><div><strong>Decor layer</strong><span class="text-ink-2">The printed wood or stone image, often embossed to match the grain.</span></div></li>
+                <li><span class="key tone-sand" aria-hidden="true"></span><div><strong>HDF core</strong><span class="text-ink-2">High-density fibreboard with the click joint cut into it. Sealed edges keep spills out.</span></div></li>
+                <li><span class="key tone-slate" aria-hidden="true"></span><div><strong>Backing and pad</strong><span class="text-ink-2">Balances the board, and on some ranges adds an attached underlay.</span></div></li>
+            </ol>
+        </div>
+        <figure class="lg:col-span-6 lg:col-start-7 bg-paper-2 p-6 sm:p-10">
+            <svg class="drawing" viewBox="0 0 240 120" role="img" aria-labelledby="lam-t">
+                <title id="lam-t">Laminate board in cross-section, from top to bottom: a thin clear wear layer, a printed wood decor layer, a thick fibreboard core with a click joint, and a backing pad.</title>
+                <rect class="tone-glass" x="16" y="34" width="208" height="5" />
+                <rect class="tone-oak" x="16" y="39" width="208" height="5" />
+                <path class="tone-sand" d="M16 44 H224 V56 H232 V62 H224 V78 H16 V68 H8 V62 H16 Z" />
+                <rect class="tone-slate" x="16" y="78" width="208" height="7" />
+            </svg>
+        </figure>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="ac-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">02 · Wear ratings</p>
+            <h2 id="ac-title" class="text-h2 mt-3">AC numbers, in plain words.</h2>
+            <p class="text-ink-2 mt-4">The AC rating comes from an abrasion test on the wear layer. Higher numbers take more grit and traffic before the print wears through.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="ac-cap">
+            <table class="data min-w-[34rem]">
+                <caption id="ac-cap" class="sr-only">Laminate AC wear ratings</caption>
+                <thead><tr><th scope="col">Rating</th><th scope="col">Traffic</th><th scope="col">Good for</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">AC3</th><td>Moderate</td><td>Bedrooms, dens, guest rooms</td></tr>
+                    <tr><th scope="row">AC4</th><td>Heavy household</td><td>The whole house, including halls and kitchens</td></tr>
+                    <tr><th scope="row">AC5</th><td>Light commercial</td><td>Entries, busy families, rentals, home offices on castors</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="mt-[var(--spacing-section)] bg-glacier" aria-labelledby="water-title">
+    <div class="wrap py-[var(--spacing-section)] grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">03 · Room by room</p>
+            <h2 id="water-title" class="text-h2 mt-3">Where laminate belongs, and where it doesn't.</h2>
+            <p class="text-ink-2 mt-4">Laminate's weak point is standing water at the joints. The room decides whether a water-resistant range is enough.</p>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="water-cap">
+            <table class="data min-w-[36rem]">
+                <caption id="water-cap" class="sr-only">Laminate by room</caption>
+                <thead><tr><th scope="col">Room</th><th scope="col">Laminate?</th><th scope="col">Notes</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Living and bedrooms</th><td>Yes</td><td>Any rating from AC3 up</td></tr>
+                    <tr><th scope="row">Hallways</th><td>Yes</td><td>AC4 or AC5; a mat at the door for grit</td></tr>
+                    <tr><th scope="row">Kitchen</th><td>Water-resistant ranges</td><td>Wipe spills the same day</td></tr>
+                    <tr><th scope="row">Basement</th><td>With care</td><td>Only on a dry slab, over a vapour barrier</td></tr>
+                    <tr><th scope="row">Bathroom, laundry</th><td>No</td><td>Choose luxury vinyl or tile</td></tr>
+                    <tr><th scope="row">Stairs</th><td>Possible</td><td>Needs matching nosing; louder than carpet</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="look-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+            <p class="eyebrow">04 · Looks and patterns</p>
+            <h2 id="look-title" class="text-h2 mt-3">Not only long grey planks.</h2>
+            <ul class="mt-6 grid">
+                <li class="rule py-4"><h3 class="text-h3">Wide and long planks</h3><p class="text-ink-2 mt-1">Fewer joints, a calmer floor. Suits open-plan main floors.</p></li>
+                <li class="rule py-4"><h3 class="text-h3">Herringbone</h3><p class="text-ink-2 mt-1">Left and right boards that click into a herringbone, at a fraction of the cost of wood.</p></li>
+                <li class="rule py-4"><h3 class="text-h3">Embossed in register</h3><p class="text-ink-2 mt-1">The texture follows the printed grain, so knots feel like knots. The detail that makes laminate pass for wood.</p></li>
+            </ul>
+        </div>
+        <div class="photo aspect-square lg:col-span-6 lg:col-start-7">
+            <responsive-img name="herringbone" width="1440" height="1440" sizes="(min-width: 64rem) 48vw, 100vw"
+                            alt="Sample photo: a bright living room with a pale herringbone floor, a white sofa and linen curtains." />
+        </div>
+    </div>
+</section>
+
+<section class="wrap pt-[var(--spacing-section)]" aria-labelledby="pad-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">05 · Underneath</p>
+            <h2 id="pad-title" class="text-h2 mt-3">The underlay decides how it sounds.</h2>
+        </div>
+        <div class="lg:col-span-8 table-scroll" tabindex="0" role="region" aria-labelledby="pad-cap">
+            <table class="data min-w-[34rem]">
+                <caption id="pad-cap" class="sr-only">Laminate underlays</caption>
+                <thead><tr><th scope="col">Underlay</th><th scope="col">Where it goes</th><th scope="col">Why</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Attached pad</th><td>Most main floors</td><td>Already on the board; nothing extra to lay</td></tr>
+                    <tr><th scope="row">Acoustic underlay</th><td>Condos, upper floors</td><td>Cuts footstep noise for the room below</td></tr>
+                    <tr><th scope="row">Vapour barrier</th><td>Over concrete</td><td>Stops slab moisture reaching the core</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@* Second motion moment (decision 0001): this frame widens to full bleed while it scrolls into view. *@
+<figure class="pt-[var(--spacing-section)]">
+    <div class="photo widen aspect-[4/3] sm:aspect-[21/9]">
+        <responsive-img name="loft" width="1440" height="960" sizes="100vw"
+                        alt="Sample photo: an open-plan room with a long wood-look floor running from the living area to the dining table." />
+    </div>
+    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. One floor through every room, with no thresholds, makes an open plan feel bigger.</figcaption>
+</figure>
+
+<partial name="_Tips" model="tips" />
+
+<section class="wrap py-[var(--spacing-section)]" aria-labelledby="care-title">
+    <div class="grid gap-10 lg:grid-cols-12 rule pt-10">
+        <h2 id="care-title" class="text-h2 lg:col-span-4">Care</h2>
+        <div class="lg:col-span-7 lg:col-start-6 grid gap-8 sm:grid-cols-3">
+            <div><h3 class="text-h3">Daily</h3><p class="text-ink-2 mt-2">Vacuum on the hard-floor setting, without the beater bar.</p></div>
+            <div><h3 class="text-h3">Mopping</h3><p class="text-ink-2 mt-2">A barely damp microfibre mop. No steam mops, wax or oil soaps.</p></div>
+            <div><h3 class="text-h3">Furniture</h3><p class="text-ink-2 mt-2">Felt pads under chairs and a mat under office chair castors.</p></div>
+        </div>
+    </div>
+</section>
