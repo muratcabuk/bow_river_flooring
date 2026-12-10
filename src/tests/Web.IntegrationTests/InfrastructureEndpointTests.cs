@@ -40,18 +40,24 @@ public sealed class InfrastructureEndpointTests(SiteFactory factory) : IClassFix
     }
 
     [Fact]
-    public async Task Robots_disallows_crawling_before_launch()
+    public async Task Robots_disallows_crawling_and_pages_are_noindex_when_indexing_is_off()
     {
-        var body = await factory.CreateSiteClient().GetStringAsync("/robots.txt", TestContext.Current.CancellationToken);
+        using var hidden = factory.WithWebHostBuilder(b => b.UseSetting("Site:AllowIndexing", "false"));
+        var client = hidden.CreateClient(new() { BaseAddress = new Uri(SiteFactory.HttpsBase) });
 
+        var body = await client.GetStringAsync("/robots.txt", TestContext.Current.CancellationToken);
         body.ShouldBe("User-agent: *\nDisallow: /\n");
+
+        using var page = await client.GetAsync("/en-ca/", TestContext.Current.CancellationToken);
+        var doc = await SiteFactory.ParseAsync(page);
+        doc.QuerySelector("meta[name=robots]")!.GetAttribute("content").ShouldBe("noindex, nofollow");
     }
 
     [Fact]
-    public async Task Robots_allows_crawling_and_points_to_the_sitemap_once_indexing_is_on()
+    public async Task Robots_allows_crawling_and_points_to_the_sitemap_by_default()
     {
-        using var launched = factory.WithWebHostBuilder(b => b.UseSetting("Site:AllowIndexing", "true"));
-        var client = launched.CreateClient(new() { BaseAddress = new Uri(SiteFactory.HttpsBase) });
+        // Indexing has been on since 2026-12-10, when the site went live on bowriverflooringyyc.ca.
+        var client = factory.CreateSiteClient();
 
         var robots = await client.GetStringAsync("/robots.txt", TestContext.Current.CancellationToken);
         robots.ShouldContain("Allow: /");
