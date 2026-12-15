@@ -4,7 +4,7 @@
     ViewData.SetPageMeta(new PageMeta
     {
         Title = "Privacy Notice",
-        Description = "How Bow River Flooring & Decor handles the details you send through the measure request form, and the few cookies this website uses to work.",
+        Description = "How Bow River Flooring & Decor handles the details you send through the measure request form, the cookies this site uses, and optional visitor statistics.",
     });
     var company = Shell.Company;
     var crumbs = new List<Crumb> { new("Home", IsHome: true), new("Privacy notice") };
@@ -22,12 +22,16 @@
             <div>
                 <h2 class="text-h3 text-ink">The measure request form</h2>
                 <p class="mt-3">When you ask for a free measure, we collect your name, phone number or email, the way you'd like us to reach you, your neighbourhood or postal code, and what you tell us about the project.</p>
-                <p class="mt-3">We use these details only to contact you about that project. The website sends them to us by email and does not keep a copy. We don't sell them or use them for advertising, and we don't add you to a mailing list.</p>
+                <p class="mt-3">We use these details only to contact you about that project. The website sends them to our company mailbox by email and does not keep a copy. We don't sell them or use them for advertising, and we don't add you to a mailing list.</p>
             </div>
             <div>
                 <h2 class="text-h3 text-ink">Cookies</h2>
-                <p class="mt-3">The site sets a few small cookies it needs to work: your theme choice, your language choice, and a security cookie that protects the form. They don't track you across other websites.</p>
-                <p class="mt-3">If we add visitor statistics later, they will run only after you accept them in a cookie banner.</p>
+                <p class="mt-3">The site sets a few small cookies it needs to work: your theme choice, your language choice, your answer to the cookie question, and a security cookie that protects the form. They don't track you across other websites.</p>
+            </div>
+            <div>
+                <h2 class="text-h3 text-ink">Visitor statistics</h2>
+                <p class="mt-3">If you allow it, we use Google Analytics to count visits: which pages are read, how people arrive at the site, and the type of device and rough area they browse from. It doesn't receive what you type into the form. Google stores this data, partly outside Canada, and sets its own cookies for up to two years.</p>
+                <p class="mt-3">Nothing loads until you choose "Allow". You can change your answer at any time with "Cookie settings" at the bottom of every page.</p>
             </div>
             <div>
                 <h2 class="text-h3 text-ink">Questions or corrections</h2>

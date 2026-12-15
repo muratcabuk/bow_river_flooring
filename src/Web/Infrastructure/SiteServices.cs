@@ -1,3 +1,4 @@
+using BowRiver.Web.Analytics;
 using BowRiver.Web.Company;
 using BowRiver.Web.Localization;
 using BowRiver.Web.Requests;
@@ -20,6 +21,7 @@ public static class SiteServices
 
         services.AddOptions<CompanyOptions>().BindConfiguration(CompanyOptions.Section).ValidateDataAnnotations().ValidateOnStart();
         services.AddOptions<SiteOptions>().BindConfiguration(SiteOptions.Section).ValidateDataAnnotations().ValidateOnStart();
+        services.AddOptions<AnalyticsOptions>().BindConfiguration(AnalyticsOptions.Section).ValidateDataAnnotations().ValidateOnStart();
 
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<SiteUrls>();
@@ -55,7 +57,8 @@ public static class SiteServices
         });
 
         services.AddHealthChecks();
-        services.AddSiteSecurityHeaders();
+        var analytics = builder.Configuration.GetSection(AnalyticsOptions.Section).Get<AnalyticsOptions>() ?? new AnalyticsOptions();
+        services.AddSiteSecurityHeaders(analytics.IsEnabled);
         services.AddMeasureRequests();
         return builder;
     }
@@ -65,7 +68,15 @@ public static class SiteServices
     {
         services.AddOptions<MeasureRequestOptions>().BindConfiguration(MeasureRequestOptions.Section).ValidateDataAnnotations().ValidateOnStart();
         services.AddSingleton<FormStamp>();
-        services.AddSingleton<IMeasureRequestSender, NotConfiguredMeasureRequestSender>();
+        services.AddOptions<SmtpOptions>().BindConfiguration(SmtpOptions.Section).ValidateDataAnnotations().ValidateOnStart();
+
+        // The sender is chosen once at startup: SMTP when the password is set (production), otherwise
+        // requests are accepted without sending. No readiness check for the mail server: an email
+        // outage must not take the whole site out of service (spec 012).
+        services.AddSingleton<IMeasureRequestSender>(provider =>
+            provider.GetRequiredService<Microsoft.Extensions.Options.IOptions<SmtpOptions>>().Value.IsConfigured
+                ? ActivatorUtilities.CreateInstance<SmtpMeasureRequestSender>(provider)
+                : ActivatorUtilities.CreateInstance<NotConfiguredMeasureRequestSender>(provider));
 
         // Only form posts are limited, per client address (the forwarded one behind the ingress).
         services.AddRateLimiter(limiter =>
@@ -91,19 +102,31 @@ public static class SiteServices
         });
     }
 
-    private static void AddSiteSecurityHeaders(this IServiceCollection services) =>
+    /// <param name="googleTag">
+    /// Adds the Google tag origins (spec 013). They are the only exception to <c>'self'</c>, and the tag is
+    /// loaded only after the visitor allows it in the cookie banner.
+    /// </param>
+    private static void AddSiteSecurityHeaders(this IServiceCollection services, bool googleTag) =>
         services.AddSecurityHeaderPolicies().SetDefaultPolicy(policy => policy
             .AddDefaultSecurityHeaders()
             .AddContentSecurityPolicy(csp =>
             {
-                // script-src stays 'self'. Google Analytics and Microsoft Clarity origins are added only
-                // together with the consent banner (a later spec).
                 csp.AddDefaultSrc().Self();
-                csp.AddScriptSrc().Self();
+                var scripts = csp.AddScriptSrc().Self();
                 csp.AddStyleSrc().Self();
-                csp.AddImgSrc().Self();
+                var images = csp.AddImgSrc().Self();
                 csp.AddFontSrc().Self();
-                csp.AddConnectSrc().Self();
+                var connections = csp.AddConnectSrc().Self();
+                if (googleTag)
+                {
+                    // The hosts Google lists for Tag Manager with Google Analytics 4. www.google.com
+                    // receives a copy of each hit (checked against the real container, spec 013).
+                    scripts.From("https://*.googletagmanager.com");
+                    images.From("https://*.google-analytics.com").From("https://*.googletagmanager.com");
+                    connections.From("https://*.google-analytics.com").From("https://*.analytics.google.com")
+                        .From("https://*.googletagmanager.com").From("https://www.google.com");
+                }
+
                 csp.AddManifestSrc().Self();
                 csp.AddObjectSrc().None();
                 csp.AddBaseUri().Self();

@@ -17,17 +17,25 @@ public sealed class MeasureRequestTests(SiteFactory factory) : IClassFixture<Sit
     {
         public List<MeasureRequest> Sent { get; } = [];
 
+        /// <summary>Simulates a mail server that refuses the message.</summary>
+        public bool Fails { get; init; }
+
         public Task SendAsync(MeasureRequest request, CancellationToken cancellationToken)
         {
+            if (Fails)
+            {
+                throw new InvalidOperationException("The test mail server refused the message.");
+            }
+
             Sent.Add(request);
             return Task.CompletedTask;
         }
     }
 
     /// <summary>A fresh host per test, so rate limits and recorded requests never leak between tests.</summary>
-    private (HttpClient Client, RecordingSender Sender) CreateClient(int minimumFillSeconds = 0, int permitLimit = 5)
+    private (HttpClient Client, RecordingSender Sender) CreateClient(int minimumFillSeconds = 0, int permitLimit = 5, bool failingSender = false)
     {
-        var sender = new RecordingSender();
+        var sender = new RecordingSender { Fails = failingSender };
         var host = factory.WithWebHostBuilder(builder =>
         {
             builder.UseSetting("MeasureRequest:MinimumFillSeconds", minimumFillSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture));
@@ -105,6 +113,35 @@ public sealed class MeasureRequestTests(SiteFactory factory) : IClassFixture<Sit
         var doc = await SiteFactory.ParseAsync(thanks);
         doc.QuerySelector("[role=status] h2")!.TextContent.ShouldBe("Thanks, we've got your request.");
         doc.QuerySelector("form[method=post]").ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task A_request_that_cannot_be_sent_is_never_reported_as_sent()
+    {
+        var (client, _) = CreateClient(failingSender: true);
+        var hidden = await LoadHiddenFieldsAsync(client);
+
+        using var response = await PostAsync(client, hidden, ValidFields);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var doc = await SiteFactory.ParseAsync(response);
+        doc.Title.ShouldStartWith("Error: ");
+        var notice = doc.QuerySelector("[data-testid=send-failed]").ShouldNotBeNull();
+        notice.GetAttribute("role").ShouldBe("alert");
+        notice.QuerySelector("a[href^='tel:']").ShouldNotBeNull();
+        doc.QuerySelector("[role=status]").ShouldBeNull();
+        doc.QuerySelector("#Input_Name")!.GetAttribute("value").ShouldBe("Test Person");
+        doc.QuerySelector("form[method=post]").ShouldNotBeNull();
+    }
+
+    [Fact]
+    public void Requests_are_sent_by_smtp_only_when_the_password_is_set()
+    {
+        using var withoutPassword = factory.WithWebHostBuilder(builder => builder.UseSetting("Smtp:Password", ""));
+        withoutPassword.Services.GetRequiredService<IMeasureRequestSender>().ShouldBeOfType<NotConfiguredMeasureRequestSender>();
+
+        using var withPassword = factory.WithWebHostBuilder(builder => builder.UseSetting("Smtp:Password", "from-a-container-secret"));
+        withPassword.Services.GetRequiredService<IMeasureRequestSender>().ShouldBeOfType<SmtpMeasureRequestSender>();
     }
 
     [Fact]

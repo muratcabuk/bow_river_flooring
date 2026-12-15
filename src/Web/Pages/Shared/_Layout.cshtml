@@ -10,6 +10,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @if (shell.GoogleTagId is not null)
+    {
+        @* The company's Google tag (spec 013). Google's inline setup runs from consent.js, because the
+           CSP allows no inline script. The tag itself loads only once the visitor has allowed it. *@
+        <script src="~/js/consent.js" asp-append-version="true" data-google-tag="@shell.GoogleTagId"></script>
+        @if (shell.Consent == ConsentChoice.Granted)
+        {
+            <script async src="https://www.googletagmanager.com/gtm.js?id=@shell.GoogleTagId" data-google-tag-loader></script>
+        }
+    }
     <meta name="color-scheme" content="light dark">
     <title>@shell.FullTitle</title>
     <meta name="description" content="@shell.Description">
@@ -46,6 +56,10 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    @if (shell.GoogleTagId is not null)
+    {
+        <partial name="_ConsentBanner" model="shell" />
+    }
     <partial name="_Header" model="new HeaderModel(shell, meta.Section, company)" />
     <main id="main">
         @RenderBody()

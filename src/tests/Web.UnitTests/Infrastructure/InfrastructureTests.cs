@@ -49,12 +49,37 @@ public sealed class InfrastructureTests
         model.Alternates.ShouldBeEmpty();
     }
 
-    private static SiteShell CreateShell(DateTimeOffset now, bool allowIndexing)
+    [Fact]
+    public void Shell_passes_the_google_tag_and_the_consent_answer_to_the_layout()
+    {
+        var shell = CreateShell(DateTimeOffset.UnixEpoch, allowIndexing: true, googleTagId: "GTM-TEST1");
+        var context = new DefaultHttpContext();
+        context.Request.Path = "/en-ca/";
+        context.Request.Headers.Cookie = "consent=granted";
+
+        var model = shell.Build(context, new PageMeta { Title = "x", Description = "d" });
+
+        model.GoogleTagId.ShouldBe("GTM-TEST1");
+        model.Consent.ShouldBe(Web.Analytics.ConsentChoice.Granted);
+    }
+
+    [Fact]
+    public void Shell_has_no_google_tag_when_analytics_is_off()
+    {
+        var shell = CreateShell(DateTimeOffset.UnixEpoch, allowIndexing: true, googleTagId: "");
+        var context = new DefaultHttpContext();
+        context.Request.Path = "/en-ca/";
+
+        shell.Build(context, new PageMeta { Title = "x", Description = "d" }).GoogleTagId.ShouldBeNull();
+    }
+
+    private static SiteShell CreateShell(DateTimeOffset now, bool allowIndexing, string? googleTagId = null)
     {
         var site = Microsoft.Extensions.Options.Options.Create(new SiteOptions { BaseUrl = "https://bowriverflooringdecor.ca", AllowIndexing = allowIndexing });
         var company = Microsoft.Extensions.Options.Options.Create(new Web.Company.CompanyOptions { Name = "Bow River Flooring & Decor" });
         var clock = Substitute.For<TimeProvider>();
         clock.GetUtcNow().Returns(now);
-        return new SiteShell(new SiteUrls(site), company, site, clock);
+        var analytics = Microsoft.Extensions.Options.Options.Create(new Web.Analytics.AnalyticsOptions { GoogleTagId = googleTagId });
+        return new SiteShell(new SiteUrls(site), company, site, analytics, clock);
     }
 }

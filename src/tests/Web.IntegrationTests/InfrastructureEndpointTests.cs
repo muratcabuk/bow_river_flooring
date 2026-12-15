@@ -88,7 +88,9 @@ public sealed class InfrastructureEndpointTests(SiteFactory factory) : IClassFix
 
         var csp = response.Headers.GetValues("Content-Security-Policy").ShouldHaveSingleItem();
         csp.ShouldContain("default-src 'self'");
-        csp.ShouldContain("script-src 'self';");
+        // The Google tag host is the only script exception (spec 013); the tag waits for consent.
+        csp.ShouldContain("script-src 'self' https://*.googletagmanager.com;");
+        csp.ShouldContain("connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com;");
         csp.ShouldContain("style-src 'self';");
         csp.ShouldContain("frame-ancestors 'none'");
         csp.ShouldNotContain("unsafe-inline");

@@ -7,7 +7,7 @@
     ViewData.SetPageMeta(new PageMeta
     {
         // Screen reader users hear the error state first, from the page title.
-        Title = errors.Count > 0 ? "Error: Book a Free Measure" : "Book a Free Measure",
+        Title = errors.Count > 0 || Model.SendFailed ? "Error: Book a Free Measure" : "Book a Free Measure",
         Description = "Ask for a free in-home measure in Calgary: tell us the rooms and the floors you're thinking about, and we'll call, text or email to book a time.",
     });
     var company = Shell.Company;
@@ -39,6 +39,13 @@
             }
             else
             {
+                @if (Model.SendFailed)
+                {
+                    <div class="error-summary mb-10" role="alert" aria-labelledby="send-failed-title" data-testid="send-failed">
+                        <h2 id="send-failed-title" class="text-h3">Your request didn't go through</h2>
+                        <p class="mt-3 text-ink-2">Something went wrong on our side and we didn't get it. Please call <a href="@company.PhoneHref">@company.PhoneDisplay</a>, or try sending it again in a few minutes. Your answers are still below.</p>
+                    </div>
+                }
                 @if (errors.Count > 0)
                 {
                     <div class="error-summary mb-10" role="alert" aria-labelledby="error-summary-title">

@@ -1,3 +1,4 @@
+using BowRiver.Web.Analytics;
 using BowRiver.Web.Company;
 using BowRiver.Web.Localization;
 using BowRiver.Web.Seo;
@@ -18,7 +19,9 @@ public sealed record SiteShellModel(
     string OgImageUrl,
     string JsonLd,
     string PagePath,
-    int Year)
+    int Year,
+    string? GoogleTagId,
+    ConsentChoice Consent)
 {
     public string HomePath => CulturePath.Build(Culture, "/");
 
@@ -29,6 +32,7 @@ public sealed class SiteShell(
     SiteUrls urls,
     IOptions<CompanyOptions> company,
     IOptions<SiteOptions> site,
+    IOptions<AnalyticsOptions> analytics,
     TimeProvider time)
 {
     public CompanyOptions Company => company.Value;
@@ -54,6 +58,8 @@ public sealed class SiteShell(
             JsonLd: StructuredData.LocalBusiness(company.Value, urls, urls.Page(culture, "/")),
             PagePath: pagePath,
             // The footer year comes from the injected clock in UTC, never the host's local time.
-            Year: time.GetUtcNow().Year);
+            Year: time.GetUtcNow().Year,
+            GoogleTagId: analytics.Value.IsEnabled ? analytics.Value.GoogleTagId : null,
+            Consent: ConsentCookie.Parse(httpContext.Request.Cookies[ConsentCookie.Name]));
     }
 }

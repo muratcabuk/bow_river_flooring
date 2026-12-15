@@ -87,3 +87,5 @@ Below the form: one line of privacy notice with a link to a short privacy page (
 - Choose the transport (company mailbox SMTP or Azure Communication Services Email) and create `info@bowriverflooringyyc.ca`.
 - Add the credentials as Container App secrets; the agent adds the matching sender.
 - Confirm the reply time shown on the page and the privacy text.
+
+Update (2026-12-15): the transport is SMTP through the Microsoft 365 mailbox `info@bowriverflooringdecor.ca`; see [spec 012](012-measure-request-email.md) for the sender and the owner steps.
