@@ -16,24 +16,24 @@ public sealed class InfrastructureEndpointTests(SiteFactory factory) : IClassFix
         XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
         var urls = doc.Root!.Elements(ns + "url").ToList();
         urls.Select(u => u.Element(ns + "loc")!.Value).ShouldBe([
-            "https://bowriverflooringyyc.ca/en-ca/",
-            "https://bowriverflooringyyc.ca/en-ca/flooring",
-            "https://bowriverflooringyyc.ca/en-ca/flooring/hardwood",
-            "https://bowriverflooringyyc.ca/en-ca/flooring/laminate",
-            "https://bowriverflooringyyc.ca/en-ca/flooring/vinyl",
-            "https://bowriverflooringyyc.ca/en-ca/flooring/lvp-lvt",
-            "https://bowriverflooringyyc.ca/en-ca/flooring/tile",
-            "https://bowriverflooringyyc.ca/en-ca/interior",
-            "https://bowriverflooringyyc.ca/en-ca/interior/wall-panelling",
-            "https://bowriverflooringyyc.ca/en-ca/interior/baseboards",
-            "https://bowriverflooringyyc.ca/en-ca/interior/carpet",
-            "https://bowriverflooringyyc.ca/en-ca/interior/area-rugs",
-            "https://bowriverflooringyyc.ca/en-ca/about",
-            "https://bowriverflooringyyc.ca/en-ca/book-a-measure",
-            "https://bowriverflooringyyc.ca/en-ca/privacy",
-            "https://bowriverflooringyyc.ca/en-ca/faq/choosing",
-            "https://bowriverflooringyyc.ca/en-ca/faq/installation",
-            .. BowRiver.Web.Work.WorkQueries.PublicPages(new BowRiver.Web.Work.WorkCatalog()).Select(page => "https://bowriverflooringyyc.ca/en-ca" + page.PagePath),
+            "https://bowriverflooringdecor.ca/en-ca/",
+            "https://bowriverflooringdecor.ca/en-ca/flooring",
+            "https://bowriverflooringdecor.ca/en-ca/flooring/hardwood",
+            "https://bowriverflooringdecor.ca/en-ca/flooring/laminate",
+            "https://bowriverflooringdecor.ca/en-ca/flooring/vinyl",
+            "https://bowriverflooringdecor.ca/en-ca/flooring/lvp-lvt",
+            "https://bowriverflooringdecor.ca/en-ca/flooring/tile",
+            "https://bowriverflooringdecor.ca/en-ca/interior",
+            "https://bowriverflooringdecor.ca/en-ca/interior/wall-panelling",
+            "https://bowriverflooringdecor.ca/en-ca/interior/baseboards",
+            "https://bowriverflooringdecor.ca/en-ca/interior/carpet",
+            "https://bowriverflooringdecor.ca/en-ca/interior/area-rugs",
+            "https://bowriverflooringdecor.ca/en-ca/about",
+            "https://bowriverflooringdecor.ca/en-ca/book-a-measure",
+            "https://bowriverflooringdecor.ca/en-ca/privacy",
+            "https://bowriverflooringdecor.ca/en-ca/faq/choosing",
+            "https://bowriverflooringdecor.ca/en-ca/faq/installation",
+            .. BowRiver.Web.Work.WorkQueries.PublicPages(new BowRiver.Web.Work.WorkCatalog()).Select(page => "https://bowriverflooringdecor.ca/en-ca" + page.PagePath),
         ]);
         urls.ShouldAllBe(u => u.Element(ns + "lastmod")!.Value.EndsWith('Z'));
         urls.ShouldAllBe(u => u.Elements(XName.Get("link", "http://www.w3.org/1999/xhtml")).Count() == 2);
@@ -56,12 +56,12 @@ public sealed class InfrastructureEndpointTests(SiteFactory factory) : IClassFix
     [Fact]
     public async Task Robots_allows_crawling_and_points_to_the_sitemap_by_default()
     {
-        // Indexing has been on since 2026-12-10, when the site went live on bowriverflooringyyc.ca.
+        // Indexing has been on since 2026-12-10, when the site went live (bowriverflooringyyc.ca, moved to bowriverflooringdecor.ca on 2026-12-15).
         var client = factory.CreateSiteClient();
 
         var robots = await client.GetStringAsync("/robots.txt", TestContext.Current.CancellationToken);
         robots.ShouldContain("Allow: /");
-        robots.ShouldContain("Sitemap: https://bowriverflooringyyc.ca/sitemap.xml");
+        robots.ShouldContain("Sitemap: https://bowriverflooringdecor.ca/sitemap.xml");
 
         using var page = await client.GetAsync("/en-ca/", TestContext.Current.CancellationToken);
         var doc = await SiteFactory.ParseAsync(page);

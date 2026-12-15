@@ -20,4 +20,4 @@ If you're happy with this, please reply "Yes, you can show my project". You can 
 
 Thanks,
 [name], Bow River Flooring & Decor
-825 513 0961 · info@bowriverflooringyyc.ca
+825 513 0961 · info@bowriverflooringdecor.ca

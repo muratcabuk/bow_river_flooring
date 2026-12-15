@@ -6,7 +6,7 @@ namespace BowRiver.Web.IntegrationTests;
 
 public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFactory>
 {
-    private const string Site = "https://bowriverflooringyyc.ca";
+    private const string Site = "https://bowriverflooringdecor.ca";
 
     [Theory]
     [MemberData(nameof(PublicPageData.Pages), MemberType = typeof(PublicPageData))]

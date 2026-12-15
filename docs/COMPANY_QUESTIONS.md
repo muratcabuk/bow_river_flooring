@@ -14,7 +14,7 @@ Created 2026-12-10. Record each answer under its question, then update the site 
 3. If a customer calls ahead, can someone set aside about an hour to plan a whole floor with them? [FAQ › Choosing]
 4. Can customers borrow most boards and carpet samples for a few days? [Home, FAQ › Choosing, About]
 5. Are finished hardwood boards displayed side by side in the showroom? [FAQ › Choosing]
-6. Is `info@bowriverflooringyyc.ca` set up and the right address to show? [Footer, About]
+6. Is `info@bowriverflooringdecor.ca` set up and the right address to show? [Footer, About]
 
 ## 2. Service area
 

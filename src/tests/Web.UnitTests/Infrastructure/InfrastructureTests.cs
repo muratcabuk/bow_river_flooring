@@ -28,7 +28,7 @@ public sealed class InfrastructureTests
         var model = shell.Build(context, new PageMeta { Title = "Flooring", Description = "d" });
 
         model.FullTitle.ShouldBe("Flooring | Bow River Flooring & Decor");
-        model.Canonical.ShouldBe("https://bowriverflooringyyc.ca/en-ca/flooring");
+        model.Canonical.ShouldBe("https://bowriverflooringdecor.ca/en-ca/flooring");
         model.ThemeAttribute.ShouldBe("dark");
         model.NoIndex.ShouldBeFalse();
         model.Year.ShouldBe(2027);
@@ -51,7 +51,7 @@ public sealed class InfrastructureTests
 
     private static SiteShell CreateShell(DateTimeOffset now, bool allowIndexing)
     {
-        var site = Microsoft.Extensions.Options.Options.Create(new SiteOptions { BaseUrl = "https://bowriverflooringyyc.ca", AllowIndexing = allowIndexing });
+        var site = Microsoft.Extensions.Options.Options.Create(new SiteOptions { BaseUrl = "https://bowriverflooringdecor.ca", AllowIndexing = allowIndexing });
         var company = Microsoft.Extensions.Options.Options.Create(new Web.Company.CompanyOptions { Name = "Bow River Flooring & Decor" });
         var clock = Substitute.For<TimeProvider>();
         clock.GetUtcNow().Returns(now);
