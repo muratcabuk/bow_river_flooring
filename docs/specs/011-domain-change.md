@@ -1,6 +1,6 @@
 # 011 — Move to the bowriverflooringdecor.ca domain
 
-Status: Live on the new domain (2026-12-15). Plain-http redirects and Search Console are still with the owner.
+Status: Done (2026-12-15). Only the Search Console step is still with the owner.
 
 ## Context
 
@@ -60,3 +60,5 @@ Owner decision (2026-12-15): the old `bowriverflooringyyc.ca` and `bowriverfloor
 - Old-domain results drop out of Google on their own once the domain stops resolving. The site was indexed there for only five days, so little ranking is lost.
 - No Search Console Change of Address is possible without the old domain; the new domain is verified and its sitemap submitted as a fresh property.
 - After the registration lapses, someone else may register the old names. Nothing on the site links to them.
+
+Third check (2026-12-15), after the owner turned on "Always Use HTTPS" in Cloudflare: all eight http and https variants of `bowriverflooringdecor.ca`, `www.bowriverflooringdecor.ca`, `bowriverflooringdecor.com` and `www.bowriverflooringdecor.com` end on `https://bowriverflooringdecor.ca/en-ca/about?x=1` with 200, through 301s only, keeping path and query. Plain-http requests to the proxied names take two hops (http to https, then to the primary domain); the apex `.ca` is redirected to https by Azure in one hop.
