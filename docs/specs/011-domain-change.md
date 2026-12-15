@@ -1,6 +1,6 @@
 # 011 — Move to the bowriverflooringdecor.ca domain
 
-Status: Implemented in code (2026-12-15). Azure and DNS steps are with the owner.
+Status: Live on the new domain (2026-12-15). Old-domain redirects, `www`, the secondary domain and Search Console are still with the owner.
 
 ## Context
 
@@ -41,3 +41,10 @@ Unit, integration and UI tests run locally (see the agent's results below).
 ### Claude
 
 Done on 2026-12-15. Local results: unit 119/119, integration 94/94, UI 70/70 passed. The only remaining mentions of the old domain in `src/` are in a test comment and build output (`bin/`).
+
+Live check after the merge (2026-12-15, deploy run 49616044529 succeeded):
+
+- `bowriverflooringdecor.ca` resolves to the Container App (`20.220.143.253`) with a valid certificate; `/` answers 302 to `/en-ca/`, `/healthz/ready` 200.
+- `robots.txt` lists `https://bowriverflooringdecor.ca/sitemap.xml`; every sitemap `<loc>` uses the new domain.
+- Canonical, `hreflang`, `og:url` and `og:image` use the new domain; the page shows `info@bowriverflooringdecor.ca`. No old-domain mention in the HTML or the sitemap.
+- Open: `bowriverflooringyyc.ca`, `bowriverflooringyyc.com` and their `www` names are still in Cloudflare but have no A records (checked through `dns.google`), so they do not resolve and nothing redirects. `www.bowriverflooringdecor.ca` does not exist (NXDOMAIN).
