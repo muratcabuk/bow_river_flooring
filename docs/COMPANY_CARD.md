@@ -3,10 +3,11 @@
 - Brand Name: Bow River Flooring & Decor
 - Company Address: 6404 Bowness Rd NW #113, Calgary, AB T3B 0E6
 - Domains:
-  - Primary website domain: bowriverflooringyyc.ca
-  - Secondary domain: bowriverflooringyyc.com
+  - Primary website domain: bowriverflooringdecor.ca (since 2026-12-15)
+  - Secondary domain: to be confirmed by the owner
+  - Previous domains (until 2026-12-15): bowriverflooringyyc.ca, bowriverflooringyyc.com. They should 301-redirect to the primary domain while the owner keeps them.
 - Email Preference (Company Email or Gmail): Company Email (We Will Most Likely Set Up Google Email)
-  - The info@bowriverflooringyyc.ca email address must be created
+  - The info@bowriverflooringdecor.ca email address must be created
 - WhatsApp: Not Needed
 - Company Phone: 825 513 0961
 - Toll-Free Phone: 877 314 1924

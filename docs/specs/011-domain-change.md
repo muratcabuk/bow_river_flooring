@@ -1,0 +1,43 @@
+# 011 — Move to the bowriverflooringdecor.ca domain
+
+Status: Implemented in code (2026-12-15). Azure and DNS steps are with the owner.
+
+## Context
+
+On 2026-12-15 the owner changed the company's domain from `https://bowriverflooringyyc.ca` to `https://bowriverflooringdecor.ca`. The site has been indexed on the old domain since 2026-12-10.
+
+## Owner decisions (2026-12-15)
+
+- The new primary domain is `bowriverflooringdecor.ca`.
+- Completed specs, decisions and done reminders keep the old domain: they record what was true then. Only current settings, tests and live documents change.
+- The owner handles the Azure, DNS and Search Console steps.
+
+## Scope (agent)
+
+| Change | Where |
+|---|---|
+| `Site:BaseUrl` (canonical, `hreflang`, `sitemap.xml`, `robots.txt`, Open Graph, JSON-LD) and `Company:Email` | `src/Web/appsettings.json` |
+| Expected URLs and email in tests | `src/tests/Web.UnitTests`, `src/tests/Web.IntegrationTests` |
+| Primary domain, previous domains, email | `docs/COMPANY_CARD.md` |
+| Email in live documents | `docs/COMPANY_QUESTIONS.md`, `docs/PROJECT_PHOTO_PERMISSION.md` |
+| Open reminders | `docs/SESSION_REMINDERS.md` |
+
+Out of scope: Claude's design prototypes under `docs/design/prototypes/`, which are frozen references, and completed specs and decisions.
+
+Assumption: the mailbox becomes `info@bowriverflooringdecor.ca`. The owner confirms it in question 6 of `COMPANY_QUESTIONS.md`.
+
+## Owner steps
+
+1. Bind `bowriverflooringdecor.ca` to the Container App with an Azure managed certificate (DNS in Cloudflare, DNS only).
+2. Deploy this change only after the new domain serves the site.
+3. Keep the old domains and 301-redirect `bowriverflooringyyc.ca`, `bowriverflooringyyc.com` and their `www` variants to `https://bowriverflooringdecor.ca/`, keeping path and query. This carries the existing search ranking over.
+4. Google Search Console: verify the new domain and submit `https://bowriverflooringdecor.ca/sitemap.xml`. If the old domain was verified, use its Change of Address tool.
+5. Confirm the secondary domain for the company card, if there is one.
+
+## Verification
+
+Unit, integration and UI tests run locally (see the agent's results below).
+
+### Claude
+
+Done on 2026-12-15. Local results: unit 119/119, integration 94/94, UI 70/70 passed. The only remaining mentions of the old domain in `src/` are in a test comment and build output (`bin/`).
