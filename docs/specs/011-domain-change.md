@@ -1,6 +1,6 @@
 # 011 — Move to the bowriverflooringdecor.ca domain
 
-Status: Live on the new domain (2026-12-15). Plain-http redirects, the old `yyc` domains and Search Console are still with the owner.
+Status: Live on the new domain (2026-12-15). Plain-http redirects and Search Console are still with the owner.
 
 ## Context
 
@@ -30,7 +30,7 @@ Assumption: the mailbox becomes `info@bowriverflooringdecor.ca`. The owner confi
 
 1. Bind `bowriverflooringdecor.ca` to the Container App with an Azure managed certificate (DNS in Cloudflare, DNS only).
 2. Deploy this change only after the new domain serves the site.
-3. Keep the old domains and 301-redirect `bowriverflooringyyc.ca`, `bowriverflooringyyc.com` and their `www` variants to `https://bowriverflooringdecor.ca/`, keeping path and query. This carries the existing search ranking over.
+3. ~~Keep the old domains and 301-redirect them to the new domain.~~ Dropped: see the owner decision below.
 4. Google Search Console: verify the new domain and submit `https://bowriverflooringdecor.ca/sitemap.xml`. If the old domain was verified, use its Change of Address tool.
 5. Confirm the secondary domain for the company card, if there is one.
 
@@ -54,3 +54,9 @@ Second check (2026-12-15), after the owner set up the redirects:
 - The secondary domain is `bowriverflooringdecor.com`. Over https, `bowriverflooringdecor.com`, `www.bowriverflooringdecor.com` and `www.bowriverflooringdecor.ca` answer 301 to `https://bowriverflooringdecor.ca/`, keeping path and query.
 - Over plain http the same three names answer 404 from Cloudflare. "Always Use HTTPS" (or a redirect rule that also matches http) is needed in both zones.
 - The old `bowriverflooringyyc.ca` and `bowriverflooringyyc.com` names still have no A records, so they do not resolve.
+
+Owner decision (2026-12-15): the old `bowriverflooringyyc.ca` and `bowriverflooringyyc.com` domains are stopped and will not be renewed. They get no redirects, and the owner does not want them in Google. Consequences:
+
+- Old-domain results drop out of Google on their own once the domain stops resolving. The site was indexed there for only five days, so little ranking is lost.
+- No Search Console Change of Address is possible without the old domain; the new domain is verified and its sitemap submitted as a fresh property.
+- After the registration lapses, someone else may register the old names. Nothing on the site links to them.
