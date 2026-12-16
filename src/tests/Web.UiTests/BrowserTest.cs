@@ -27,6 +27,15 @@ public abstract class BrowserTest(SiteServer server) : IAsyncLifetime
 
     protected virtual Device Device => Device.Desktop;
 
+    /// <summary>
+    /// Most tests start with the cookie banner already answered ("No thanks"), so it never covers what
+    /// they click. The banner tests turn this off.
+    /// </summary>
+    protected virtual bool AnswerCookieBanner => true;
+
+    /// <summary>Paths of the Google tag requests the page made; they are answered locally, never sent.</summary>
+    protected List<string> GoogleTagRequests { get; } = [];
+
     public async ValueTask InitializeAsync()
     {
         var options = Device == Device.Mobile
@@ -36,6 +45,18 @@ public abstract class BrowserTest(SiteServer server) : IAsyncLifetime
         options.BaseURL = Server.BaseUrl;
 
         _context = await Server.Browser.NewContextAsync(options);
+
+        // Tests never reach Google: the tag is answered with an empty script and only recorded.
+        await _context.RouteAsync("https://*.googletagmanager.com/**", async route =>
+        {
+            GoogleTagRequests.Add(new Uri(route.Request.Url).PathAndQuery);
+            await route.FulfillAsync(new() { Status = 200, ContentType = "text/javascript", Body = string.Empty });
+        });
+        if (AnswerCookieBanner)
+        {
+            await _context.AddCookiesAsync([new Cookie { Name = "consent", Value = "denied", Url = Server.BaseUrl }]);
+        }
+
         await _context.Tracing.StartAsync(new() { Screenshots = true, Snapshots = true });
         Page = await _context.NewPageAsync();
         Page.SetDefaultTimeout(10_000);

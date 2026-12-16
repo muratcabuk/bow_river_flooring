@@ -39,6 +39,10 @@
                 <li><a class="inline-flex items-center min-h-11" href="@faq">FAQ</a></li>
                 <li><a class="inline-flex items-center min-h-11" href="@Url.SitePage("/About")">About us</a></li>
                 <li><a class="inline-flex items-center min-h-11" href="@Url.SitePage("/Privacy")">Privacy</a></li>
+                @if (Model.Shell.GoogleTagId is not null)
+                {
+                    <li><button type="button" class="inline-flex items-center min-h-11 cursor-pointer" data-consent-open>Cookie settings</button></li>
+                }
             </ul>
         </div>
     </div>

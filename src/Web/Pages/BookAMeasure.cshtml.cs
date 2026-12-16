@@ -8,7 +8,7 @@ namespace BowRiver.Web.Pages;
 
 /// <summary>"Book a free measure" (spec 008). Posts are rate limited; reads are not.</summary>
 [EnableRateLimiting(MeasureRequestRateLimit.Policy)]
-public sealed class BookAMeasureModel(FormStamp stamp, IMeasureRequestSender sender, TimeProvider time) : PageModel
+public sealed partial class BookAMeasureModel(FormStamp stamp, IMeasureRequestSender sender, TimeProvider time, ILogger<BookAMeasureModel> logger) : PageModel
 {
     /// <summary>Field keys in the order the form shows them, with the element each error links to.</summary>
     private static readonly (string Key, string TargetId)[] FieldOrder =
@@ -29,6 +29,9 @@ public sealed class BookAMeasureModel(FormStamp stamp, IMeasureRequestSender sen
 
     public bool Sent { get; private set; }
 
+    /// <summary>The request was valid but could not be passed on; the form is shown again with a notice.</summary>
+    public bool SendFailed { get; private set; }
+
     public void OnGet(bool sent = false)
     {
         Sent = sent;
@@ -48,7 +51,19 @@ public sealed class BookAMeasureModel(FormStamp stamp, IMeasureRequestSender sen
             return Page();
         }
 
-        await sender.SendAsync(Input.ToRequest(time.GetUtcNow()), cancellationToken);
+        try
+        {
+            await sender.SendAsync(Input.ToRequest(time.GetUtcNow()), cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            // Never claim "sent" when nothing went out: the visitor keeps the input and gets the phone number.
+            // The sender has already logged the cause with its stack trace.
+            LogSendFailed(logger, exception.GetType().Name);
+            SendFailed = true;
+            return Page();
+        }
+
         return SentRedirect();
     }
 
@@ -64,4 +79,7 @@ public sealed class BookAMeasureModel(FormStamp stamp, IMeasureRequestSender sen
 
     // Post/Redirect/Get: a refresh never sends the form twice, and no visitor details go in the URL.
     private LocalRedirectResult SentRedirect() => LocalRedirect(Url.SitePage("/BookAMeasure") + "?sent=true");
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "A valid measure request could not be passed on ({ErrorType}); the visitor was asked to call.")]
+    private static partial void LogSendFailed(ILogger logger, string errorType);
 }

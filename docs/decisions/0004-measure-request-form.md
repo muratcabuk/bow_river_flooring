@@ -36,3 +36,7 @@ Option 3, with these limits:
 - The site gains its first POST endpoint: anti-forgery, validation messages in English, rate limiting and tests for each.
 - Before the real domain goes live, the owner must: choose the email transport, create the mailbox (`info@bowriverflooringyyc.ca` is not created yet), add the credentials as Container App secrets, and confirm the reply time shown on the page. A session reminder tracks this.
 - If requests later need to be kept, answered or tracked, a database or CRM is a new decision.
+
+## Change history
+
+- 2026-12-15: Transport chosen: SMTP through the company's Microsoft 365 mailbox `info@bowriverflooringdecor.ca`, with the password as a Container App secret ([spec 012](../specs/012-measure-request-email.md)). A request that cannot be sent now shows an error asking the visitor to call, instead of the success message.

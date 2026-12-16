@@ -203,6 +203,17 @@
   .error-summary { border: 2px solid var(--color-error); padding: 1.25rem 1.5rem; background: var(--color-raised); }
   .error-summary a { color: var(--color-error); text-decoration: underline; text-underline-offset: 0.2em; }
   .error-summary a:hover { text-decoration-thickness: 2px; }
+  /* Cookie banner (spec 013): a plain bar on the end edge of the viewport, never a modal. Hidden
+     without JavaScript, since the Google tag cannot run then. --consent-block-size is measured by
+     consent.js so the page can scroll its last lines and focused elements clear of the bar. */
+  .consent { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 50; background: var(--color-raised); border-block-start: 1px solid var(--color-line); padding-block: 1rem; }
+  .consent[hidden], html:not(.js) .consent, html:not(.js) [data-consent-open] { display: none; }
+  .consent__inner { display: grid; gap: 1rem; }
+  @media (min-width: 48rem) { .consent__inner { grid-template-columns: 1fr auto; align-items: center; gap: 2rem; } }
+  .consent__text { color: var(--color-ink-2); max-inline-size: 60ch; }
+  .consent__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  html:has(.consent:not([hidden])) { scroll-padding-block-end: var(--consent-block-size, 0px); }
+  html:has(.consent:not([hidden])) body { padding-block-end: var(--consent-block-size, 0px); }
   .trap { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Detail hero: a full-bleed photograph with the material name set large on a scrim. */

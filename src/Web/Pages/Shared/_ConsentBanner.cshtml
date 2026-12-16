@@ -1,0 +1,16 @@
+@model SiteShellModel
+@* Cookie choice for Google Analytics (spec 013). consent.js shows and wires it; without JavaScript
+   it stays hidden, because the tag cannot run then anyway. Both answers look the same on purpose. *@
+<section class="consent" aria-label="Cookie choice" data-consent hidden="@(Model.Consent != ConsentChoice.Unset)">
+    <div class="wrap consent__inner">
+        <p class="consent__text">
+            <strong class="text-ink">Visitor statistics.</strong>
+            We'd like to use Google Analytics to count visits and see which pages help people choose a floor. It sets cookies only if you allow it.
+            <a class="underline underline-offset-4" href="@Url.SitePage("/Privacy")">Privacy notice</a>
+        </p>
+        <div class="consent__actions">
+            <button type="button" class="btn btn-quiet" data-consent-choice="granted">Allow</button>
+            <button type="button" class="btn btn-quiet" data-consent-choice="denied">No thanks</button>
+        </div>
+    </div>
+</section>
