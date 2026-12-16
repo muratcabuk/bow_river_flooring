@@ -1,6 +1,6 @@
 # 012 — Email sending for the measure request form (SMTP)
 
-Status: Implemented (2026-12-15). Waiting for the owner to set the SMTP password and send a test request.
+Status: Implemented (2026-12-15). The password sign-in is replaced by OAuth 2.0 in [spec 014](014-smtp-oauth.md); the password steps below no longer apply.
 
 Related: [decision 0004](../decisions/0004-measure-request-form.md), [spec 008](008-measure-request-form.md).
 
@@ -64,3 +64,9 @@ Done on 2026-12-15.
 - Not tested: a real delivery through Microsoft 365, which needs the password (owner step 5).
 
 First production test (2026-12-16): the request reached Microsoft's SMTP server over STARTTLS, but sign-in failed with `535 5.7.139 Authentication unsuccessful, SmtpClientAuthentication is disabled for the Tenant`. The form showed the "didn't go through" alert, as designed. The owner turned on Authenticated SMTP for the mailbox and will test again once the change has taken effect.
+
+Second production test (2026-12-16, 02:03 UTC): with Authenticated SMTP on for the mailbox, sign-in failed with `535 5.7.139 Authentication unsuccessful, user is locked by your organization's security defaults policy`. The owner chose OAuth 2.0 over turning security defaults off: see [spec 014](014-smtp-oauth.md).
+
+## Change history
+
+- 2026-12-16: The SMTP sign-in moved from the mailbox password to OAuth 2.0 client credentials ([spec 014](014-smtp-oauth.md)). `Smtp:Password` is replaced by `Smtp:TenantId`, `Smtp:ClientId` and `Smtp:ClientSecret`. Owner steps 2 and 4 are superseded by spec 014's owner steps.

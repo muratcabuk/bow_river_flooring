@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Shouldly;
 
 namespace BowRiver.Web.IntegrationTests;
@@ -135,13 +136,27 @@ public sealed class MeasureRequestTests(SiteFactory factory) : IClassFixture<Sit
     }
 
     [Fact]
-    public void Requests_are_sent_by_smtp_only_when_the_password_is_set()
+    public void Requests_are_sent_by_smtp_only_when_the_client_secret_is_set()
     {
-        using var withoutPassword = factory.WithWebHostBuilder(builder => builder.UseSetting("Smtp:Password", ""));
-        withoutPassword.Services.GetRequiredService<IMeasureRequestSender>().ShouldBeOfType<NotConfiguredMeasureRequestSender>();
+        using var withoutSecret = factory.WithWebHostBuilder(builder => builder.UseSetting("Smtp:ClientSecret", ""));
+        withoutSecret.Services.GetRequiredService<IMeasureRequestSender>().ShouldBeOfType<NotConfiguredMeasureRequestSender>();
 
-        using var withPassword = factory.WithWebHostBuilder(builder => builder.UseSetting("Smtp:Password", "from-a-container-secret"));
-        withPassword.Services.GetRequiredService<IMeasureRequestSender>().ShouldBeOfType<SmtpMeasureRequestSender>();
+        using var withSecret = factory.WithWebHostBuilder(builder => builder
+            .UseSetting("Smtp:ClientSecret", "from-a-container-secret")
+            .UseSetting("Smtp:TenantId", "5d3f2c1b-0a9e-4b8c-9d7e-6f5a4b3c2d1e")
+            .UseSetting("Smtp:ClientId", "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"));
+        withSecret.Services.GetRequiredService<IMeasureRequestSender>().ShouldBeOfType<SmtpMeasureRequestSender>();
+    }
+
+    [Fact]
+    public void A_client_secret_without_the_ids_stops_the_app_at_startup()
+    {
+        using var withoutIds = factory.WithWebHostBuilder(builder => builder
+            .UseSetting("Smtp:ClientSecret", "from-a-container-secret")
+            .UseSetting("Smtp:TenantId", "")
+            .UseSetting("Smtp:ClientId", ""));
+
+        Should.Throw<OptionsValidationException>(() => withoutIds.CreateClient());
     }
 
     [Fact]

@@ -70,7 +70,9 @@ public static class SiteServices
         services.AddSingleton<FormStamp>();
         services.AddOptions<SmtpOptions>().BindConfiguration(SmtpOptions.Section).ValidateDataAnnotations().ValidateOnStart();
 
-        // The sender is chosen once at startup: SMTP when the password is set (production), otherwise
+        services.AddSingleton<ISmtpAccessTokenProvider, MsalSmtpAccessTokenProvider>();
+
+        // The sender is chosen once at startup: SMTP when the client secret is set (production), otherwise
         // requests are accepted without sending. No readiness check for the mail server: an email
         // outage must not take the whole site out of service (spec 012).
         services.AddSingleton<IMeasureRequestSender>(provider =>
