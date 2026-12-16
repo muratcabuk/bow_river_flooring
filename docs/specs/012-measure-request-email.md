@@ -62,3 +62,5 @@ Done on 2026-12-15.
 - A local run with an unreachable mail server showed the alert at 390 px in both themes; the log named the connection error and contained no visitor details.
 - Local results (full suites, together with spec 013): unit 147/147, integration 101/101, UI 78/78.
 - Not tested: a real delivery through Microsoft 365, which needs the password (owner step 5).
+
+First production test (2026-12-16): the request reached Microsoft's SMTP server over STARTTLS, but sign-in failed with `535 5.7.139 Authentication unsuccessful, SmtpClientAuthentication is disabled for the Tenant`. The form showed the "didn't go through" alert, as designed. The owner turned on Authenticated SMTP for the mailbox and will test again once the change has taken effect.
