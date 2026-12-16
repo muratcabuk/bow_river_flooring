@@ -11,7 +11,7 @@
             <img class="logo-light" src="~/img/brand/company-logo.svg" asp-append-version="true" alt="" width="975" height="276">
             <img class="logo-dark" src="~/img/brand/company-logo-dark.svg" asp-append-version="true" alt="" width="975" height="276">
         </a>
-        <nav class="hidden xl:block" aria-label="Main">
+        <nav class="max-xl:hidden" aria-label="Main">
             <ul class="flex items-center gap-6">
                 <li><a class="nav-link" href="@Url.SitePage("/Flooring/Index")" aria-current="@Current(NavSection.Flooring)">Flooring</a></li>
                 <li><a class="nav-link" href="@Url.SitePage("/Interior/Index")" aria-current="@Current(NavSection.Interior)">Interior</a></li>
@@ -30,8 +30,8 @@
             <li><a class="icon-btn" href="@company.InstagramHref" aria-label="@company.Name on Instagram"><icon brand="instagram" /></a></li>
         </ul>
         <partial name="_LanguageSelector" model="Model.Shell" />
-        <partial name="_ThemeSwitch" model='new ThemeSwitchModel("theme-header", "th", null, Model.Shell.Theme, "hidden xl:inline-flex")' />
-        <a class="btn btn-primary hidden xl:inline-flex" href="@company.PhoneHref"><icon name="phone" />@company.PhoneDisplay</a>
+        <partial name="_ThemeSwitch" model='new ThemeSwitchModel("theme-header", "th", null, Model.Shell.Theme, "max-xl:hidden")' />
+        <a class="btn btn-primary whitespace-nowrap max-xl:hidden" href="@company.PhoneHref"><icon name="phone" />@company.PhoneDisplay</a>
         <a class="icon-btn xl:hidden" href="@company.PhoneHref" aria-label="Call @company.PhoneDisplay"><icon name="phone" /></a>
         <button class="icon-btn xl:hidden" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-panel"
                 aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">

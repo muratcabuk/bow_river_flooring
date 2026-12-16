@@ -37,7 +37,7 @@
   /* Header */
   .site-header { position: sticky; inset-block-start: 0; z-index: 40; background: color-mix(in oklab, var(--color-paper) 94%, transparent); border-block-end: 1px solid var(--color-line); backdrop-filter: saturate(1.2); }
   .nav-link {
-    display: inline-flex; align-items: center; min-block-size: var(--spacing-touch); padding-inline: 0.25rem;
+    display: inline-flex; align-items: center; min-block-size: var(--spacing-touch); padding-inline: 0.25rem; white-space: nowrap;
     font-weight: 500; text-decoration: none; position: relative;
   }
   .nav-link::after {
