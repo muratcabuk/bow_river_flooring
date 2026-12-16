@@ -72,6 +72,20 @@ public sealed class PublicPageTests(SiteFactory factory) : IClassFixture<SiteFac
         doc.QuerySelectorAll("a[href='']").ShouldBeEmpty();
     }
 
+    [Theory]
+    [MemberData(nameof(PublicPageData.Pages), MemberType = typeof(PublicPageData))]
+    public async Task Page_does_not_use_the_bare_hidden_class(string path, string title)
+    {
+        _ = title;
+        using var response = await factory.CreateSiteClient().GetAsync(path, TestContext.Current.CancellationToken);
+        var doc = await SiteFactory.ParseAsync(response);
+
+        // Browser extensions such as WordUp inject an unlayered `.hidden { display: none }`, which beats
+        // Tailwind's layered `xl:block` and hid the whole desktop header (spec 015). Hide below a
+        // breakpoint with `max-*:hidden` instead, so a foreign `.hidden` rule matches nothing.
+        doc.QuerySelectorAll(".hidden").Select(e => e.OuterHtml[..Math.Min(e.OuterHtml.Length, 120)]).ShouldBeEmpty();
+    }
+
     [Fact]
     public async Task Every_public_page_in_the_registry_is_reachable()
     {
