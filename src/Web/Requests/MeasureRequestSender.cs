@@ -13,7 +13,7 @@ public interface IMeasureRequestSender
 }
 
 /// <summary>
-/// Used when no SMTP password is set (local runs and tests): accepts the request without sending it.
+/// Used when no SMTP client secret is set (local runs and tests): accepts the request without sending it.
 /// It logs no visitor details, because logs go to Log Analytics.
 /// </summary>
 public sealed partial class NotConfiguredMeasureRequestSender(ILogger<NotConfiguredMeasureRequestSender> logger) : IMeasureRequestSender
@@ -29,11 +29,13 @@ public sealed partial class NotConfiguredMeasureRequestSender(ILogger<NotConfigu
 }
 
 /// <summary>
-/// Sends each request as an email through the company mailbox over SMTP with STARTTLS (spec 012).
+/// Sends each request as an email through the company mailbox over SMTP with STARTTLS (spec 012),
+/// signing in with an OAuth 2.0 access token (spec 014).
 /// One short connection per request: requests are rare, so a pooled connection would only go stale.
 /// </summary>
 public sealed partial class SmtpMeasureRequestSender(
     IOptions<SmtpOptions> smtp,
+    ISmtpAccessTokenProvider tokens,
     IOptions<CompanyOptions> company,
     ILogger<SmtpMeasureRequestSender> logger) : IMeasureRequestSender
 {
@@ -46,15 +48,16 @@ public sealed partial class SmtpMeasureRequestSender(
         try
         {
             await client.ConnectAsync(options.Host, options.Port, SecureSocketOptions.StartTls, cancellationToken);
-            // Only registered when IsConfigured, so the password is set here.
-            await client.AuthenticateAsync(options.Username, options.Password!, cancellationToken);
+            var accessToken = await tokens.GetAccessTokenAsync(cancellationToken);
+            await client.AuthenticateAsync(new SaslMechanismOAuth2(options.Username, accessToken), cancellationToken);
             await client.SendAsync(message, cancellationToken);
             await client.DisconnectAsync(quit: true, cancellationToken);
             LogSent(logger);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            // The exception names the server and the SMTP step; it carries no visitor details.
+            // The exception names the server, the SMTP step or the token error; it carries no visitor
+            // details and never the secret or the token.
             LogFailed(logger, exception);
             throw;
         }

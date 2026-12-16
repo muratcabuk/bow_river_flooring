@@ -99,8 +99,48 @@ public sealed class MeasureRequestEmailTests
     [InlineData(null, false)]
     [InlineData("", false)]
     [InlineData("secret", true)]
-    public void Smtp_counts_as_configured_only_with_a_password(string? password, bool configured) =>
-        new SmtpOptions { Password = password }.IsConfigured.ShouldBe(configured);
+    public void Smtp_counts_as_configured_only_with_a_client_secret(string? secret, bool configured) =>
+        new SmtpOptions { ClientSecret = secret }.IsConfigured.ShouldBe(configured);
+
+    [Fact]
+    public void A_client_secret_needs_the_tenant_and_client_ids()
+    {
+        var options = ValidOptions();
+        options.ClientSecret = "secret";
+        options.TenantId = null;
+        options.ClientId = "not a guid";
+        var errors = new List<ValidationResult>();
+
+        Validator.TryValidateObject(options, new ValidationContext(options), errors, validateAllProperties: true).ShouldBeFalse();
+        errors.SelectMany(error => error.MemberNames).ShouldBe(["TenantId", "ClientId"], ignoreOrder: true);
+    }
+
+    [Fact]
+    public void Without_a_client_secret_the_ids_are_not_required()
+    {
+        var options = ValidOptions();
+
+        Validator.TryValidateObject(options, new ValidationContext(options), [], validateAllProperties: true).ShouldBeTrue();
+    }
+
+    [Fact]
+    public void A_client_secret_with_both_ids_is_valid()
+    {
+        var options = ValidOptions();
+        options.ClientSecret = "secret";
+        options.TenantId = "5d3f2c1b-0a9e-4b8c-9d7e-6f5a4b3c2d1e";
+        options.ClientId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d";
+
+        Validator.TryValidateObject(options, new ValidationContext(options), [], validateAllProperties: true).ShouldBeTrue();
+    }
+
+    private static SmtpOptions ValidOptions() => new()
+    {
+        Host = "smtp.example.test",
+        Username = "info@example.test",
+        From = "info@example.test",
+        To = "office@example.test",
+    };
 
     [Fact]
     public void Smtp_settings_need_a_host_and_valid_addresses()

@@ -5,6 +5,7 @@
   <ItemGroup>
     <!-- Web -->
     <PackageVersion Include="MailKit" Version="5.1.0" />
+    <PackageVersion Include="Microsoft.Identity.Client" Version="4.93.0" />
     <PackageVersion Include="NetEscapades.AspNetCore.SecurityHeaders" Version="1.3.1" />
     <!-- Tests -->
     <PackageVersion Include="AngleSharp" Version="1.11.1" />
