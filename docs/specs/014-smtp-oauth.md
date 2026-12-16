@@ -1,6 +1,6 @@
 # 014 — SMTP sign-in with OAuth 2.0 for measure request emails
 
-Status: Implemented (2026-12-16). Owner steps 1–5 done; waiting for the deployment, the Container App secret (step 6) and a test request.
+Status: Done (2026-12-16). A real request was delivered to `info@` through Microsoft 365.
 
 Related: successor to the sign-in part of [spec 012](012-measure-request-email.md); [decision 0004](../decisions/0004-measure-request-form.md), [spec 008](008-measure-request-form.md).
 
@@ -73,10 +73,19 @@ Done on 2026-12-16.
 - Unit tests: SMTP counts as configured only with a client secret; with a secret, the tenant and client IDs must be GUIDs; without one they are not required.
 - Integration tests: the SMTP sender is chosen only when the client secret is set; a secret without the IDs stops the app at startup (`OptionsValidationException`). The existing failure tests (alert, answers kept, "Error:" title) still cover a sign-in or token failure.
 - Local results (full suites): unit 150/150, integration 102/102, UI 78/78.
-- Not tested: a real token request and delivery through Microsoft 365 (owner steps 6–7).
 
 ### Owner setup (2026-12-16)
 
 - App registration `Bow River website mail` created with `SMTP.SendAsApp` and admin consent; client secret created.
 - `Connect-ExchangeOnline -Device` failed with sign-in error 530035 (security defaults treat the device code flow as unsafe). The interactive browser sign-in from a local `pwsh` worked: use that, not `-Device`.
 - `New-ServicePrincipal` first failed with `AADServicePrincipalNotFound` because the App registration's object ID was used; with the Enterprise application's object ID it worked, and `Add-MailboxPermission` gave the app FullAccess to `info@` only.
+- The Container App secret is named `email-password` (not `smtp-client-secret`); `Smtp__ClientSecret` references it. `Smtp__Password` is removed.
+- First tests after the deployment (04:30 and 04:35 UTC) failed with `535 5.7.3 Authentication unsuccessful`. The token was issued, but its `roles` claim held `Mail.Send` instead of `SMTP.SendAsApp`: the wrong Exchange application permission had been added. The owner added `SMTP.SendAsApp` with admin consent; the agent restarted the revision so MSAL's cached token was dropped.
+- Removing a permission from the App registration does not revoke consent already granted: revoke it under Enterprise applications → the app → Security → Permissions.
+
+### Production result (2026-12-16)
+
+- 04:49 UTC: "Measure request sent by email."; the owner confirmed the email arrived in `info@bowriverflooringdecor.ca`.
+- Token claims checked by the agent: `aud` `https://outlook.office365.com`, `tid` `1636735e-…`, `appid` `59a2e4e3-…`, `oid` (enterprise application) `b8ef401a-1ae0-4cb4-9cc5-76e0fc901993`.
+- The client secret expires around 2028-12-16 (24 months); a session reminder tracks the renewal.
+- Open: the token still carries `Mail.Send` (application), which lets the app send as any mailbox in the tenant. The owner revokes it (session reminder).
