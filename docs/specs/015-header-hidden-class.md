@@ -1,6 +1,6 @@
 # 015 — Header survives extensions that hide `.hidden`
 
-Status: Implemented (2026-12-16). Plan approved by the owner. The owner re-tests in Chrome and Edge with WordUp on after deployment.
+Status: Implemented and verified on the live site (2026-12-16). Plan approved by the owner.
 
 ## Context
 
@@ -44,3 +44,7 @@ Done on 2026-12-16.
 - Local Chromium, home page, light and dark, with an injected unlayered `.hidden { display: none }` (what WordUp adds): at 1440 px the menu, theme switch and phone button are visible; at 390 px the menu button is visible. Without it: 390, 768 and 1279 px show the menu button only, 1280 and 1440 px show the full header with every navigation label and the phone number on one line, no horizontal overflow.
 - `tools/visual-check` on the home and flooring pages: no issues.
 - Local results (full suites): unit 150/150, integration 125/125, UI 78/78.
+
+### Owner
+
+- 2026-12-16, after PR #27 was merged and deployed: the live site shows the main menu, phone button and theme switch in Chrome and Edge with WordUp turned on.
