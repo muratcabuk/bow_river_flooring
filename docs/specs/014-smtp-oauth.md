@@ -88,4 +88,4 @@ Done on 2026-12-16.
 - 04:49 UTC: "Measure request sent by email."; the owner confirmed the email arrived in `info@bowriverflooringdecor.ca`.
 - Token claims checked by the agent: `aud` `https://outlook.office365.com`, `tid` `1636735e-…`, `appid` `59a2e4e3-…`, `oid` (enterprise application) `b8ef401a-1ae0-4cb4-9cc5-76e0fc901993`.
 - The client secret expires around 2028-12-16 (24 months); a session reminder tracks the renewal.
-- Open: the token still carries `Mail.Send` (application), which lets the app send as any mailbox in the tenant. The owner revokes it (session reminder).
+- The token still carries `Mail.Send` (application), which lets the app send as any mailbox in the tenant. Risk accepted (owner, 2026-12-29): the permission stays. If the client secret leaks, revoke `Mail.Send` as well as replacing the secret.
