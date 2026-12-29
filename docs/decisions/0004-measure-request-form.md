@@ -40,3 +40,4 @@ Option 3, with these limits:
 ## Change history
 
 - 2026-12-15: Transport chosen: SMTP through the company's Microsoft 365 mailbox `info@bowriverflooringdecor.ca`, with the password as a Container App secret ([spec 012](../specs/012-measure-request-email.md)). A request that cannot be sent now shows an error asking the visitor to call, instead of the success message.
+- 2026-12-29: Noted that email sending works in production since 2026-12-16. The sign-in uses OAuth 2.0 with a client secret instead of the mailbox password ([spec 014](../specs/014-smtp-oauth.md)).

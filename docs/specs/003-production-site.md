@@ -76,7 +76,7 @@ No animation library is added. The prototype's motion uses native CSS and JavaSc
 
 ## Open points for the owner
 
-- Indexing before launch: `robots.txt` and the pages carry `noindex` while `Seo:AllowIndexing` is `false`, the default. Sample photos and unconfirmed claims must not be indexed. It is switched on at launch.
+- Indexing before launch: `robots.txt` and the pages carry `noindex` while `Seo:AllowIndexing` is `false`, the default. Sample photos and unconfirmed claims must not be indexed. It is switched on at launch. Update (2026-12-29): indexing has been on since 2026-12-10; the setting is `Site:AllowIndexing`.
 - Placeholder content stays visible as in the prototype: "Sample photo:" in alt text and the "Sample text" notes on the About page.
 - Facebook and Instagram links stay `#`, as approved in spec 002, until the company card has the addresses.
 - The About meta description in the prototype is 163 characters; it is shortened to fit 140–160.

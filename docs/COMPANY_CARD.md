@@ -6,8 +6,8 @@
   - Primary website domain: bowriverflooringdecor.ca (since 2026-12-15)
   - Secondary domain: bowriverflooringdecor.com (301-redirects to the primary domain, 2026-12-15)
   - Previous domains (until 2026-12-15): bowriverflooringyyc.ca, bowriverflooringyyc.com. Stopped by the owner on 2026-12-15 and not renewed; no redirects.
-- Email Preference (Company Email or Gmail): Company Email (We Will Most Likely Set Up Google Email)
-  - The info@bowriverflooringdecor.ca email address must be created
+- Email Preference (Company Email or Gmail): Company Email, on Microsoft 365 (Exchange Online)
+  - info@bowriverflooringdecor.ca is set up; it also sends and receives the website's "Book a free measure" requests ([spec 014](specs/014-smtp-oauth.md))
 - WhatsApp: Not Needed
 - Company Phone: 825 513 0961
 - Toll-Free Phone: 877 314 1924
