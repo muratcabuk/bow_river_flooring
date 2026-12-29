@@ -1,6 +1,6 @@
 # 008 — "Book a free measure" request form
 
-Status: Implemented (2026-12-10). Email transport not configured yet; the owner reviews the page and the privacy text.
+Status: Implemented (2026-12-10). Email sending works in production since 2026-12-16 ([spec 014](014-smtp-oauth.md)). The company still has to review the privacy text.
 
 Decision: [0004](../decisions/0004-measure-request-form.md).
 
@@ -89,3 +89,5 @@ Below the form: one line of privacy notice with a link to a short privacy page (
 - Confirm the reply time shown on the page and the privacy text.
 
 Update (2026-12-15): the transport is SMTP through the Microsoft 365 mailbox `info@bowriverflooringdecor.ca`; see [spec 012](012-measure-request-email.md) for the sender and the owner steps.
+
+Update (2026-12-29): email sending is done. The form delivers to `info@bowriverflooringdecor.ca` with OAuth 2.0 sign-in ([spec 014](014-smtp-oauth.md)). The "not configured" sender described above now runs only where the client secret is missing, such as local runs and tests.

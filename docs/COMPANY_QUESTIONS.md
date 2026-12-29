@@ -15,6 +15,7 @@ Created 2026-12-10. Record each answer under its question, then update the site 
 4. Can customers borrow most boards and carpet samples for a few days? [Home, FAQ › Choosing, About]
 5. Are finished hardwood boards displayed side by side in the showroom? [FAQ › Choosing]
 6. Is `info@bowriverflooringdecor.ca` set up and the right address to show? [Footer, About]
+   - **Answer (owner and company, 2026-12-29):** Yes. The mailbox is set up, receives the website's form requests, and is the address to show to visitors.
 
 ## 2. Service area
 

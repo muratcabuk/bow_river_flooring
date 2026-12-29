@@ -75,4 +75,6 @@ The image runs as a non-root user and listens on port 8080. Health endpoints are
 | `src/Web/wwwroot` | Photos, logos, favicons and `js/site.js`; `css/` and `lib/` are build output |
 | `tools/visual-check` | Agent tooling for screenshots (not part of the application) |
 
-`Site:AllowIndexing` is `false` until launch, so every page carries `noindex` and `robots.txt` disallows crawling.
+`Site:AllowIndexing` is `true` since 2026-12-10: search engines may index the site, and `robots.txt` allows crawling and lists the sitemap. Setting it to `false` adds `noindex` to every page and disallows crawling.
+
+The "Book a free measure" form emails requests to `info@bowriverflooringdecor.ca` through Microsoft 365 (SMTP with OAuth 2.0, [spec 014](docs/specs/014-smtp-oauth.md)). Without the `Smtp__ClientSecret` environment variable, for example in local runs, the form accepts requests but sends nothing.
