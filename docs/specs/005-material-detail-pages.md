@@ -107,3 +107,12 @@ All six pages are sample content. The owner confirms or corrects these before la
 ## Status
 
 Implemented (2026-12-10). Next: the owner reviews the six pages and the claims above. The FAQ follows as a separate piece of work.
+
+## Change history
+
+- 2026-12-29: Carpet and rug photos corrected at the owner's request. The edited photos of 2026-12-11 (PR #17) showed wood floors where the originals showed carpet.
+  - `bedroom`, `bedroom-twin`, `stairs-hall`, `hall-runner` and `loft-rug` are the originals again, everywhere they are used (home slides, Interior, Carpet, Area rugs).
+  - Carpet: the hero is now `bedroom-twin` and the widening frame `bedroom`, because the hero cropped the carpet out of `bedroom`. `stairs-hall` is anchored so the stair runner stays in view.
+  - Area rugs: the widening frame is `basement` (large rug) instead of `sunlit` (mostly bare floor). Interior › Area rugs shows `loft-rug`.
+  - Open: the scrim darkens the carpet in the Carpet hero, and on phones it is barely visible. A photo where carpet fills more of the frame is needed.
+  - Verified locally: unit 150/150, integration 125/125, UI 78/78; screenshots at 390, 768 and 1440 px in both themes, with no issues reported.

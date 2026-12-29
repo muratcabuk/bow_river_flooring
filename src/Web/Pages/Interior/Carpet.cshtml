@@ -5,7 +5,7 @@
         Title = "Carpet and Stair Runners",
         Description = "Carpet for Calgary homes: pile types, fibres, underpads and which carpet suits which room, plus stair runners templated tread by tread on curved stairs.",
         Section = NavSection.StairCarpet,
-        OgImage = "img/photos/bedroom-1440.webp",
+        OgImage = "img/photos/bedroom-twin-1440.webp",
     });
 
     var hero = new DetailHeroModel(
@@ -13,7 +13,8 @@
         "Interior · Soft",
         "Carpet",
         "Soft, warm and quiet. For bedrooms, basements and the staircase between them.",
-        new Photo("bedroom", 1440, 910, "Sample photo: a calm bedroom with beige wall-to-wall carpet, a padded headboard and mirrored nightstands."));
+        new Photo("bedroom-twin", 1440, 787, "Sample photo: a bedroom with pale grey wall-to-wall carpet and two made beds beside a patio door."),
+        ShowFloor: true);
 
     var facts = new FactStripModel("Carpet at a glance",
     [
@@ -153,10 +154,10 @@
 @* Second motion moment (decision 0001): this frame widens to full bleed while it scrolls into view. *@
 <figure class="pt-[var(--spacing-section)]">
     <div class="photo widen aspect-[4/3] sm:aspect-[21/9]">
-        <responsive-img name="bedroom-twin" width="1440" height="788" sizes="100vw"
-                        alt="Sample photo: a bedroom with pale grey wall-to-wall carpet and two made beds beside a patio door." />
+        <responsive-img class="object-bottom" name="bedroom" width="1440" height="910" sizes="100vw"
+                        alt="Sample photo: a calm bedroom with beige wall-to-wall carpet, a padded headboard and mirrored nightstands." />
     </div>
-    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. A low cut pile in a light grey keeps a small bedroom bright.</figcaption>
+    <figcaption class="wrap mt-4 text-sm text-ink-2">Sample photograph. A beige cut pile runs from wall to wall, under the bed and up to the baseboards.</figcaption>
 </figure>
 
 @* The Stair carpet menu item lands here. *@
@@ -197,8 +198,8 @@
     </div>
     <div class="grid gap-6 mt-6 md:grid-cols-2 lg:gap-8">
         <div class="photo aspect-[4/3] md:aspect-auto md:min-h-[24rem]">
-            <responsive-img name="stairs-hall" src-width="960" width="960" height="640" sizes="(min-width: 48rem) 48vw, 100vw"
-                            alt="Sample photo: an entry hall with a wooden staircase whose treads are covered with a beige carpet runner." />
+            <responsive-img class="object-right" name="stairs-hall" src-width="960" width="960" height="640" sizes="(min-width: 48rem) 48vw, 100vw"
+                            alt="Sample photo: an entry hall with a floral area rug and a wooden staircase with a beige carpet runner." />
         </div>
         <div class="photo aspect-[4/5] md:aspect-auto md:min-h-[24rem]">
             <responsive-img name="stairs-curve" widths="480 960" width="960" height="1440" sizes="(min-width: 48rem) 48vw, 100vw"
